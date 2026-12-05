@@ -5,7 +5,7 @@
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@drawable/ic_launcher"
-        android:label="羊了个羊纯享版"
+        android:label="牧场小游戏"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.NoTitleBar">
 
