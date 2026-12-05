@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>羊了个羊 · 纯享无广告版（10关+随机阵型）</title>
+  <title>牧场小游戏合集 · 羊了个羊 &amp; 数独（纯享无广告版）</title>
   <style>
     :root {
       --bg-grass-1: #c3fe8b;
@@ -37,8 +37,8 @@
       color: var(--ink);
     }
 
-    .app-shell {
-      display: flex;
+    .view-screen {
+      display: none;
       flex-direction: column;
       width: 100%;
       height: 100dvh;
@@ -49,7 +49,157 @@
       gap: 6px;
     }
 
-    /* Top Header */
+    .view-screen.active {
+      display: flex;
+    }
+
+    /* ==================== HOME LAUNCHER ==================== */
+    .home-screen {
+      justify-content: center;
+      align-items: center;
+      padding: 18px 14px;
+      gap: 14px;
+    }
+
+    .home-hero {
+      text-align: center;
+      background: rgba(255, 253, 245, 0.94);
+      border: 3px solid var(--wood-dark);
+      border-radius: 24px;
+      padding: 18px 20px 16px;
+      width: 100%;
+      box-shadow: 0 6px 0 rgba(107, 63, 29, 0.28);
+    }
+
+    .home-hero-icons {
+      font-size: 40px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: 6px;
+    }
+
+    .home-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--wood-dark);
+    }
+
+    .home-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4f7328;
+    }
+
+    .home-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .game-entry-card {
+      width: 100%;
+      text-align: left;
+      background: var(--cream);
+      border: 3px solid var(--wood-dark);
+      border-radius: 22px;
+      padding: 16px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 0 var(--wood-dark);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
+    }
+
+    .game-entry-card:hover {
+      background: #fefce8;
+    }
+
+    .game-entry-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--wood-dark);
+    }
+
+    .entry-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      border: 2.5px solid var(--wood-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+      background: #e9fcd6;
+    }
+
+    .entry-icon.sudoku {
+      background: #e0f2fe;
+    }
+
+    .entry-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .entry-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--wood-dark);
+    }
+
+    .entry-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .entry-tag.blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: #93c5fd;
+    }
+
+    .entry-desc {
+      margin: 4px 0 6px;
+      font-size: 12.5px;
+      color: #5a4636;
+      line-height: 1.4;
+    }
+
+    .entry-stat {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4f7328;
+    }
+
+    .home-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3a5a1a;
+      margin-top: 2px;
+    }
+
+    /* ==================== SHARED TOP BAR ==================== */
     .top-bar {
       display: flex;
       align-items: center;
@@ -58,7 +208,7 @@
       background: rgba(255, 253, 245, 0.94);
       border: 2.5px solid var(--wood-dark);
       border-radius: 16px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       box-shadow: 0 3px 0 rgba(107, 63, 29, 0.25);
       flex-shrink: 0;
       z-index: 10;
@@ -67,21 +217,8 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
-    }
-
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: #e9fcd6;
-      border: 2px solid var(--wood-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 18px;
     }
 
     .brand-text {
@@ -144,6 +281,7 @@
       box-shadow: 0 2px 0 var(--wood-dark);
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
       padding: 0;
+      flex-shrink: 0;
     }
 
     .icon-btn:active {
@@ -155,7 +293,7 @@
       background: #fde68a;
     }
 
-    /* Level & Random Control Bar */
+    /* ==================== SHEEP GAME STYLES ==================== */
     .mode-bar {
       display: flex;
       align-items: center;
@@ -241,7 +379,6 @@
       color: #854d0e;
     }
 
-    /* Canvas Stage */
     .stage-wrap {
       flex: 1;
       min-height: 0;
@@ -259,13 +396,12 @@
       cursor: pointer;
     }
 
-    /* Toast */
     .toast {
-      position: absolute;
-      top: 10px;
+      position: fixed;
+      top: 62px;
       left: 50%;
       transform: translateX(-50%) translateY(-14px);
-      background: rgba(43, 33, 24, 0.9);
+      background: rgba(43, 33, 24, 0.92);
       color: #fff;
       font-size: 13px;
       font-weight: 700;
@@ -275,8 +411,8 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       white-space: nowrap;
-      z-index: 25;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 60;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
 
     .toast.show {
@@ -284,7 +420,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Bottom Props Bar */
     .props-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -353,7 +488,208 @@
       font-size: 13px;
     }
 
-    /* Modals */
+    /* ==================== SUDOKU STYLES ==================== */
+    .sudoku-diff-bar {
+      display: flex;
+      gap: 4px;
+      background: rgba(107, 63, 29, 0.13);
+      padding: 3px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .diff-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #3f4f26;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 2px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .diff-tab.active {
+      background: var(--cream);
+      color: var(--wood-dark);
+      box-shadow: 0 2px 4px rgba(107, 63, 29, 0.18);
+    }
+
+    .sudoku-board-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+
+    .sudoku-board {
+      width: min(100%, 420px, 56dvh);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+      background: var(--cream);
+      border: 3.5px solid var(--wood-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 0 rgba(107, 63, 29, 0.28);
+    }
+
+    .sd-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #d4c4b0;
+      border-bottom: 1px solid #d4c4b0;
+      font-size: clamp(16px, 4.4vw, 24px);
+      font-weight: 800;
+      cursor: pointer;
+      background: #fffdf8;
+      color: #1d4ed8;
+      transition: background 0.08s ease;
+      padding: 0;
+    }
+
+    .sd-cell.fixed {
+      color: var(--wood-dark);
+      background: #f7f2e7;
+    }
+
+    .sd-cell.box-right {
+      border-right: 2.5px solid var(--wood-dark);
+    }
+
+    .sd-cell.box-bottom {
+      border-bottom: 2.5px solid var(--wood-dark);
+    }
+
+    .sd-cell.col-last {
+      border-right: none;
+    }
+
+    .sd-cell.row-last {
+      border-bottom: none;
+    }
+
+    .sd-cell.peer {
+      background: #edf9df;
+    }
+
+    .sd-cell.same-num {
+      background: #fde68a;
+    }
+
+    .sd-cell.selected {
+      background: #86efac !important;
+      box-shadow: inset 0 0 0 2.5px #15803d;
+    }
+
+    .sd-cell.conflict {
+      background: #fee2e2 !important;
+      color: #dc2626 !important;
+    }
+
+    .sd-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      padding: 1px;
+      pointer-events: none;
+    }
+
+    .sd-note-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(8px, 2vw, 10px);
+      font-weight: 700;
+      color: #6b5744;
+      line-height: 1;
+    }
+
+    .sudoku-tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sd-tool-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 2px solid var(--wood-dark);
+      background: var(--cream);
+      color: var(--wood-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--wood-dark);
+      transition: transform 0.08s ease, background 0.15s;
+    }
+
+    .sd-tool-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--wood-dark);
+    }
+
+    .sd-tool-btn.active {
+      background: #fef08a;
+      color: #854d0e;
+    }
+
+    .sudoku-numpad {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .sd-num-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 6px;
+      border-radius: 11px;
+      border: 2px solid var(--wood-dark);
+      background: linear-gradient(180deg, #ffffff 0%, #f5efe3 100%);
+      color: var(--wood-dark);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--wood-dark);
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+
+    .sd-num-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--wood-dark);
+    }
+
+    .sd-num-btn.done {
+      opacity: 0.35;
+    }
+
+    .sd-num-left {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #6b5744;
+      margin-top: 1px;
+    }
+
+    /* ==================== MODALS ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -477,7 +813,6 @@
       box-shadow: 0 1px 0 var(--wood-dark);
     }
 
-    /* Level Grid inside Level Modal */
     .level-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -550,7 +885,7 @@
     }
 
     @media (max-width: 400px) {
-      .app-shell {
+      .view-screen {
         padding: 6px 6px 8px;
       }
       .brand-sub {
@@ -560,15 +895,59 @@
         font-size: 13px;
         padding: 9px 4px;
       }
+      .sd-num-btn {
+        font-size: 16px;
+        padding: 6px 0 4px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top HUD -->
+  <!-- ==================== VIEW 0: HOME LAUNCHER ==================== -->
+  <section class="view-screen home-screen active" id="homeView">
+    <div class="home-hero">
+      <div class="home-hero-icons" aria-hidden="true">🐑 🔢</div>
+      <h1 class="home-title">牧场小游戏 · 纯享版</h1>
+      <p class="home-sub">无广告 · 无充值 · 断网畅玩 · 随时切换</p>
+    </div>
+
+    <div class="home-cards">
+      <button type="button" class="game-entry-card" id="btnEnterSheep">
+        <div class="entry-icon" aria-hidden="true">🐑</div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <span class="entry-title">羊了个羊</span>
+            <span class="entry-tag">10关 + 无尽随机</span>
+          </div>
+          <p class="entry-desc">经典三消叠层 + 7 种随机阵型，自带免费移出 / 撤回 / 洗牌与无限道具开关。</p>
+          <div class="entry-stat" id="homeSheepStat">已通 0/10 关 · 胜场 0</div>
+        </div>
+      </button>
+
+      <button type="button" class="game-entry-card" id="btnEnterSudoku">
+        <div class="entry-icon sudoku" aria-hidden="true">🔢</div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <span class="entry-title">牧场数独</span>
+            <span class="entry-tag blue">5 档唯一解随机题</span>
+          </div>
+          <p class="entry-desc">入门到专家级真随机唯一解，支持候选数笔记、同行同列高亮、冲突提示与免费提示。</p>
+          <div class="entry-stat" id="homeSudokuStat">已完成 0 局 · 最佳 --:--</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="home-footer">
+      <button type="button" class="mini-btn on" id="btnHomeBgm" title="背景音乐开关 (B)">🎵 魔性BGM: 开</button>
+      <span>💡 局内点「🏠」随时切换游戏</span>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 1: SHEEP A SHEEP ==================== -->
+  <section class="view-screen" id="sheepView">
     <header class="top-bar">
       <div class="brand-group">
-        <div class="brand-icon" aria-hidden="true">🐑</div>
+        <button class="icon-btn" id="btnSheepHome" title="返回游戏大厅" aria-label="返回大厅">🏠</button>
         <div class="brand-text">
           <span class="brand-title">羊了个羊 · 纯享版</span>
           <span class="brand-sub" id="winStreakText">无广告 · 已通 0/10 关 · 胜场 0</span>
@@ -577,13 +956,13 @@
       <div class="stats-row">
         <div class="pill" title="剩余卡牌数">剩余 <span id="remainCount">0</span></div>
         <div class="pill" title="本局用时" id="timerText">00:00</div>
+        <button class="icon-btn active" id="btnBgm" title="背景音乐开关 (B)" aria-label="背景音乐开关">🎵</button>
         <button class="icon-btn" id="btnSound" title="音效开关 (M)" aria-label="音效开关">🔊</button>
         <button class="icon-btn" id="btnRestart" title="新随机阵型重开 (R)" aria-label="重新开始">↻</button>
         <button class="icon-btn" id="btnHelp" title="玩法说明" aria-label="玩法说明">?</button>
       </div>
     </header>
 
-    <!-- Level Selector & Randomness Bar -->
     <div class="mode-bar">
       <button class="level-selector-btn" id="btnOpenLevels" title="切换关卡（共10关+无尽随机）">
         <span class="level-label-wrap">
@@ -596,13 +975,10 @@
       <button class="mini-btn" id="btnInfToggle" title="开启无限道具，纯休闲解压">∞ 道具</button>
     </div>
 
-    <!-- Main Interactive Game Stage -->
     <div class="stage-wrap" id="stageWrap">
       <canvas id="gameCanvas"></canvas>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
 
-    <!-- Free Props Bar -->
     <div class="props-bar">
       <button class="prop-btn" id="btnMoveOut" title="移出卡槽前3张到暂存区 (X)">
         <span>📤 移出</span>
@@ -617,9 +993,53 @@
         <span class="prop-badge" id="badgeShuffle">3</span>
       </button>
     </div>
-  </div>
+  </section>
 
-  <!-- Level Selection Modal -->
+  <!-- ==================== VIEW 2: SUDOKU ==================== -->
+  <section class="view-screen" id="sudokuView">
+    <header class="top-bar">
+      <div class="brand-group">
+        <button class="icon-btn" id="btnSudokuHome" title="返回游戏大厅" aria-label="返回大厅">🏠</button>
+        <div class="brand-text">
+          <span class="brand-title">牧场数独 · 纯享版</span>
+          <span class="brand-sub" id="sudokuSubText">已完成 0 局 · 免费提示</span>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="pill" title="剩余空格">剩 <span id="sdRemain">0</span></div>
+        <div class="pill" title="本局用时" id="sdTimerText">00:00</div>
+        <button class="icon-btn active" id="btnSdBgm" title="背景音乐开关 (B)" aria-label="背景音乐开关">🎵</button>
+        <button class="icon-btn" id="btnSdSound" title="音效开关" aria-label="音效开关">🔊</button>
+        <button class="icon-btn" id="btnSdNew" title="换一局新题" aria-label="新题">↻</button>
+      </div>
+    </header>
+
+    <div class="sudoku-diff-bar" role="tablist" aria-label="数独难度">
+      <button class="diff-tab" data-diff="beginner" role="tab">入门</button>
+      <button class="diff-tab active" data-diff="easy" role="tab">简单</button>
+      <button class="diff-tab" data-diff="medium" role="tab">中等</button>
+      <button class="diff-tab" data-diff="hard" role="tab">困难</button>
+      <button class="diff-tab" data-diff="expert" role="tab">专家</button>
+    </div>
+
+    <div class="sudoku-board-wrap">
+      <div class="sudoku-board" id="sudokuBoard" role="grid" aria-label="九宫格数独棋盘"></div>
+    </div>
+
+    <div class="sudoku-tools">
+      <button class="sd-tool-btn" id="btnSdUndo" title="撤回上一步 (Z)">↩️ 撤回</button>
+      <button class="sd-tool-btn" id="btnSdErase" title="擦除当前格 (Backspace)">🧹 擦除</button>
+      <button class="sd-tool-btn" id="btnSdNotes" title="切换候选数笔记模式 (N)">✏️ 笔记</button>
+      <button class="sd-tool-btn" id="btnSdHint" title="免费填入一格正确答案">💡 提示</button>
+    </div>
+
+    <div class="sudoku-numpad" id="sudokuNumpad"></div>
+  </section>
+
+  <!-- Shared Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Sheep Level Selection Modal -->
   <div class="modal-backdrop" id="levelModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h2 class="modal-title">选择关卡（10关 + 无尽随机）</h2>
@@ -631,7 +1051,7 @@
     </div>
   </div>
 
-  <!-- Result Modal (Win / Lose) -->
+  <!-- Shared Result Modal (Win / Lose for both games) -->
   <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-emoji" id="modalEmoji">🎉</div>
@@ -640,28 +1060,28 @@
       <div class="modal-stats">
         <div class="stat-box">
           <div class="stat-val" id="statTime">00:00</div>
-          <div class="stat-lbl">用时</div>
+          <div class="stat-lbl" id="statLbl1">用时</div>
         </div>
         <div class="stat-box">
           <div class="stat-val" id="statSteps">0</div>
-          <div class="stat-lbl">步数</div>
+          <div class="stat-lbl" id="statLbl2">步数</div>
         </div>
         <div class="stat-box">
           <div class="stat-val" id="statWins">0</div>
-          <div class="stat-lbl">总胜场</div>
+          <div class="stat-lbl" id="statLbl3">总胜场</div>
         </div>
       </div>
       <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
 
-  <!-- Help Modal -->
+  <!-- Sheep Help Modal -->
   <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-emoji">🐑</div>
       <h2 class="modal-title">玩法说明</h2>
       <ul class="help-list">
-        <li><b>10 关递进 + 无尽随机：</b>从 18 张新手热身一路飙升至 228 张 12 层深渊阵型，每局随机切换金字塔、双塔、菱形、回字、十字、四角、混沌等阵型。</li>
+        <li><b>10 关递进 + 无尽随机：</b>从 18 张新手热身一路飙升至 228 张 12 层深渊阵型，每局随机切换 7 种叠层阵型。</li>
         <li><b>随机换图：</b>点击上方 <b>🎲 换图</b> 可用新随机种子重新生成本关阵型。</li>
         <li><b>免费道具与复活：</b>每局自带 <b>移出 / 撤回 / 洗牌</b> 各 3 次，槽满免费复活，也可点击 <b>∞ 道具</b> 切换无限道具。</li>
         <li><b>快捷键：</b><code>X</code> 移出、<code>Z</code> 撤回、<code>C</code> 洗牌、<code>R</code> 换图重开、<code>M</code> 静音。</li>
@@ -677,7 +1097,296 @@
       'use strict';
 
       // ============================================================
-      // 1. Seeded PRNG (Mulberry32) for High-Randomness Layouts
+      // 0. Shared Utilities, Toast, AudioFX & View Router
+      // ============================================================
+      let activeView = 'home'; // 'home' | 'sheep' | 'sudoku'
+      let toastTimer = null;
+
+      const sharedUI = {
+        homeView: document.getElementById('homeView'),
+        sheepView: document.getElementById('sheepView'),
+        sudokuView: document.getElementById('sudokuView'),
+        toast: document.getElementById('toast'),
+        homeSheepStat: document.getElementById('homeSheepStat'),
+        homeSudokuStat: document.getElementById('homeSudokuStat'),
+        btnEnterSheep: document.getElementById('btnEnterSheep'),
+        btnEnterSudoku: document.getElementById('btnEnterSudoku'),
+        btnSheepHome: document.getElementById('btnSheepHome'),
+        btnSudokuHome: document.getElementById('btnSudokuHome'),
+        resultModal: document.getElementById('resultModal'),
+        modalEmoji: document.getElementById('modalEmoji'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalDesc: document.getElementById('modalDesc'),
+        statTime: document.getElementById('statTime'),
+        statSteps: document.getElementById('statSteps'),
+        statWins: document.getElementById('statWins'),
+        statLbl1: document.getElementById('statLbl1'),
+        statLbl2: document.getElementById('statLbl2'),
+        statLbl3: document.getElementById('statLbl3'),
+        modalActions: document.getElementById('modalActions')
+      };
+
+      function showToast(msg) {
+        sharedUI.toast.textContent = msg;
+        sharedUI.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => sharedUI.toast.classList.remove('show'), 1900);
+      }
+
+      function formatTime(sec) {
+        if (sec == null || !isFinite(sec)) return '--:--';
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function openModal(el) { el.classList.add('open'); }
+      function closeModal(el) { el.classList.remove('open'); }
+
+      const AudioFX = (() => {
+        let ctx = null;
+        let muted = false;
+        let bgmEnabled = true;
+        let bgmMode = 'sheep'; // 'sheep' (魔性洗脑电音) | 'sudoku' (牧场轻音)
+        let bgmTimer = null;
+        let bgmStep = 0;
+        let bgmStarted = false;
+
+        // Note frequencies (Hz)
+        const N = {
+          C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+          C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+          C6: 1046.50, D6: 1174.66, E6: 1318.51
+        };
+
+        // 魔改魔性洗脑主旋律 (32 eighth-note steps, bouncy syncopated sheep-disco earworm!)
+        const SHEEP_LEAD_A = [
+          N.E5, 0, N.G5, N.A5,  N.G5, N.E5, N.D5, 0,
+          N.C5, N.D5, N.E5, 0,  N.G5, 0, N.E5, 0,
+          N.A5, 0, N.G5, N.E5,  N.D5, N.E5, N.G5, 0,
+          N.E5, N.D5, N.C5, N.D5, N.E5, 0, 0, 0
+        ];
+        // Second-bar cheeky high-octave 魔改 variation
+        const SHEEP_LEAD_B = [
+          N.E5, N.G5, N.A5, N.C6,  N.A5, N.G5, N.E5, 0,
+          N.D5, N.E5, N.G5, N.A5,  N.G5, 0, N.E5, 0,
+          N.C6, 0, N.A5, N.G5,     N.E5, N.G5, N.A5, N.G5,
+          N.E5, N.D5, N.C5, N.G4,  N.C5, 0, N.E5, 0
+        ];
+        const SHEEP_BASS = [
+          N.C3, 0, N.G3, 0,  N.C3, 0, N.G3, 0,
+          N.A3, 0, N.E3, 0,  N.A3, 0, N.E3, 0,
+          N.F3, 0, N.C3, 0,  N.G3, 0, N.D3, 0,
+          N.C3, 0, N.G3, 0,  N.C3, N.G3, N.C3, 0
+        ];
+
+        // 牧场数独轻音盒旋律 (gentle kalimba/music-box loop)
+        const SUDOKU_LEAD = [
+          N.C5, 0, N.E5, 0,  N.G5, 0, N.E5, 0,
+          N.A4, 0, N.C5, 0,  N.E5, 0, 0, 0,
+          N.F4, 0, N.A4, 0,  N.C5, 0, N.A4, 0,
+          N.G4, 0, N.B4, 0,  N.D5, 0, 0, 0
+        ];
+
+        function ensureCtx(allowWhenMuted = false) {
+          if (muted && !allowWhenMuted) return null;
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function tone(freq, duration, type = 'sine', gainVal = 0.14, delay = 0, slideTo = null) {
+          const ac = ensureCtx(false);
+          if (!ac) return;
+          const now = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        function bgmNote(ac, freq, dur, type, vol, slideTo = null) {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+          gain.gain.setValueAtTime(0.0008, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0006, now + dur);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        function bgmNoise(ac, dur, vol) {
+          const bufLen = Math.floor(ac.sampleRate * dur);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          const srcNode = ac.createBufferSource();
+          srcNode.buffer = buf;
+          const filter = ac.createBiquadFilter();
+          filter.type = 'highpass';
+          filter.frequency.value = 5200;
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(vol, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + dur);
+          srcNode.connect(filter);
+          filter.connect(gain);
+          gain.connect(ac.destination);
+          srcNode.start();
+        }
+
+        function stepBgm() {
+          if (!bgmEnabled || document.hidden) return;
+          const ac = ensureCtx(true);
+          if (!ac || ac.state !== 'running') return;
+
+          const idx = bgmStep % 32;
+          const barPair = Math.floor(bgmStep / 32) % 2;
+
+          if (bgmMode === 'sheep') {
+            // Bouncy 魔性洗脑羊群电音
+            const lead = (barPair === 0 ? SHEEP_LEAD_A : SHEEP_LEAD_B)[idx];
+            const bass = SHEEP_BASS[idx];
+            if (lead) {
+              bgmNote(ac, lead, 0.16, 'square', 0.042);
+              bgmNote(ac, lead * 2, 0.09, 'triangle', 0.022);
+            }
+            if (bass) {
+              bgmNote(ac, bass, 0.19, 'triangle', 0.075);
+            }
+            // Punchy kick on 0, 4, 8... and offbeat cheeky hi-hat
+            if (idx % 4 === 0) {
+              bgmNote(ac, 145, 0.09, 'sine', 0.11, 44);
+            } else if (idx % 4 === 2) {
+              bgmNoise(ac, 0.045, 0.032);
+            }
+            // Cheeky "咩~" pitch chirp at the end of 2nd bar
+            if (barPair === 1 && idx === 30) {
+              bgmNote(ac, 680, 0.14, 'sawtooth', 0.028, 920);
+            }
+          } else {
+            // 牧场轻音盒 (Sudoku)
+            const lead = SUDOKU_LEAD[idx];
+            if (lead) {
+              bgmNote(ac, lead, 0.36, 'sine', 0.045);
+              bgmNote(ac, lead * 0.5, 0.42, 'triangle', 0.024);
+            }
+          }
+          bgmStep += 1;
+        }
+
+        function startBgmLoop() {
+          if (bgmTimer) clearInterval(bgmTimer);
+          const intervalMs = bgmMode === 'sheep' ? 225 : 290; // ~133 BPM for 羊了个羊, ~103 BPM for 数独
+          bgmTimer = setInterval(stepBgm, intervalMs);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+          } else if (bgmEnabled && bgmStarted) {
+            startBgmLoop();
+          }
+        });
+
+        return {
+          get muted() { return muted; },
+          get bgmEnabled() { return bgmEnabled; },
+          unlockAndStartBgm() {
+            ensureCtx(true);
+            bgmStarted = true;
+            if (bgmEnabled && !bgmTimer) startBgmLoop();
+            syncSoundButtons();
+          },
+          setBgmMode(mode) {
+            if (bgmMode === mode) return;
+            bgmMode = mode;
+            bgmStep = 0;
+            if (bgmEnabled && bgmStarted) startBgmLoop();
+          },
+          toggleBgm() {
+            bgmEnabled = !bgmEnabled;
+            if (bgmEnabled) {
+              ensureCtx(true);
+              bgmStarted = true;
+              startBgmLoop();
+            } else if (bgmTimer) {
+              clearInterval(bgmTimer);
+              bgmTimer = null;
+            }
+            syncSoundButtons();
+            return bgmEnabled;
+          },
+          toggleMute() {
+            muted = !muted;
+            syncSoundButtons();
+            return muted;
+          },
+          click() { tone(520, 0.075, 'triangle', 0.15, 0, 680); },
+          softTap() { tone(440, 0.055, 'sine', 0.1, 0, 520); },
+          blocked() { tone(170, 0.09, 'sawtooth', 0.06, 0, 120); },
+          match(combo = 1) {
+            const base = 523.25 * Math.pow(1.06, Math.min(combo - 1, 6));
+            tone(base, 0.12, 'triangle', 0.15, 0);
+            tone(base * 1.25, 0.13, 'triangle', 0.15, 0.055);
+            tone(base * 1.5, 0.22, 'sine', 0.17, 0.11);
+          },
+          prop() {
+            tone(420, 0.11, 'sine', 0.12, 0, 740);
+            tone(660, 0.14, 'triangle', 0.1, 0.06, 880);
+          },
+          win() {
+            [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, 0.28, 'triangle', 0.16, i * 0.1));
+          },
+          lose() {
+            [392, 349.23, 311.13, 261.63].forEach((n, i) => tone(n, 0.24, 'sawtooth', 0.08, i * 0.12));
+          }
+        };
+      })();
+
+      function syncSoundButtons() {
+        const icon = AudioFX.muted ? '🔇' : '🔊';
+        [document.getElementById('btnSound'), document.getElementById('btnSdSound')].forEach(btn => {
+          if (!btn) return;
+          btn.textContent = icon;
+          btn.classList.toggle('active', AudioFX.muted);
+        });
+        const bgmOn = AudioFX.bgmEnabled;
+        [document.getElementById('btnBgm'), document.getElementById('btnSdBgm')].forEach(btn => {
+          if (!btn) return;
+          btn.textContent = bgmOn ? '🎵' : '🎶';
+          btn.classList.toggle('active', bgmOn);
+          btn.style.opacity = bgmOn ? '1' : '0.55';
+        });
+        const homeBgm = document.getElementById('btnHomeBgm');
+        if (homeBgm) {
+          homeBgm.textContent = bgmOn ? '🎵 魔性BGM: 开' : '🔇 魔性BGM: 关';
+          homeBgm.classList.toggle('on', bgmOn);
+        }
+      }
+
+      // ============================================================
+      // 1. Seeded PRNG & Sheep Game Engine
       // ============================================================
       function createRng(seed) {
         let a = seed >>> 0;
@@ -706,78 +1415,6 @@
         return arr;
       }
 
-      // ============================================================
-      // 2. Audio Synthesizer (Web Audio API, zero external files)
-      // ============================================================
-      const AudioFX = (() => {
-        let ctx = null;
-        let muted = false;
-
-        function ensureCtx() {
-          if (muted) return null;
-          if (!ctx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return null;
-            ctx = new AC();
-          }
-          if (ctx.state === 'suspended') {
-            ctx.resume().catch(() => {});
-          }
-          return ctx;
-        }
-
-        function tone(freq, duration, type = 'sine', gainVal = 0.14, delay = 0, slideTo = null) {
-          const ac = ensureCtx();
-          if (!ac) return;
-          const now = ac.currentTime + delay;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          if (slideTo) {
-            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
-          }
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + duration + 0.02);
-        }
-
-        return {
-          get muted() { return muted; },
-          toggleMute() {
-            muted = !muted;
-            return muted;
-          },
-          click() { tone(520, 0.075, 'triangle', 0.15, 0, 680); },
-          blocked() { tone(170, 0.09, 'sawtooth', 0.06, 0, 120); },
-          match(combo = 1) {
-            const base = 523.25 * Math.pow(1.06, Math.min(combo - 1, 6));
-            tone(base, 0.12, 'triangle', 0.15, 0);
-            tone(base * 1.25, 0.13, 'triangle', 0.15, 0.055);
-            tone(base * 1.5, 0.22, 'sine', 0.17, 0.11);
-          },
-          prop() {
-            tone(420, 0.11, 'sine', 0.12, 0, 740);
-            tone(660, 0.14, 'triangle', 0.1, 0.06, 880);
-          },
-          win() {
-            const notes = [523.25, 659.25, 783.99, 1046.5];
-            notes.forEach((n, i) => tone(n, 0.28, 'triangle', 0.16, i * 0.1));
-          },
-          lose() {
-            const notes = [392, 349.23, 311.13, 261.63];
-            notes.forEach((n, i) => tone(n, 0.24, 'sawtooth', 0.08, i * 0.12));
-          }
-        };
-      })();
-
-      // ============================================================
-      // 3. Vector Tile Icons (15 distinct farm/sheep themes)
-      // ============================================================
       const TILE_TYPES = [
         { id: 'grass',    name: '青草',   bg: '#eefce2' },
         { id: 'carrot',   name: '胡萝卜', bg: '#fff4e6' },
@@ -804,7 +1441,7 @@
         ctx.lineJoin = 'round';
 
         switch (typeId) {
-          case 'grass': {
+          case 'grass':
             ctx.fillStyle = '#38b000';
             ctx.strokeStyle = '#1b5e20';
             ctx.lineWidth = Math.max(1.5, size * 0.045);
@@ -820,8 +1457,7 @@
             ctx.fill();
             ctx.stroke();
             break;
-          }
-          case 'carrot': {
+          case 'carrot':
             ctx.rotate(-0.55);
             ctx.fillStyle = '#2ecc71';
             ctx.strokeStyle = '#1e7e34';
@@ -842,15 +1478,8 @@
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(-r * 0.22, -r * 0.18);
-            ctx.lineTo(r * 0.08, -r * 0.18);
-            ctx.moveTo(-r * 0.05, r * 0.15);
-            ctx.lineTo(r * 0.2, r * 0.15);
-            ctx.stroke();
             break;
-          }
-          case 'corn': {
+          case 'corn':
             ctx.rotate(0.28);
             ctx.fillStyle = '#fbbf24';
             ctx.strokeStyle = '#92400e';
@@ -859,21 +1488,8 @@
             ctx.ellipse(0, -r * 0.12, r * 0.42, r * 0.78, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            ctx.strokeStyle = 'rgba(146, 64, 14, 0.45)';
-            ctx.lineWidth = Math.max(1, size * 0.025);
-            for (let y = -0.55; y <= 0.25; y += 0.26) {
-              ctx.beginPath();
-              ctx.moveTo(-r * 0.34, r * y);
-              ctx.lineTo(r * 0.34, r * y);
-              ctx.stroke();
-            }
-            ctx.beginPath();
-            ctx.moveTo(0, -r * 0.85);
-            ctx.lineTo(0, r * 0.4);
-            ctx.stroke();
             ctx.fillStyle = '#4ade80';
             ctx.strokeStyle = '#166534';
-            ctx.lineWidth = Math.max(1.4, size * 0.042);
             ctx.beginPath();
             ctx.moveTo(-r * 0.58, -r * 0.05);
             ctx.quadraticCurveTo(-r * 0.65, r * 0.72, 0, r * 0.86);
@@ -887,8 +1503,7 @@
             ctx.fill();
             ctx.stroke();
             break;
-          }
-          case 'cabbage': {
+          case 'cabbage':
             ctx.fillStyle = '#4ade80';
             ctx.strokeStyle = '#15803d';
             ctx.lineWidth = Math.max(1.4, size * 0.042);
@@ -908,17 +1523,8 @@
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(0, r * 0.78);
-            ctx.lineTo(0, -r * 0.1);
-            ctx.moveTo(-r * 0.18, r * 0.65);
-            ctx.lineTo(-r * 0.25, r * 0.05);
-            ctx.moveTo(r * 0.18, r * 0.65);
-            ctx.lineTo(r * 0.25, r * 0.05);
-            ctx.stroke();
             break;
-          }
-          case 'bell': {
+          case 'bell':
             ctx.strokeStyle = '#854d0e';
             ctx.lineWidth = Math.max(1.5, size * 0.044);
             ctx.beginPath();
@@ -936,14 +1542,11 @@
             ctx.fill();
             ctx.stroke();
             ctx.fillStyle = '#ef4444';
-            ctx.strokeStyle = '#991b1b';
             ctx.beginPath();
             ctx.arc(0, -r * 0.68, r * 0.16, 0, Math.PI * 2);
             ctx.fill();
-            ctx.stroke();
             break;
-          }
-          case 'milk': {
+          case 'milk':
             ctx.fillStyle = '#ffffff';
             ctx.strokeStyle = '#1d4ed8';
             ctx.lineWidth = Math.max(1.5, size * 0.042);
@@ -967,8 +1570,7 @@
             ctx.fill();
             ctx.stroke();
             break;
-          }
-          case 'yarn': {
+          case 'yarn':
             ctx.strokeStyle = '#78350f';
             ctx.lineWidth = Math.max(2, size * 0.055);
             ctx.beginPath();
@@ -983,16 +1585,11 @@
             ctx.fill();
             ctx.stroke();
             ctx.strokeStyle = '#fbcfe8';
-            ctx.lineWidth = Math.max(1.4, size * 0.04);
             ctx.beginPath();
             ctx.arc(-r * 0.18, -r * 0.1, r * 0.55, -0.5, 1.4);
             ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(r * 0.24, r * 0.14, r * 0.5, 2.2, 4.1);
-            ctx.stroke();
             break;
-          }
-          case 'stump': {
+          case 'stump':
             ctx.fillStyle = '#a16207';
             ctx.strokeStyle = '#451a03';
             ctx.lineWidth = Math.max(1.5, size * 0.042);
@@ -1009,12 +1606,8 @@
             ctx.ellipse(0, -r * 0.28, r * 0.55, r * 0.28, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            ctx.beginPath();
-            ctx.ellipse(0, -r * 0.28, r * 0.26, r * 0.12, 0, 0, Math.PI * 2);
-            ctx.stroke();
             break;
-          }
-          case 'fire': {
+          case 'fire':
             ctx.strokeStyle = '#78350f';
             ctx.lineWidth = Math.max(3, size * 0.09);
             ctx.beginPath();
@@ -1041,8 +1634,7 @@
             ctx.quadraticCurveTo(-r * 0.32, r * 0.08, 0, -r * 0.35);
             ctx.fill();
             break;
-          }
-          case 'scissors': {
+          case 'scissors':
             ctx.strokeStyle = '#475569';
             ctx.lineWidth = Math.max(2.6, size * 0.075);
             ctx.beginPath();
@@ -1059,13 +1651,8 @@
             ctx.beginPath();
             ctx.arc(r * 0.42, r * 0.52, r * 0.26, 0, Math.PI * 2);
             ctx.stroke();
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.arc(0, -r * 0.12, r * 0.1, 0, Math.PI * 2);
-            ctx.fill();
             break;
-          }
-          case 'bucket': {
+          case 'bucket':
             ctx.strokeStyle = '#475569';
             ctx.lineWidth = Math.max(1.8, size * 0.048);
             ctx.beginPath();
@@ -1088,8 +1675,7 @@
             ctx.fill();
             ctx.stroke();
             break;
-          }
-          case 'brush': {
+          case 'brush':
             ctx.rotate(-0.45);
             ctx.fillStyle = '#d97706';
             ctx.strokeStyle = '#78350f';
@@ -1106,8 +1692,7 @@
             ctx.fillStyle = '#92400e';
             ctx.fillRect(-r * 0.56, -r * 0.16, r * 1.12, r * 0.2);
             break;
-          }
-          case 'glove': {
+          case 'glove':
             ctx.fillStyle = '#fb923c';
             ctx.strokeStyle = '#9a3412';
             ctx.lineWidth = Math.max(1.5, size * 0.042);
@@ -1125,19 +1710,13 @@
             ctx.fill();
             ctx.stroke();
             break;
-          }
-          case 'apple': {
+          case 'apple':
             ctx.fillStyle = '#22c55e';
             ctx.strokeStyle = '#15803d';
             ctx.lineWidth = Math.max(1.3, size * 0.038);
             ctx.beginPath();
             ctx.ellipse(r * 0.22, -r * 0.72, r * 0.26, r * 0.14, -0.45, 0, Math.PI * 2);
             ctx.fill();
-            ctx.stroke();
-            ctx.strokeStyle = '#78350f';
-            ctx.beginPath();
-            ctx.moveTo(0, -r * 0.48);
-            ctx.lineTo(-r * 0.06, -r * 0.82);
             ctx.stroke();
             ctx.fillStyle = '#ef4444';
             ctx.strokeStyle = '#991b1b';
@@ -1148,13 +1727,8 @@
             ctx.bezierCurveTo(-r * 0.82, r * 0.65, -r * 0.68, -r * 0.62, 0, -r * 0.42);
             ctx.fill();
             ctx.stroke();
-            ctx.fillStyle = 'rgba(255,255,255,0.45)';
-            ctx.beginPath();
-            ctx.ellipse(-r * 0.3, -r * 0.08, r * 0.12, r * 0.24, 0.3, 0, Math.PI * 2);
-            ctx.fill();
             break;
-          }
-          case 'sheep': {
+          case 'sheep':
             ctx.strokeStyle = '#334155';
             ctx.lineWidth = Math.max(1.4, size * 0.042);
             ctx.fillStyle = '#475569';
@@ -1180,20 +1754,11 @@
             ctx.arc(-r * 0.18, r * 0.1, r * 0.08, 0, Math.PI * 2);
             ctx.arc(r * 0.18, r * 0.1, r * 0.08, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillStyle = '#fda4af';
-            ctx.beginPath();
-            ctx.arc(-r * 0.3, r * 0.26, r * 0.09, 0, Math.PI * 2);
-            ctx.arc(r * 0.3, r * 0.26, r * 0.09, 0, Math.PI * 2);
-            ctx.fill();
             break;
-          }
         }
         ctx.restore();
       }
 
-      // ============================================================
-      // 4. 10 Progressive Levels + Endless Procedural Random Generator
-      // ============================================================
       const LEVELS = [
         { id: 1,  name: '第1关 · 新手热身',   stars: 1, types: 3,  targetTiles: 18,  layers: 2,  sideStack: 0,  centerStack: 0,  templates: ['warmup'] },
         { id: 2,  name: '第2关 · 青草牧场',   stars: 1, types: 7,  targetTiles: 54,  layers: 4,  sideStack: 6,  centerStack: 0,  templates: ['pyramid', 'diamond'] },
@@ -1222,12 +1787,10 @@
           return coords;
         }
 
-        const baseCols = 6;
-        const baseRows = 5;
-        for (let r = 0; r < baseRows; r++) {
-          for (let c = 0; c < baseCols; c++) {
-            const gx = (c - (baseCols - 1) / 2) + (jitterX * 0.5);
-            const gy = (r - (baseRows - 1) / 2) - 0.55 + (jitterY * 0.5);
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 6; c++) {
+            const gx = (c - 2.5) + (jitterX * 0.5);
+            const gy = (r - 2) - 0.55 + (jitterY * 0.5);
             const ax = Math.abs(gx);
             const ay = Math.abs(gy + 0.55);
 
@@ -1266,35 +1829,25 @@
 
         if (levelCfg.id === 1) {
           for (let z = 0; z < 2; z++) {
-            const pts = buildTemplateCandidates('warmup', z, 2, rng);
-            pts.forEach(([gx, gy]) => slots.push({ gx, gy, z, group: 'main' }));
+            buildTemplateCandidates('warmup', z, 2, rng).forEach(([gx, gy]) => slots.push({ gx, gy, z, group: 'main' }));
           }
           return { slots, templateName: '热身九宫格', typesCount: 3 };
         }
 
         const isEndless = !!levelCfg.endless;
-        const targetTotal = isEndless
-          ? Math.floor((144 + rng() * 96) / 3) * 3
-          : levelCfg.targetTiles;
+        const targetTotal = isEndless ? Math.floor((144 + rng() * 96) / 3) * 3 : levelCfg.targetTiles;
         const layers = isEndless ? (7 + Math.floor(rng() * 6)) : levelCfg.layers;
         const sideCount = isEndless ? (10 + Math.floor(rng() * 12)) : levelCfg.sideStack;
         const centerCount = isEndless ? (rng() < 0.5 ? 6 + Math.floor(rng() * 6) : 0) : levelCfg.centerStack;
 
-        // Pick primary & secondary templates randomly
         const tplIdx = Math.floor(rng() * levelCfg.templates.length);
         const mainTpl = levelCfg.templates[tplIdx];
         const altTpl = levelCfg.templates[(tplIdx + 1) % levelCfg.templates.length];
         const tplNames = {
-          pyramid: '金字塔阵',
-          twinTowers: '双塔对峙',
-          diamond: '菱形迷阵',
-          fortress: '回字堡垒',
-          cross: '十字交错',
-          fourCorners: '四角封锁',
-          chaos: '混沌叠层'
+          pyramid: '金字塔阵', twinTowers: '双塔对峙', diamond: '菱形迷阵',
+          fortress: '回字堡垒', cross: '十字交错', fourCorners: '四角封锁', chaos: '混沌叠层'
         };
 
-        // 1. Add side blind stacks (randomized slightly in depth)
         const sideVariance = Math.floor((rng() - 0.5) * 4);
         const actualSide = Math.max(4, sideCount + sideVariance);
         for (let i = 0; i < actualSide; i++) {
@@ -1303,21 +1856,18 @@
           slots.push({ gx: 2.68 - i * step, gy: 2.48, z: i, group: 'right' });
         }
 
-        // Optional 3rd bottom-center blind stack on high levels
         if (centerCount > 0) {
           for (let i = 0; i < centerCount; i++) {
             slots.push({ gx: (i % 2 === 0 ? -0.06 : 0.06), gy: 2.48 - i * 0.035, z: i, group: 'center' });
           }
         }
 
-        // 2. Build main board layers up to targetTotal
         const mainNeed = Math.max(18, targetTotal - slots.length);
         const mainSlots = [];
         for (let z = 0; z < layers; z++) {
           const tpl = (z >= Math.floor(layers * 0.6) && rng() < 0.45) ? altTpl : mainTpl;
           const pts = buildTemplateCandidates(tpl, z, layers, rng);
           shuffleWithRng(pts, rng);
-          // Randomly carve out 0-20% holes for organic randomness
           const holeRate = levelCfg.id >= 4 ? (0.05 + rng() * 0.16) : 0.04;
           const keepCount = Math.max(2, Math.floor(pts.length * (1 - holeRate)));
           for (let k = 0; k < keepCount; k++) {
@@ -1325,29 +1875,23 @@
           }
         }
 
-        // If mainSlots is short of mainNeed, add extra deep random sub-stacks in the core
         let extraZ = layers;
         while (mainSlots.length < mainNeed && extraZ < layers + 8) {
           const pts = buildTemplateCandidates('chaos', extraZ % layers, layers, rng);
           shuffleWithRng(pts, rng);
           pts.slice(0, 6).forEach(([gx, gy]) => {
-            if (mainSlots.length < mainNeed) {
-              mainSlots.push({ gx, gy, z: extraZ, group: 'main' });
-            }
+            if (mainSlots.length < mainNeed) mainSlots.push({ gx, gy, z: extraZ, group: 'main' });
           });
           extraZ++;
         }
 
-        // If mainSlots exceeds mainNeed, trim from highest layers first (preserving base shape)
         if (mainSlots.length > mainNeed) {
           mainSlots.sort((a, b) => a.z - b.z);
           mainSlots.length = mainNeed;
         }
 
         slots.push(...mainSlots);
-        while (slots.length % 3 !== 0) {
-          slots.pop();
-        }
+        while (slots.length % 3 !== 0) slots.pop();
 
         return {
           slots,
@@ -1356,14 +1900,11 @@
         };
       }
 
-      // ============================================================
-      // 5. Game State & Layout Engine
-      // ============================================================
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
       const stageWrap = document.getElementById('stageWrap');
 
-      const ui = {
+      const sheepUI = {
         remainCount: document.getElementById('remainCount'),
         timerText: document.getElementById('timerText'),
         winStreakText: document.getElementById('winStreakText'),
@@ -1381,43 +1922,33 @@
         badgeMoveOut: document.getElementById('badgeMoveOut'),
         badgeUndo: document.getElementById('badgeUndo'),
         badgeShuffle: document.getElementById('badgeShuffle'),
-        toast: document.getElementById('toast'),
         levelModal: document.getElementById('levelModal'),
         levelGrid: document.getElementById('levelGrid'),
         btnCloseLevels: document.getElementById('btnCloseLevels'),
-        resultModal: document.getElementById('resultModal'),
-        modalEmoji: document.getElementById('modalEmoji'),
-        modalTitle: document.getElementById('modalTitle'),
-        modalDesc: document.getElementById('modalDesc'),
-        statTime: document.getElementById('statTime'),
-        statSteps: document.getElementById('statSteps'),
-        statWins: document.getElementById('statWins'),
-        modalActions: document.getElementById('modalActions'),
         helpModal: document.getElementById('helpModal'),
         btnCloseHelp: document.getElementById('btnCloseHelp')
       };
 
-      const STORAGE_KEY = 'ylgy_pure_stats_v2';
-      let persistentStats = { wins: 0, clearedLevels: [] };
+      const SHEEP_STORAGE_KEY = 'ylgy_pure_stats_v2';
+      let sheepStats = { wins: 0, clearedLevels: [] };
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(SHEEP_STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed && typeof parsed.wins === 'number') persistentStats.wins = parsed.wins;
-          if (parsed && Array.isArray(parsed.clearedLevels)) persistentStats.clearedLevels = parsed.clearedLevels;
+          if (parsed && typeof parsed.wins === 'number') sheepStats.wins = parsed.wins;
+          if (parsed && Array.isArray(parsed.clearedLevels)) sheepStats.clearedLevels = parsed.clearedLevels;
         }
       } catch (_) {}
 
-      function saveStats() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(persistentStats));
-        } catch (_) {}
+      function saveSheepStats() {
+        try { localStorage.setItem(SHEEP_STORAGE_KEY, JSON.stringify(sheepStats)); } catch (_) {}
       }
 
-      const state = {
-        levelId: 1,
+      const sheepState = {
+        initialized: false,
+        levelId: 2,
         seed: randomSeed(),
-        templateName: '热身九宫格',
+        templateName: '金字塔阵',
         infiniteProps: false,
         status: 'playing',
         tiles: [],
@@ -1430,9 +1961,7 @@
         steps: 0,
         combo: 0,
         lastMatchTime: 0,
-        startTime: Date.now(),
         elapsedSec: 0,
-        reviveUsed: 0,
         hoveredTileId: null,
         layout: {
           w: 400, h: 600, tileW: 48, tileH: 54,
@@ -1441,27 +1970,12 @@
         }
       };
 
-      let timerInterval = null;
-      let rafId = null;
-      let toastTimer = null;
-
-      function showToast(msg) {
-        ui.toast.textContent = msg;
-        ui.toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => ui.toast.classList.remove('show'), 1900);
-      }
-
-      function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      }
+      let sheepRafId = null;
 
       function initGrassDecor() {
-        state.grassTufts = [];
+        sheepState.grassTufts = [];
         for (let i = 0; i < 18; i++) {
-          state.grassTufts.push({
+          sheepState.grassTufts.push({
             rx: Math.random(),
             ry: Math.random() * 0.85,
             scale: 0.7 + Math.random() * 0.7,
@@ -1470,8 +1984,9 @@
         }
       }
 
-      function computeLayout() {
+      function computeSheepLayout() {
         const rect = stageWrap.getBoundingClientRect();
+        if (rect.width < 50 || rect.height < 50) return;
         const w = Math.max(280, Math.floor(rect.width));
         const h = Math.max(360, Math.floor(rect.height));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1492,23 +2007,19 @@
         const dockH = tileH + 18;
         const dockX = (w - dockW) / 2;
         const dockY = h - dockH - 8;
-
         const holdY = dockY - tileH - 12;
-        const boardTop = 14;
-        const boardBottom = holdY - 12;
 
-        state.layout = {
+        sheepState.layout = {
           w, h, tileW, tileH,
           boardCenterX: w / 2,
-          boardCenterY: (boardTop + boardBottom) / 2,
+          boardCenterY: (14 + (holdY - 12)) / 2,
           holdY, dockX, dockY, dockW, dockH, dockPad, slotGap
         };
-
-        syncAllTargetPositions(true);
+        syncSheepTargets(true);
       }
 
       function getBoardPos(gx, gy) {
-        const L = state.layout;
+        const L = sheepState.layout;
         const availW = L.w - L.tileW * 1.35;
         const availH = Math.max(180, (L.holdY - 26) - L.tileH * 1.15);
         const stepX = Math.min(L.tileW * 1.02, availW / 6.1);
@@ -1520,7 +2031,7 @@
       }
 
       function getHoldPos(pileIdx, stackIdx) {
-        const L = state.layout;
+        const L = sheepState.layout;
         const totalW = L.tileW * 3 + 28;
         const startX = (L.w - totalW) / 2;
         return {
@@ -1530,90 +2041,79 @@
       }
 
       function getDockPos(slotIdx) {
-        const L = state.layout;
+        const L = sheepState.layout;
         return {
           x: L.dockX + L.dockPad + slotIdx * (L.tileW + L.slotGap),
           y: L.dockY + 8
         };
       }
 
-      function syncAllTargetPositions(immediate = false) {
-        state.tiles.forEach(t => {
+      function syncSheepTargets(immediate = false) {
+        sheepState.tiles.forEach(t => {
           if (t.location === 'board') {
             const p = getBoardPos(t.gx, t.gy);
-            t.tx = p.x;
-            t.ty = p.y;
+            t.tx = p.x; t.ty = p.y;
             if (immediate) { t.x = p.x; t.y = p.y; }
           }
         });
-        state.holding.forEach((pile, pileIdx) => {
+        sheepState.holding.forEach((pile, pileIdx) => {
           pile.forEach((t, stackIdx) => {
             const p = getHoldPos(pileIdx, stackIdx);
-            t.tx = p.x;
-            t.ty = p.y;
+            t.tx = p.x; t.ty = p.y;
             if (immediate) { t.x = p.x; t.y = p.y; }
           });
         });
-        state.dock.forEach((t, idx) => {
+        sheepState.dock.forEach((t, idx) => {
           const p = getDockPos(idx);
-          t.tx = p.x;
-          t.ty = p.y;
+          t.tx = p.x; t.ty = p.y;
           if (immediate) { t.x = p.x; t.y = p.y; }
         });
       }
 
       function updateBlockedStatus() {
-        const boardTiles = state.tiles.filter(t => t.location === 'board');
+        const boardTiles = sheepState.tiles.filter(t => t.location === 'board');
         for (let i = 0; i < boardTiles.length; i++) {
           const a = boardTiles[i];
           let blocked = false;
           for (let j = 0; j < boardTiles.length; j++) {
             const b = boardTiles[j];
-            if (b.z > a.z) {
-              if (Math.abs(b.gx - a.gx) < 0.92 && Math.abs(b.gy - a.gy) < 0.92) {
-                blocked = true;
-                break;
-              }
+            if (b.z > a.z && Math.abs(b.gx - a.gx) < 0.92 && Math.abs(b.gy - a.gy) < 0.92) {
+              blocked = true;
+              break;
             }
           }
           a.blocked = blocked;
         }
-        state.holding.forEach(pile => {
-          pile.forEach((t, idx) => {
-            t.blocked = idx < pile.length - 1;
-          });
+        sheepState.holding.forEach(pile => {
+          pile.forEach((t, idx) => { t.blocked = idx < pile.length - 1; });
         });
       }
 
-      // ============================================================
-      // 6. Start / Reset Level & Level Selector UI
-      // ============================================================
       function getLevelConfig(id) {
         return LEVELS.find(l => l.id === id) || LEVELS[0];
       }
 
-      function startGame(levelId = state.levelId, newSeed = randomSeed()) {
+      function startSheepGame(levelId = sheepState.levelId, newSeed = randomSeed()) {
         const cfg = getLevelConfig(levelId);
-        state.levelId = cfg.id;
-        state.seed = newSeed;
-        state.status = 'playing';
-        state.dock = [];
-        state.holding = [[], [], []];
-        state.history = [];
-        state.particles = [];
-        state.props = { moveOut: 3, undo: 3, shuffle: 3 };
-        state.steps = 0;
-        state.combo = 0;
-        state.reviveUsed = 0;
-        state.startTime = Date.now();
-        state.elapsedSec = 0;
-        state.hoveredTileId = null;
+        sheepState.initialized = true;
+        sheepState.levelId = cfg.id;
+        sheepState.seed = newSeed;
+        sheepState.status = 'playing';
+        sheepState.dock = [];
+        sheepState.holding = [[], [], []];
+        sheepState.history = [];
+        sheepState.particles = [];
+        sheepState.props = { moveOut: 3, undo: 3, shuffle: 3 };
+        sheepState.steps = 0;
+        sheepState.combo = 0;
+        sheepState.elapsedSec = 0;
+        sheepState.hoveredTileId = null;
 
-        closeModal(ui.resultModal);
-        closeModal(ui.levelModal);
+        closeModal(sharedUI.resultModal);
+        closeModal(sheepUI.levelModal);
 
         const generated = generateLevelSlots(cfg, newSeed);
-        state.templateName = generated.templateName;
+        sheepState.templateName = generated.templateName;
 
         const rng = createRng(newSeed ^ 0x9E3779B9);
         const allTypes = shuffleWithRng(TILE_TYPES.slice(), rng).slice(0, generated.typesCount);
@@ -1625,22 +2125,18 @@
         }
         shuffleWithRng(typePool, rng);
 
-        state.tiles = generated.slots.map((s, idx) => {
+        sheepState.tiles = generated.slots.map((s, idx) => {
           const pos = getBoardPos(s.gx, s.gy);
           return {
             id: idx + 1,
             type: typePool[idx],
-            gx: s.gx,
-            gy: s.gy,
-            z: s.z,
-            group: s.group,
+            gx: s.gx, gy: s.gy, z: s.z,
             location: 'board',
             holdPile: -1,
             blocked: false,
             x: pos.x,
             y: pos.y - 26 - Math.min(s.z, 10) * 4,
-            tx: pos.x,
-            ty: pos.y,
+            tx: pos.x, ty: pos.y,
             pendingRemove: false,
             removeAt: 0,
             shakeUntil: 0
@@ -1648,28 +2144,20 @@
         });
 
         updateBlockedStatus();
-        updateHUD();
+        updateSheepHUD();
 
-        if (cfg.id > 1) {
-          showToast(`🎲 ${cfg.name} · ${state.templateName} (${state.tiles.length}张)`);
+        if (activeView === 'sheep' && cfg.id > 1) {
+          showToast(`🎲 ${cfg.name} · ${sheepState.templateName} (${sheepState.tiles.length}张)`);
         }
-
-        clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-          if (state.status === 'playing') {
-            state.elapsedSec = Math.floor((Date.now() - state.startTime) / 1000);
-            ui.timerText.textContent = formatTime(state.elapsedSec);
-          }
-        }, 500);
       }
 
       function renderLevelGrid() {
-        ui.levelGrid.innerHTML = '';
+        sheepUI.levelGrid.innerHTML = '';
         LEVELS.forEach(lv => {
-          const cleared = persistentStats.clearedLevels.includes(lv.id);
+          const cleared = sheepStats.clearedLevels.includes(lv.id);
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = 'level-card' + (lv.id === state.levelId ? ' active' : '') + (lv.endless ? ' endless' : '');
+          card.className = 'level-card' + (lv.id === sheepState.levelId ? ' active' : '') + (lv.endless ? ' endless' : '');
           const starsStr = '★'.repeat(lv.stars) + '☆'.repeat(5 - lv.stars);
           const metaStr = lv.endless
             ? '144~240张 · 7种随机阵型混合'
@@ -1684,49 +2172,45 @@
           `;
           card.addEventListener('click', () => {
             AudioFX.click();
-            startGame(lv.id, randomSeed());
+            startSheepGame(lv.id, randomSeed());
           });
-          ui.levelGrid.appendChild(card);
+          sheepUI.levelGrid.appendChild(card);
         });
       }
 
-      function updateHUD() {
-        const cfg = getLevelConfig(state.levelId);
-        const remaining = state.tiles.filter(t => t.location !== 'removed').length;
-        ui.remainCount.textContent = remaining;
-        ui.timerText.textContent = formatTime(state.elapsedSec);
-        const clearedMain = persistentStats.clearedLevels.filter(id => id <= 10).length;
-        ui.winStreakText.textContent = `无广告 · 已通 ${clearedMain}/10 关 · 胜场 ${persistentStats.wins}`;
-        ui.currentLevelName.textContent = cfg.name;
-        ui.seedTag.textContent = formatSeed(state.seed);
+      function updateSheepHUD() {
+        const cfg = getLevelConfig(sheepState.levelId);
+        const remaining = sheepState.tiles.filter(t => t.location !== 'removed').length;
+        sheepUI.remainCount.textContent = remaining;
+        sheepUI.timerText.textContent = formatTime(sheepState.elapsedSec);
+        const clearedMain = sheepStats.clearedLevels.filter(id => id <= 10).length;
+        sheepUI.winStreakText.textContent = `无广告 · 已通 ${clearedMain}/10 关 · 胜场 ${sheepStats.wins}`;
+        sheepUI.currentLevelName.textContent = cfg.name;
+        sheepUI.seedTag.textContent = formatSeed(sheepState.seed);
 
-        const inf = state.infiniteProps;
-        ui.btnInfToggle.classList.toggle('on', inf);
+        const inf = sheepState.infiniteProps;
+        sheepUI.btnInfToggle.classList.toggle('on', inf);
 
         const updatePropBtn = (btn, badge, count, extraDisabled) => {
           btn.classList.toggle('inf', inf);
           badge.textContent = inf ? '∞' : String(count);
-          btn.disabled = state.status !== 'playing' || (!inf && count <= 0) || extraDisabled;
+          btn.disabled = sheepState.status !== 'playing' || (!inf && count <= 0) || extraDisabled;
         };
 
-        const activeDockCount = state.dock.filter(t => !t.pendingRemove).length;
-        const boardCount = state.tiles.filter(t => t.location === 'board').length;
+        const activeDockCount = sheepState.dock.filter(t => !t.pendingRemove).length;
+        const boardCount = sheepState.tiles.filter(t => t.location === 'board').length;
 
-        updatePropBtn(ui.btnMoveOut, ui.badgeMoveOut, state.props.moveOut, activeDockCount === 0);
-        updatePropBtn(ui.btnUndo, ui.badgeUndo, state.props.undo, state.history.length === 0);
-        updatePropBtn(ui.btnShuffle, ui.badgeShuffle, state.props.shuffle, boardCount <= 1);
+        updatePropBtn(sheepUI.btnMoveOut, sheepUI.badgeMoveOut, sheepState.props.moveOut, activeDockCount === 0);
+        updatePropBtn(sheepUI.btnUndo, sheepUI.badgeUndo, sheepState.props.undo, sheepState.history.length === 0);
+        updatePropBtn(sheepUI.btnShuffle, sheepUI.badgeShuffle, sheepState.props.shuffle, boardCount <= 1);
       }
 
-      // ============================================================
-      // 7. Gameplay Actions (Click Tile, Match, Props, Revive)
-      // ============================================================
       function spawnBurst(cx, cy, color = '#fde047', count = 14) {
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
           const speed = 1.6 + Math.random() * 3.4;
-          state.particles.push({
-            x: cx,
-            y: cy,
+          sheepState.particles.push({
+            x: cx, y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 1.2,
             size: 3 + Math.random() * 4.5,
@@ -1738,23 +2222,22 @@
       }
 
       function pickTile(tile) {
-        if (state.status !== 'playing') return;
+        if (sheepState.status !== 'playing') return;
         if (tile.blocked || tile.pendingRemove) {
           AudioFX.blocked();
           tile.shakeUntil = performance.now() + 180;
           return;
         }
-
-        const activeDock = state.dock.filter(t => !t.pendingRemove);
+        const activeDock = sheepState.dock.filter(t => !t.pendingRemove);
         if (activeDock.length >= 7) return;
 
         AudioFX.click();
-        state.steps += 1;
+        sheepState.steps += 1;
 
         const prevLoc = tile.location;
         const prevHoldPile = tile.holdPile;
         if (prevLoc === 'holding') {
-          const pile = state.holding[prevHoldPile];
+          const pile = sheepState.holding[prevHoldPile];
           const idx = pile.indexOf(tile);
           if (idx !== -1) pile.splice(idx, 1);
         }
@@ -1762,21 +2245,20 @@
         tile.location = 'dock';
         tile.holdPile = -1;
 
-        let insertIdx = state.dock.length;
-        for (let i = state.dock.length - 1; i >= 0; i--) {
-          if (state.dock[i].type === tile.type && !state.dock[i].pendingRemove) {
+        let insertIdx = sheepState.dock.length;
+        for (let i = sheepState.dock.length - 1; i >= 0; i--) {
+          if (sheepState.dock[i].type === tile.type && !sheepState.dock[i].pendingRemove) {
             insertIdx = i + 1;
             break;
           }
         }
-        state.dock.splice(insertIdx, 0, tile);
-
-        state.history.push({ tile, prevLoc, prevHoldPile });
+        sheepState.dock.splice(insertIdx, 0, tile);
+        sheepState.history.push({ tile, prevLoc, prevHoldPile });
 
         updateBlockedStatus();
-        syncAllTargetPositions(false);
+        syncSheepTargets(false);
 
-        const sameTiles = state.dock.filter(t => t.type === tile.type && !t.pendingRemove);
+        const sameTiles = sheepState.dock.filter(t => t.type === tile.type && !t.pendingRemove);
         if (sameTiles.length >= 3) {
           const matched = sameTiles.slice(0, 3);
           const now = performance.now();
@@ -1784,231 +2266,208 @@
             m.pendingRemove = true;
             m.removeAt = now + 210;
           });
-          state.history = state.history.filter(h => !matched.includes(h.tile));
+          sheepState.history = sheepState.history.filter(h => !matched.includes(h.tile));
         } else {
-          const nowActive = state.dock.filter(t => !t.pendingRemove);
-          if (nowActive.length >= 7 && state.dock.every(t => !t.pendingRemove)) {
-            triggerLose();
+          const nowActive = sheepState.dock.filter(t => !t.pendingRemove);
+          if (nowActive.length >= 7 && sheepState.dock.every(t => !t.pendingRemove)) {
+            triggerSheepLose();
           }
         }
-
-        updateHUD();
+        updateSheepHUD();
       }
 
       function processPendingRemovals(now) {
-        const toRemove = state.dock.filter(t => t.pendingRemove && now >= t.removeAt);
+        const toRemove = sheepState.dock.filter(t => t.pendingRemove && now >= t.removeAt);
         if (toRemove.length === 0) return;
 
         const removedSet = new Set(toRemove);
-        const L = state.layout;
+        const L = sheepState.layout;
         toRemove.forEach(t => {
           t.location = 'removed';
           t.pendingRemove = false;
           spawnBurst(t.x + L.tileW / 2, t.y + L.tileH / 2, '#facc15', 10);
         });
+        sheepState.dock = sheepState.dock.filter(t => !removedSet.has(t));
 
-        state.dock = state.dock.filter(t => !removedSet.has(t));
+        sheepState.combo = (now - sheepState.lastMatchTime < 2600) ? sheepState.combo + 1 : 1;
+        sheepState.lastMatchTime = now;
+        AudioFX.match(sheepState.combo);
+        if (sheepState.combo >= 3) showToast(`✨ ${sheepState.combo} 连消！手气绝佳！`);
 
-        if (now - state.lastMatchTime < 2600) {
-          state.combo += 1;
-        } else {
-          state.combo = 1;
-        }
-        state.lastMatchTime = now;
-        AudioFX.match(state.combo);
+        syncSheepTargets(false);
+        updateSheepHUD();
 
-        if (state.combo >= 3) {
-          showToast(`✨ ${state.combo} 连消！手气绝佳！`);
-        }
-
-        syncAllTargetPositions(false);
-        updateHUD();
-
-        const remaining = state.tiles.filter(t => t.location !== 'removed').length;
+        const remaining = sheepState.tiles.filter(t => t.location !== 'removed').length;
         if (remaining === 0) {
-          triggerWin();
+          triggerSheepWin();
         } else {
-          const active = state.dock.filter(t => !t.pendingRemove);
-          if (active.length >= 7 && state.dock.every(t => !t.pendingRemove)) {
-            triggerLose();
+          const active = sheepState.dock.filter(t => !t.pendingRemove);
+          if (active.length >= 7 && sheepState.dock.every(t => !t.pendingRemove)) {
+            triggerSheepLose();
           }
         }
       }
 
       function useMoveOut(isRevive = false) {
-        if (!isRevive && state.status !== 'playing') return;
-        if (!isRevive && !state.infiniteProps && state.props.moveOut <= 0) return;
+        if (!isRevive && sheepState.status !== 'playing') return;
+        if (!isRevive && !sheepState.infiniteProps && sheepState.props.moveOut <= 0) return;
 
-        const candidates = state.dock.filter(t => !t.pendingRemove).slice(0, 3);
+        const candidates = sheepState.dock.filter(t => !t.pendingRemove).slice(0, 3);
         if (candidates.length === 0) {
           showToast('卡槽里还没有卡牌可以移出');
           return;
         }
-
-        if (!isRevive && !state.infiniteProps) {
-          state.props.moveOut -= 1;
-        }
+        if (!isRevive && !sheepState.infiniteProps) sheepState.props.moveOut -= 1;
 
         candidates.forEach((t, i) => {
-          const idx = state.dock.indexOf(t);
-          if (idx !== -1) state.dock.splice(idx, 1);
+          const idx = sheepState.dock.indexOf(t);
+          if (idx !== -1) sheepState.dock.splice(idx, 1);
           t.location = 'holding';
           t.holdPile = i;
-          state.holding[i].push(t);
-          state.history = state.history.filter(h => h.tile !== t);
+          sheepState.holding[i].push(t);
+          sheepState.history = sheepState.history.filter(h => h.tile !== t);
         });
 
         AudioFX.prop();
         updateBlockedStatus();
-        syncAllTargetPositions(false);
+        syncSheepTargets(false);
         if (isRevive) {
-          state.status = 'playing';
-          state.reviveUsed += 1;
-          closeModal(ui.resultModal);
+          sheepState.status = 'playing';
+          closeModal(sharedUI.resultModal);
           showToast('✨ 免费复活成功！已移出 3 张牌');
         } else {
           showToast(`📤 已将 ${candidates.length} 张牌移至暂存区`);
         }
-        updateHUD();
+        updateSheepHUD();
       }
 
       function useUndo() {
-        if (state.status !== 'playing') return;
-        if (!state.infiniteProps && state.props.undo <= 0) return;
-        if (state.history.length === 0) {
+        if (sheepState.status !== 'playing') return;
+        if (!sheepState.infiniteProps && sheepState.props.undo <= 0) return;
+        if (sheepState.history.length === 0) {
           showToast('没有可撤回的步骤');
           return;
         }
-
-        const last = state.history.pop();
+        const last = sheepState.history.pop();
         const t = last.tile;
-        const dockIdx = state.dock.indexOf(t);
+        const dockIdx = sheepState.dock.indexOf(t);
         if (dockIdx === -1 || t.pendingRemove) {
           showToast('该步已消除，无法撤回');
-          updateHUD();
+          updateSheepHUD();
           return;
         }
+        if (!sheepState.infiniteProps) sheepState.props.undo -= 1;
 
-        if (!state.infiniteProps) {
-          state.props.undo -= 1;
-        }
-
-        state.dock.splice(dockIdx, 1);
+        sheepState.dock.splice(dockIdx, 1);
         t.location = last.prevLoc;
         if (last.prevLoc === 'holding') {
           t.holdPile = last.prevHoldPile;
-          state.holding[last.prevHoldPile].push(t);
+          sheepState.holding[last.prevHoldPile].push(t);
         } else {
           t.holdPile = -1;
         }
-
         AudioFX.prop();
         updateBlockedStatus();
-        syncAllTargetPositions(false);
+        syncSheepTargets(false);
         showToast('↩️ 已撤回上一步');
-        updateHUD();
+        updateSheepHUD();
       }
 
       function useShuffle() {
-        if (state.status !== 'playing') return;
-        if (!state.infiniteProps && state.props.shuffle <= 0) return;
-
-        const boardTiles = state.tiles.filter(t => t.location === 'board');
+        if (sheepState.status !== 'playing') return;
+        if (!sheepState.infiniteProps && sheepState.props.shuffle <= 0) return;
+        const boardTiles = sheepState.tiles.filter(t => t.location === 'board');
         if (boardTiles.length <= 1) {
           showToast('场上剩余牌太少，无需洗牌');
           return;
         }
-
-        if (!state.infiniteProps) {
-          state.props.shuffle -= 1;
-        }
+        if (!sheepState.infiniteProps) sheepState.props.shuffle -= 1;
 
         const rng = createRng(randomSeed());
         const types = boardTiles.map(t => t.type);
         shuffleWithRng(types, rng);
         boardTiles.forEach((t, i) => {
           t.type = types[i];
-          t.x = (t.x + state.layout.boardCenterX - state.layout.tileW / 2) * 0.5;
-          t.y = (t.y + state.layout.boardCenterY - state.layout.tileH / 2) * 0.5;
+          t.x = (t.x + sheepState.layout.boardCenterX - sheepState.layout.tileW / 2) * 0.5;
+          t.y = (t.y + sheepState.layout.boardCenterY - sheepState.layout.tileH / 2) * 0.5;
         });
-
         AudioFX.prop();
         showToast('🔀 已重新打乱场上图案！');
-        updateHUD();
+        updateSheepHUD();
       }
 
-      // ============================================================
-      // 8. Modals (Win / Lose / Levels)
-      // ============================================================
-      function openModal(el) { el.classList.add('open'); }
-      function closeModal(el) { el.classList.remove('open'); }
-
-      function triggerWin() {
-        state.status = 'won';
-        persistentStats.wins += 1;
-        if (!persistentStats.clearedLevels.includes(state.levelId)) {
-          persistentStats.clearedLevels.push(state.levelId);
+      function triggerSheepWin() {
+        sheepState.status = 'won';
+        sheepStats.wins += 1;
+        if (!sheepStats.clearedLevels.includes(sheepState.levelId)) {
+          sheepStats.clearedLevels.push(sheepState.levelId);
         }
-        saveStats();
+        saveSheepStats();
         AudioFX.win();
-        updateHUD();
+        updateSheepHUD();
 
         for (let i = 0; i < 4; i++) {
           spawnBurst(
-            state.layout.w * (0.2 + i * 0.2),
-            state.layout.h * 0.35,
+            sheepState.layout.w * (0.2 + i * 0.2),
+            sheepState.layout.h * 0.35,
             ['#facc15', '#4ade80', '#f472b6', '#60a5fa'][i],
             18
           );
         }
 
-        const cfg = getLevelConfig(state.levelId);
-        const hasNext = state.levelId < 10;
-        ui.modalEmoji.textContent = state.levelId >= 10 ? '👑' : '🏆';
-        ui.modalTitle.textContent = `${cfg.name} 通关！`;
-        ui.modalDesc.textContent = `阵型「${state.templateName}」(${formatSeed(state.seed)}) 已被攻破！`;
-        ui.statTime.textContent = formatTime(state.elapsedSec);
-        ui.statSteps.textContent = String(state.steps);
-        ui.statWins.textContent = String(persistentStats.wins);
+        const cfg = getLevelConfig(sheepState.levelId);
+        const hasNext = sheepState.levelId < 10;
+        sharedUI.modalEmoji.textContent = sheepState.levelId >= 10 ? '👑' : '🏆';
+        sharedUI.modalTitle.textContent = `${cfg.name} 通关！`;
+        sharedUI.modalDesc.textContent = `阵型「${sheepState.templateName}」(${formatSeed(sheepState.seed)}) 已被攻破！`;
+        sharedUI.statLbl1.textContent = '用时';
+        sharedUI.statLbl2.textContent = '步数';
+        sharedUI.statLbl3.textContent = '总胜场';
+        sharedUI.statTime.textContent = formatTime(sheepState.elapsedSec);
+        sharedUI.statSteps.textContent = String(sheepState.steps);
+        sharedUI.statWins.textContent = String(sheepStats.wins);
 
-        ui.modalActions.innerHTML = '';
+        sharedUI.modalActions.innerHTML = '';
         if (hasNext) {
-          const nextCfg = getLevelConfig(state.levelId + 1);
+          const nextCfg = getLevelConfig(sheepState.levelId + 1);
           const nextBtn = document.createElement('button');
           nextBtn.className = 'btn-primary';
           nextBtn.textContent = `下一关：${nextCfg.name}`;
-          nextBtn.addEventListener('click', () => startGame(nextCfg.id, randomSeed()));
-          ui.modalActions.appendChild(nextBtn);
+          nextBtn.addEventListener('click', () => startSheepGame(nextCfg.id, randomSeed()));
+          sharedUI.modalActions.appendChild(nextBtn);
         } else {
           const endlessBtn = document.createElement('button');
           endlessBtn.className = 'btn-primary';
           endlessBtn.textContent = '🎲 挑战全新无尽随机阵型';
-          endlessBtn.addEventListener('click', () => startGame(11, randomSeed()));
-          ui.modalActions.appendChild(endlessBtn);
+          endlessBtn.addEventListener('click', () => startSheepGame(11, randomSeed()));
+          sharedUI.modalActions.appendChild(endlessBtn);
         }
 
         const againBtn = document.createElement('button');
         againBtn.className = 'btn-secondary';
         againBtn.textContent = '换张图再玩本关';
-        againBtn.addEventListener('click', () => startGame(state.levelId, randomSeed()));
-        ui.modalActions.appendChild(againBtn);
+        againBtn.addEventListener('click', () => startSheepGame(sheepState.levelId, randomSeed()));
+        sharedUI.modalActions.appendChild(againBtn);
 
-        setTimeout(() => openModal(ui.resultModal), 320);
+        setTimeout(() => openModal(sharedUI.resultModal), 320);
       }
 
-      function triggerLose() {
-        state.status = 'lost';
+      function triggerSheepLose() {
+        sheepState.status = 'lost';
         AudioFX.lose();
-        updateHUD();
+        updateSheepHUD();
 
-        ui.modalEmoji.textContent = '😵';
-        ui.modalTitle.textContent = '槽位已满！';
-        ui.modalDesc.textContent = '纯享版无需看广告，可直接免费移出 3 张牌继续挑战！';
-        ui.statTime.textContent = formatTime(state.elapsedSec);
-        ui.statSteps.textContent = String(state.steps);
-        ui.statWins.textContent = String(persistentStats.wins);
+        sharedUI.modalEmoji.textContent = '😵';
+        sharedUI.modalTitle.textContent = '槽位已满！';
+        sharedUI.modalDesc.textContent = '纯享版无需看广告，可直接免费移出 3 张牌继续挑战！';
+        sharedUI.statLbl1.textContent = '用时';
+        sharedUI.statLbl2.textContent = '步数';
+        sharedUI.statLbl3.textContent = '总胜场';
+        sharedUI.statTime.textContent = formatTime(sheepState.elapsedSec);
+        sharedUI.statSteps.textContent = String(sheepState.steps);
+        sharedUI.statWins.textContent = String(sheepStats.wins);
 
-        ui.modalActions.innerHTML = '';
+        sharedUI.modalActions.innerHTML = '';
         const reviveBtn = document.createElement('button');
         reviveBtn.className = 'btn-primary amber';
         reviveBtn.textContent = '✨ 免费复活（移出3张牌）';
@@ -2017,19 +2476,16 @@
         const retryBtn = document.createElement('button');
         retryBtn.className = 'btn-secondary';
         retryBtn.textContent = '🎲 换新图重新挑战';
-        retryBtn.addEventListener('click', () => startGame(state.levelId, randomSeed()));
+        retryBtn.addEventListener('click', () => startSheepGame(sheepState.levelId, randomSeed()));
 
-        ui.modalActions.appendChild(reviveBtn);
-        ui.modalActions.appendChild(retryBtn);
+        sharedUI.modalActions.appendChild(reviveBtn);
+        sharedUI.modalActions.appendChild(retryBtn);
 
-        setTimeout(() => openModal(ui.resultModal), 220);
+        setTimeout(() => openModal(sharedUI.resultModal), 220);
       }
 
-      // ============================================================
-      // 9. Rendering Loop (60fps HiDPI Canvas)
-      // ============================================================
-      function drawBackground(now) {
-        const L = state.layout;
+      function drawSheepBackground(now) {
+        const L = sheepState.layout;
         ctx.clearRect(0, 0, L.w, L.h);
 
         const grad = ctx.createLinearGradient(0, 0, 0, L.h);
@@ -2042,7 +2498,7 @@
         ctx.strokeStyle = 'rgba(72, 148, 36, 0.35)';
         ctx.lineWidth = 2.2;
         ctx.lineCap = 'round';
-        state.grassTufts.forEach(g => {
+        sheepState.grassTufts.forEach(g => {
           const x = g.rx * L.w;
           const y = g.ry * L.h;
           const sway = Math.sin(now * 0.0018 + g.phase) * 2.4;
@@ -2069,8 +2525,7 @@
         ctx.fill();
         ctx.stroke();
         ctx.setLineDash([]);
-
-        if (state.holding.every(p => p.length === 0)) {
+        if (sheepState.holding.every(p => p.length === 0)) {
           ctx.fillStyle = 'rgba(65, 109, 29, 0.55)';
           ctx.font = '700 11px "Inter", "PingFang SC", sans-serif';
           ctx.textAlign = 'center';
@@ -2115,19 +2570,14 @@
       }
 
       function drawSingleTile(tile, now) {
-        const L = state.layout;
+        const L = sheepState.layout;
         const typeObj = TILE_TYPES.find(t => t.id === tile.type) || TILE_TYPES[0];
         let drawX = tile.x;
         let drawY = tile.y;
+        if (tile.shakeUntil > now) drawX += Math.sin(now * 0.08) * 3.5;
 
-        if (tile.shakeUntil > now) {
-          drawX += Math.sin(now * 0.08) * 3.5;
-        }
-
-        const isHover = tile.id === state.hoveredTileId && !tile.blocked && tile.location !== 'dock';
-        if (isHover) {
-          drawY -= 2.5;
-        }
+        const isHover = tile.id === sheepState.hoveredTileId && !tile.blocked && tile.location !== 'dock';
+        if (isHover) drawY -= 2.5;
 
         const w = L.tileW;
         const h = L.tileH;
@@ -2184,196 +2634,681 @@
         ctx.restore();
       }
 
-      function drawParticles() {
-        for (let i = state.particles.length - 1; i >= 0; i--) {
-          const p = state.particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.12;
-          p.life -= p.decay;
-          if (p.life <= 0) {
-            state.particles.splice(i, 1);
-            continue;
+      function sheepTick(now) {
+        if (activeView === 'sheep') {
+          processPendingRemovals(now);
+
+          for (let i = 0; i < sheepState.tiles.length; i++) {
+            const t = sheepState.tiles[i];
+            if (t.location === 'removed') continue;
+            t.x += (t.tx - t.x) * 0.26;
+            t.y += (t.ty - t.y) * 0.26;
+            if (Math.abs(t.tx - t.x) < 0.25) t.x = t.tx;
+            if (Math.abs(t.ty - t.y) < 0.25) t.y = t.ty;
           }
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.life);
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+
+          drawSheepBackground(now);
+          const boardTiles = sheepState.tiles
+            .filter(t => t.location === 'board')
+            .sort((a, b) => (a.z - b.z) || (a.gy - b.gy) || (a.gx - b.gx));
+          boardTiles.forEach(t => drawSingleTile(t, now));
+          sheepState.holding.forEach(pile => pile.forEach(t => drawSingleTile(t, now)));
+          sheepState.dock.forEach(t => drawSingleTile(t, now));
+
+          for (let i = sheepState.particles.length - 1; i >= 0; i--) {
+            const p = sheepState.particles[i];
+            p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= p.decay;
+            if (p.life <= 0) { sheepState.particles.splice(i, 1); continue; }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
         }
-      }
-
-      function tick(now) {
-        processPendingRemovals(now);
-
-        const lerp = 0.26;
-        for (let i = 0; i < state.tiles.length; i++) {
-          const t = state.tiles[i];
-          if (t.location === 'removed') continue;
-          t.x += (t.tx - t.x) * lerp;
-          t.y += (t.ty - t.y) * lerp;
-          if (Math.abs(t.tx - t.x) < 0.25) t.x = t.tx;
-          if (Math.abs(t.ty - t.y) < 0.25) t.y = t.ty;
-        }
-
-        drawBackground(now);
-
-        const boardTiles = state.tiles
-          .filter(t => t.location === 'board')
-          .sort((a, b) => (a.z - b.z) || (a.gy - b.gy) || (a.gx - b.gx));
-        boardTiles.forEach(t => drawSingleTile(t, now));
-
-        state.holding.forEach(pile => {
-          pile.forEach(t => drawSingleTile(t, now));
-        });
-
-        state.dock.forEach(t => drawSingleTile(t, now));
-        drawParticles();
-
-        rafId = requestAnimationFrame(tick);
-      }
-
-      // ============================================================
-      // 10. Pointer Hit-Testing & Event Bindings
-      // ============================================================
-      function getCanvasPoint(evt) {
-        const rect = canvas.getBoundingClientRect();
-        return {
-          x: evt.clientX - rect.left,
-          y: evt.clientY - rect.top
-        };
+        sheepRafId = requestAnimationFrame(sheepTick);
       }
 
       function findHitTile(px, py) {
-        const L = state.layout;
-        for (let i = state.holding.length - 1; i >= 0; i--) {
-          const pile = state.holding[i];
+        const L = sheepState.layout;
+        for (let i = sheepState.holding.length - 1; i >= 0; i--) {
+          const pile = sheepState.holding[i];
           if (pile.length > 0) {
             const t = pile[pile.length - 1];
-            if (px >= t.x && px <= t.x + L.tileW && py >= t.y && py <= t.y + L.tileH) {
-              return t;
-            }
+            if (px >= t.x && px <= t.x + L.tileW && py >= t.y && py <= t.y + L.tileH) return t;
           }
         }
-        const boardTiles = state.tiles
+        const boardTiles = sheepState.tiles
           .filter(t => t.location === 'board')
           .sort((a, b) => (b.z - a.z) || (b.gy - a.gy) || (b.gx - a.gx));
         for (let i = 0; i < boardTiles.length; i++) {
           const t = boardTiles[i];
-          if (px >= t.x && px <= t.x + L.tileW && py >= t.y && py <= t.y + L.tileH) {
-            return t;
-          }
+          if (px >= t.x && px <= t.x + L.tileW && py >= t.y && py <= t.y + L.tileH) return t;
         }
         return null;
       }
 
       canvas.addEventListener('pointerdown', evt => {
-        if (state.status !== 'playing') return;
-        const pt = getCanvasPoint(evt);
-        const hit = findHitTile(pt.x, pt.y);
+        if (activeView !== 'sheep' || sheepState.status !== 'playing') return;
+        const rect = canvas.getBoundingClientRect();
+        const hit = findHitTile(evt.clientX - rect.left, evt.clientY - rect.top);
         if (hit) pickTile(hit);
       });
 
       canvas.addEventListener('pointermove', evt => {
-        if (state.status !== 'playing') {
-          state.hoveredTileId = null;
+        if (activeView !== 'sheep' || sheepState.status !== 'playing') {
+          sheepState.hoveredTileId = null;
           return;
         }
-        const pt = getCanvasPoint(evt);
-        const hit = findHitTile(pt.x, pt.y);
-        state.hoveredTileId = hit ? hit.id : null;
+        const rect = canvas.getBoundingClientRect();
+        const hit = findHitTile(evt.clientX - rect.left, evt.clientY - rect.top);
+        sheepState.hoveredTileId = hit ? hit.id : null;
         canvas.style.cursor = (hit && !hit.blocked) ? 'pointer' : 'default';
       });
 
-      canvas.addEventListener('pointerleave', () => {
-        state.hoveredTileId = null;
-      });
+      canvas.addEventListener('pointerleave', () => { sheepState.hoveredTileId = null; });
 
-      ui.btnOpenLevels.addEventListener('click', () => {
-        AudioFX.click();
-        renderLevelGrid();
-        openModal(ui.levelModal);
-      });
+      // ============================================================
+      // 2. Full Procedural Unique-Solution Sudoku Engine
+      // ============================================================
+      const SUDOKU_DIFFS = {
+        beginner: { label: '入门', blanks: 36 },
+        easy:     { label: '简单', blanks: 43 },
+        medium:   { label: '中等', blanks: 49 },
+        hard:     { label: '困难', blanks: 54 },
+        expert:   { label: '专家', blanks: 58 }
+      };
 
-      ui.btnCloseLevels.addEventListener('click', () => {
-        AudioFX.click();
-        closeModal(ui.levelModal);
-      });
+      const SUDOKU_STORAGE_KEY = 'ylgy_sudoku_stats_v1';
+      let sudokuStats = { wins: 0, bestSec: null };
+      try {
+        const saved = localStorage.getItem(SUDOKU_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed.wins === 'number') sudokuStats.wins = parsed.wins;
+          if (parsed && typeof parsed.bestSec === 'number') sudokuStats.bestSec = parsed.bestSec;
+        }
+      } catch (_) {}
 
-      ui.levelModal.addEventListener('click', evt => {
-        if (evt.target === ui.levelModal) closeModal(ui.levelModal);
-      });
+      function saveSudokuStats() {
+        try { localStorage.setItem(SUDOKU_STORAGE_KEY, JSON.stringify(sudokuStats)); } catch (_) {}
+      }
 
-      ui.btnReroll.addEventListener('click', () => {
-        AudioFX.click();
-        startGame(state.levelId, randomSeed());
-      });
+      const sdUI = {
+        board: document.getElementById('sudokuBoard'),
+        numpad: document.getElementById('sudokuNumpad'),
+        remain: document.getElementById('sdRemain'),
+        timer: document.getElementById('sdTimerText'),
+        subText: document.getElementById('sudokuSubText'),
+        btnSound: document.getElementById('btnSdSound'),
+        btnNew: document.getElementById('btnSdNew'),
+        btnUndo: document.getElementById('btnSdUndo'),
+        btnErase: document.getElementById('btnSdErase'),
+        btnNotes: document.getElementById('btnSdNotes'),
+        btnHint: document.getElementById('btnSdHint'),
+        diffTabs: Array.from(document.querySelectorAll('.diff-tab'))
+      };
 
-      ui.btnInfToggle.addEventListener('click', () => {
-        state.infiniteProps = !state.infiniteProps;
-        AudioFX.click();
-        showToast(state.infiniteProps ? '∞ 无限道具已开启，轻松畅玩！' : '已切换回每局 3 次道具模式');
-        updateHUD();
-      });
+      const sdState = {
+        initialized: false,
+        diff: 'easy',
+        status: 'playing',
+        solution: [],
+        fixed: [],
+        values: [],
+        notes: [],
+        selected: -1,
+        notesMode: false,
+        history: [],
+        hintsUsed: 0,
+        elapsedSec: 0
+      };
 
-      ui.btnSound.addEventListener('click', () => {
-        const isMuted = AudioFX.toggleMute();
-        ui.btnSound.textContent = isMuted ? '🔇' : '🔊';
-        ui.btnSound.classList.toggle('active', isMuted);
-      });
+      function sdIsValid(grid, idx, num) {
+        const r = Math.floor(idx / 9);
+        const c = idx % 9;
+        for (let i = 0; i < 9; i++) {
+          if (grid[r * 9 + i] === num) return false;
+          if (grid[i * 9 + c] === num) return false;
+        }
+        const br = Math.floor(r / 3) * 3;
+        const bc = Math.floor(c / 3) * 3;
+        for (let dr = 0; dr < 3; dr++) {
+          for (let dc = 0; dc < 3; dc++) {
+            if (grid[(br + dr) * 9 + (bc + dc)] === num) return false;
+          }
+        }
+        return true;
+      }
 
-      ui.btnRestart.addEventListener('click', () => {
-        AudioFX.click();
-        startGame(state.levelId, randomSeed());
-      });
+      function sdFillComplete(grid) {
+        const emptyIdx = grid.indexOf(0);
+        if (emptyIdx === -1) return true;
+        const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+        for (let i = nums.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [nums[i], nums[j]] = [nums[j], nums[i]];
+        }
+        for (let k = 0; k < 9; k++) {
+          const n = nums[k];
+          if (sdIsValid(grid, emptyIdx, n)) {
+            grid[emptyIdx] = n;
+            if (sdFillComplete(grid)) return true;
+            grid[emptyIdx] = 0;
+          }
+        }
+        return false;
+      }
 
-      ui.btnHelp.addEventListener('click', () => {
-        AudioFX.click();
-        openModal(ui.helpModal);
-      });
+      function sdCountSolutions(grid, limit = 2) {
+        let bestIdx = -1;
+        let bestCands = null;
 
-      ui.btnCloseHelp.addEventListener('click', () => {
-        AudioFX.click();
-        closeModal(ui.helpModal);
-      });
+        for (let i = 0; i < 81; i++) {
+          if (grid[i] !== 0) continue;
+          const cands = [];
+          for (let n = 1; n <= 9; n++) {
+            if (sdIsValid(grid, i, n)) cands.push(n);
+          }
+          if (cands.length === 0) return 0;
+          if (!bestCands || cands.length < bestCands.length) {
+            bestIdx = i;
+            bestCands = cands;
+            if (cands.length === 1) break;
+          }
+        }
+        if (bestIdx === -1) return 1;
 
-      ui.helpModal.addEventListener('click', evt => {
-        if (evt.target === ui.helpModal) closeModal(ui.helpModal);
-      });
+        let count = 0;
+        for (let k = 0; k < bestCands.length; k++) {
+          grid[bestIdx] = bestCands[k];
+          count += sdCountSolutions(grid, limit - count);
+          grid[bestIdx] = 0;
+          if (count >= limit) return count;
+        }
+        return count;
+      }
 
-      ui.btnMoveOut.addEventListener('click', () => useMoveOut(false));
-      ui.btnUndo.addEventListener('click', () => useUndo());
-      ui.btnShuffle.addEventListener('click', () => useShuffle());
+      function generateSudokuPuzzle(diffKey) {
+        const cfg = SUDOKU_DIFFS[diffKey] || SUDOKU_DIFFS.easy;
+        const solution = new Array(81).fill(0);
+        sdFillComplete(solution);
 
-      window.addEventListener('keydown', evt => {
-        if (ui.helpModal.classList.contains('open')) {
-          if (evt.key === 'Escape') closeModal(ui.helpModal);
+        const puzzle = solution.slice();
+        const order = Array.from({ length: 81 }, (_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+
+        let removed = 0;
+        for (let i = 0; i < 81 && removed < cfg.blanks; i++) {
+          const idx = order[i];
+          const backup = puzzle[idx];
+          puzzle[idx] = 0;
+          const copy = puzzle.slice();
+          if (sdCountSolutions(copy, 2) === 1) {
+            removed++;
+          } else {
+            puzzle[idx] = backup;
+          }
+        }
+        return { solution, puzzle };
+      }
+
+      function buildSudokuDOM() {
+        sdUI.board.innerHTML = '';
+        for (let i = 0; i < 81; i++) {
+          const r = Math.floor(i / 9);
+          const c = i % 9;
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'sd-cell';
+          if (c === 2 || c === 5) cell.classList.add('box-right');
+          if (r === 2 || r === 5) cell.classList.add('box-bottom');
+          if (c === 8) cell.classList.add('col-last');
+          if (r === 8) cell.classList.add('row-last');
+          cell.dataset.idx = String(i);
+          cell.addEventListener('click', () => {
+            AudioFX.softTap();
+            sdState.selected = i;
+            renderSudoku();
+          });
+          sdUI.board.appendChild(cell);
+        }
+
+        sdUI.numpad.innerHTML = '';
+        for (let n = 1; n <= 9; n++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sd-num-btn';
+          btn.dataset.num = String(n);
+          btn.innerHTML = `<span>${n}</span><span class="sd-num-left" id="sdLeft${n}">9</span>`;
+          btn.addEventListener('click', () => inputSudokuNumber(n));
+          sdUI.numpad.appendChild(btn);
+        }
+      }
+
+      function startSudokuGame(diffKey = sdState.diff) {
+        sdState.initialized = true;
+        sdState.diff = diffKey;
+        sdState.status = 'playing';
+        sdState.selected = -1;
+        sdState.notesMode = false;
+        sdState.history = [];
+        sdState.hintsUsed = 0;
+        sdState.elapsedSec = 0;
+
+        closeModal(sharedUI.resultModal);
+        sdUI.diffTabs.forEach(t => t.classList.toggle('active', t.dataset.diff === diffKey));
+
+        const { solution, puzzle } = generateSudokuPuzzle(diffKey);
+        sdState.solution = solution;
+        sdState.values = puzzle.slice();
+        sdState.fixed = puzzle.map(v => v !== 0);
+        sdState.notes = Array.from({ length: 81 }, () => new Set());
+
+        renderSudoku();
+        if (activeView === 'sudoku') {
+          showToast(`🔢 新数独已生成（${SUDOKU_DIFFS[diffKey].label}）`);
+        }
+      }
+
+      function isCellConflict(idx) {
+        const val = sdState.values[idx];
+        if (!val) return false;
+        const r = Math.floor(idx / 9);
+        const c = idx % 9;
+        for (let i = 0; i < 9; i++) {
+          const ri = r * 9 + i;
+          if (ri !== idx && sdState.values[ri] === val) return true;
+          const ci = i * 9 + c;
+          if (ci !== idx && sdState.values[ci] === val) return true;
+        }
+        const br = Math.floor(r / 3) * 3;
+        const bc = Math.floor(c / 3) * 3;
+        for (let dr = 0; dr < 3; dr++) {
+          for (let dc = 0; dc < 3; dc++) {
+            const bi = (br + dr) * 9 + (bc + dc);
+            if (bi !== idx && sdState.values[bi] === val) return true;
+          }
+        }
+        return false;
+      }
+
+      function clearPeerNotes(idx, num) {
+        const r = Math.floor(idx / 9);
+        const c = idx % 9;
+        const br = Math.floor(r / 3) * 3;
+        const bc = Math.floor(c / 3) * 3;
+        for (let i = 0; i < 9; i++) {
+          sdState.notes[r * 9 + i].delete(num);
+          sdState.notes[i * 9 + c].delete(num);
+        }
+        for (let dr = 0; dr < 3; dr++) {
+          for (let dc = 0; dc < 3; dc++) {
+            sdState.notes[(br + dr) * 9 + (bc + dc)].delete(num);
+          }
+        }
+      }
+
+      function pushSudokuSnapshot() {
+        sdState.history.push({
+          values: sdState.values.slice(),
+          notes: sdState.notes.map(s => new Set(s))
+        });
+        if (sdState.history.length > 80) sdState.history.shift();
+      }
+
+      function inputSudokuNumber(num) {
+        if (sdState.status !== 'playing') return;
+        const idx = sdState.selected;
+        if (idx < 0) {
+          showToast('请先点击一个空白格子');
           return;
         }
-        if (ui.levelModal.classList.contains('open')) {
-          if (evt.key === 'Escape') closeModal(ui.levelModal);
+        if (sdState.fixed[idx]) {
+          AudioFX.blocked();
+          return;
+        }
+
+        pushSudokuSnapshot();
+
+        if (sdState.notesMode) {
+          if (sdState.values[idx] !== 0) sdState.values[idx] = 0;
+          if (sdState.notes[idx].has(num)) sdState.notes[idx].delete(num);
+          else sdState.notes[idx].add(num);
+          AudioFX.softTap();
+        } else {
+          sdState.values[idx] = (sdState.values[idx] === num) ? 0 : num;
+          sdState.notes[idx].clear();
+          if (sdState.values[idx] !== 0) {
+            clearPeerNotes(idx, num);
+            if (isCellConflict(idx)) {
+              AudioFX.blocked();
+            } else {
+              AudioFX.click();
+            }
+          } else {
+            AudioFX.softTap();
+          }
+        }
+
+        renderSudoku();
+        checkSudokuWin();
+      }
+
+      function eraseSudokuCell() {
+        if (sdState.status !== 'playing') return;
+        const idx = sdState.selected;
+        if (idx < 0 || sdState.fixed[idx]) return;
+        if (sdState.values[idx] === 0 && sdState.notes[idx].size === 0) return;
+
+        pushSudokuSnapshot();
+        sdState.values[idx] = 0;
+        sdState.notes[idx].clear();
+        AudioFX.softTap();
+        renderSudoku();
+      }
+
+      function undoSudoku() {
+        if (sdState.status !== 'playing' || sdState.history.length === 0) {
+          showToast('没有可撤回的步骤');
+          return;
+        }
+        const snap = sdState.history.pop();
+        sdState.values = snap.values;
+        sdState.notes = snap.notes;
+        AudioFX.prop();
+        renderSudoku();
+      }
+
+      function hintSudoku() {
+        if (sdState.status !== 'playing') return;
+        let target = sdState.selected;
+        if (target < 0 || sdState.values[target] === sdState.solution[target]) {
+          const candidates = [];
+          for (let i = 0; i < 81; i++) {
+            if (sdState.values[i] !== sdState.solution[i]) candidates.push(i);
+          }
+          if (candidates.length === 0) return;
+          target = candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
+        pushSudokuSnapshot();
+        sdState.selected = target;
+        const ans = sdState.solution[target];
+        sdState.values[target] = ans;
+        sdState.notes[target].clear();
+        clearPeerNotes(target, ans);
+        sdState.hintsUsed += 1;
+
+        AudioFX.prop();
+        showToast(`💡 已免费提示填入数字 ${ans}`);
+        renderSudoku();
+        checkSudokuWin();
+      }
+
+      function checkSudokuWin() {
+        for (let i = 0; i < 81; i++) {
+          if (sdState.values[i] === 0 || isCellConflict(i)) return;
+        }
+        sdState.status = 'won';
+        sudokuStats.wins += 1;
+        if (sudokuStats.bestSec === null || sdState.elapsedSec < sudokuStats.bestSec) {
+          sudokuStats.bestSec = sdState.elapsedSec;
+        }
+        saveSudokuStats();
+        AudioFX.win();
+        renderSudoku();
+
+        sharedUI.modalEmoji.textContent = '🎉';
+        sharedUI.modalTitle.textContent = '数独挑战成功！';
+        sharedUI.modalDesc.textContent = `恭喜完成「${SUDOKU_DIFFS[sdState.diff].label}」难度牧场数独！`;
+        sharedUI.statLbl1.textContent = '用时';
+        sharedUI.statLbl2.textContent = '使用提示';
+        sharedUI.statLbl3.textContent = '累计完成';
+        sharedUI.statTime.textContent = formatTime(sdState.elapsedSec);
+        sharedUI.statSteps.textContent = String(sdState.hintsUsed);
+        sharedUI.statWins.textContent = String(sudokuStats.wins);
+
+        sharedUI.modalActions.innerHTML = '';
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-primary';
+        nextBtn.textContent = '🎲 再来一局新题';
+        nextBtn.addEventListener('click', () => startSudokuGame(sdState.diff));
+        sharedUI.modalActions.appendChild(nextBtn);
+
+        const homeBtn = document.createElement('button');
+        homeBtn.className = 'btn-secondary';
+        homeBtn.textContent = '🏠 返回游戏大厅';
+        homeBtn.addEventListener('click', () => {
+          closeModal(sharedUI.resultModal);
+          showView('home');
+        });
+        sharedUI.modalActions.appendChild(homeBtn);
+
+        setTimeout(() => openModal(sharedUI.resultModal), 260);
+      }
+
+      function renderSudoku() {
+        const sel = sdState.selected;
+        const selR = sel >= 0 ? Math.floor(sel / 9) : -1;
+        const selC = sel >= 0 ? sel % 9 : -1;
+        const selBr = sel >= 0 ? Math.floor(selR / 3) : -1;
+        const selBc = sel >= 0 ? Math.floor(selC / 3) : -1;
+        const selVal = sel >= 0 ? sdState.values[sel] : 0;
+
+        let remain = 0;
+        const counts = new Array(10).fill(0);
+        const cells = sdUI.board.children;
+
+        for (let i = 0; i < 81; i++) {
+          const cell = cells[i];
+          const val = sdState.values[i];
+          if (val === 0) remain++;
+          else counts[val]++;
+
+          const r = Math.floor(i / 9);
+          const c = i % 9;
+          const isPeer = sel >= 0 && (r === selR || c === selC || (Math.floor(r / 3) === selBr && Math.floor(c / 3) === selBc));
+          const isSame = selVal !== 0 && val === selVal;
+          const conflict = isCellConflict(i);
+
+          cell.classList.toggle('fixed', sdState.fixed[i]);
+          cell.classList.toggle('peer', isPeer && i !== sel);
+          cell.classList.toggle('same-num', isSame && i !== sel);
+          cell.classList.toggle('selected', i === sel);
+          cell.classList.toggle('conflict', conflict);
+
+          if (val !== 0) {
+            cell.textContent = String(val);
+          } else if (sdState.notes[i].size > 0) {
+            let html = '<div class="sd-notes">';
+            for (let n = 1; n <= 9; n++) {
+              html += `<span class="sd-note-num">${sdState.notes[i].has(n) ? n : ''}</span>`;
+            }
+            html += '</div>';
+            cell.innerHTML = html;
+          } else {
+            cell.textContent = '';
+          }
+        }
+
+        for (let n = 1; n <= 9; n++) {
+          const left = Math.max(0, 9 - counts[n]);
+          const leftEl = document.getElementById(`sdLeft${n}`);
+          if (leftEl) leftEl.textContent = String(left);
+          const btn = sdUI.numpad.children[n - 1];
+          if (btn) btn.classList.toggle('done', left === 0);
+        }
+
+        sdUI.remain.textContent = String(remain);
+        sdUI.timer.textContent = formatTime(sdState.elapsedSec);
+        sdUI.subText.textContent = `已完成 ${sudokuStats.wins} 局 · 免费提示`;
+        sdUI.btnNotes.classList.toggle('active', sdState.notesMode);
+      }
+
+      // ============================================================
+      // 3. View Navigation & Global Timer
+      // ============================================================
+      function updateHomeStats() {
+        const clearedMain = sheepStats.clearedLevels.filter(id => id <= 10).length;
+        sharedUI.homeSheepStat.textContent = `已通 ${clearedMain}/10 关 · 胜场 ${sheepStats.wins}`;
+        sharedUI.homeSudokuStat.textContent = `已完成 ${sudokuStats.wins} 局 · 最佳 ${formatTime(sudokuStats.bestSec)}`;
+      }
+
+      function showView(viewName) {
+        activeView = viewName;
+        sharedUI.homeView.classList.toggle('active', viewName === 'home');
+        sharedUI.sheepView.classList.toggle('active', viewName === 'sheep');
+        sharedUI.sudokuView.classList.toggle('active', viewName === 'sudoku');
+        closeModal(sharedUI.resultModal);
+        closeModal(sheepUI.levelModal);
+        closeModal(sheepUI.helpModal);
+
+        if (viewName === 'home') {
+          updateHomeStats();
+          AudioFX.setBgmMode('sheep');
+        } else if (viewName === 'sheep') {
+          AudioFX.setBgmMode('sheep');
+          AudioFX.unlockAndStartBgm();
+          requestAnimationFrame(() => {
+            computeSheepLayout();
+            if (!sheepState.initialized) {
+              startSheepGame(2, randomSeed());
+            } else {
+              updateSheepHUD();
+            }
+          });
+        } else if (viewName === 'sudoku') {
+          AudioFX.setBgmMode('sudoku');
+          AudioFX.unlockAndStartBgm();
+          if (!sdState.initialized) {
+            startSudokuGame('easy');
+          } else {
+            renderSudoku();
+          }
+        }
+      }
+
+      // Unified 1-second timer for active game
+      setInterval(() => {
+        if (activeView === 'sheep' && sheepState.status === 'playing') {
+          sheepState.elapsedSec += 1;
+          sheepUI.timerText.textContent = formatTime(sheepState.elapsedSec);
+        } else if (activeView === 'sudoku' && sdState.status === 'playing') {
+          sdState.elapsedSec += 1;
+          sdUI.timer.textContent = formatTime(sdState.elapsedSec);
+        }
+      }, 1000);
+
+      // ============================================================
+      // 4. Event Listeners
+      // ============================================================
+      sharedUI.btnEnterSheep.addEventListener('click', () => { AudioFX.click(); showView('sheep'); });
+      sharedUI.btnEnterSudoku.addEventListener('click', () => { AudioFX.click(); showView('sudoku'); });
+      sharedUI.btnSheepHome.addEventListener('click', () => { AudioFX.click(); showView('home'); });
+      sharedUI.btnSudokuHome.addEventListener('click', () => { AudioFX.click(); showView('home'); });
+
+      // Sheep buttons
+      sheepUI.btnOpenLevels.addEventListener('click', () => { AudioFX.click(); renderLevelGrid(); openModal(sheepUI.levelModal); });
+      sheepUI.btnCloseLevels.addEventListener('click', () => { AudioFX.click(); closeModal(sheepUI.levelModal); });
+      sheepUI.levelModal.addEventListener('click', evt => { if (evt.target === sheepUI.levelModal) closeModal(sheepUI.levelModal); });
+      sheepUI.btnReroll.addEventListener('click', () => { AudioFX.click(); startSheepGame(sheepState.levelId, randomSeed()); });
+      sheepUI.btnInfToggle.addEventListener('click', () => {
+        sheepState.infiniteProps = !sheepState.infiniteProps;
+        AudioFX.click();
+        showToast(sheepState.infiniteProps ? '∞ 无限道具已开启，轻松畅玩！' : '已切换回每局 3 次道具模式');
+        updateSheepHUD();
+      });
+      sheepUI.btnSound.addEventListener('click', () => AudioFX.toggleMute());
+      const handleBgmToggle = () => {
+        const on = AudioFX.toggleBgm();
+        showToast(on ? '🎵 魔性背景音乐已开启' : '🔇 背景音乐已关闭');
+      };
+      document.getElementById('btnHomeBgm').addEventListener('click', handleBgmToggle);
+      document.getElementById('btnBgm').addEventListener('click', handleBgmToggle);
+      document.getElementById('btnSdBgm').addEventListener('click', handleBgmToggle);
+      sheepUI.btnRestart.addEventListener('click', () => { AudioFX.click(); startSheepGame(sheepState.levelId, randomSeed()); });
+      sheepUI.btnHelp.addEventListener('click', () => { AudioFX.click(); openModal(sheepUI.helpModal); });
+      sheepUI.btnCloseHelp.addEventListener('click', () => { AudioFX.click(); closeModal(sheepUI.helpModal); });
+      sheepUI.helpModal.addEventListener('click', evt => { if (evt.target === sheepUI.helpModal) closeModal(sheepUI.helpModal); });
+      sheepUI.btnMoveOut.addEventListener('click', () => useMoveOut(false));
+      sheepUI.btnUndo.addEventListener('click', () => useUndo());
+      sheepUI.btnShuffle.addEventListener('click', () => useShuffle());
+
+      // Sudoku buttons
+      sdUI.diffTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          AudioFX.click();
+          startSudokuGame(tab.dataset.diff);
+        });
+      });
+      sdUI.btnSound.addEventListener('click', () => AudioFX.toggleMute());
+      sdUI.btnNew.addEventListener('click', () => { AudioFX.click(); startSudokuGame(sdState.diff); });
+      sdUI.btnUndo.addEventListener('click', () => undoSudoku());
+      sdUI.btnErase.addEventListener('click', () => eraseSudokuCell());
+      sdUI.btnNotes.addEventListener('click', () => {
+        sdState.notesMode = !sdState.notesMode;
+        AudioFX.softTap();
+        renderSudoku();
+        showToast(sdState.notesMode ? '✏️ 候选数笔记模式已开启' : '已切回正常填数模式');
+      });
+      sdUI.btnHint.addEventListener('click', () => hintSudoku());
+
+      // Keyboard shortcuts for both games
+      window.addEventListener('keydown', evt => {
+        if (sheepUI.helpModal.classList.contains('open')) {
+          if (evt.key === 'Escape') closeModal(sheepUI.helpModal);
+          return;
+        }
+        if (sheepUI.levelModal.classList.contains('open')) {
+          if (evt.key === 'Escape') closeModal(sheepUI.levelModal);
           return;
         }
         const key = evt.key.toLowerCase();
-        if (key === 'x') useMoveOut(false);
-        else if (key === 'z') useUndo();
-        else if (key === 'c') useShuffle();
-        else if (key === 'r') startGame(state.levelId, randomSeed());
-        else if (key === 'm') ui.btnSound.click();
+        if (activeView === 'sheep') {
+          if (key === 'x') useMoveOut(false);
+          else if (key === 'z') useUndo();
+          else if (key === 'c') useShuffle();
+          else if (key === 'r') startSheepGame(sheepState.levelId, randomSeed());
+          else if (key === 'm') AudioFX.toggleMute();
+          else if (key === 'b') handleBgmToggle();
+        } else if (activeView === 'sudoku') {
+          if (evt.key >= '1' && evt.key <= '9') inputSudokuNumber(Number(evt.key));
+          else if (evt.key === 'Backspace' || evt.key === 'Delete' || evt.key === '0') eraseSudokuCell();
+          else if (key === 'n') sdUI.btnNotes.click();
+          else if (key === 'z') undoSudoku();
+          else if (key === 'm') AudioFX.toggleMute();
+          else if (key === 'b') handleBgmToggle();
+          else if (sdState.selected >= 0 && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
+            evt.preventDefault();
+            let r = Math.floor(sdState.selected / 9);
+            let c = sdState.selected % 9;
+            if (key === 'arrowup') r = (r + 8) % 9;
+            if (key === 'arrowdown') r = (r + 1) % 9;
+            if (key === 'arrowleft') c = (c + 8) % 9;
+            if (key === 'arrowright') c = (c + 1) % 9;
+            sdState.selected = r * 9 + c;
+            renderSudoku();
+          }
+        }
       });
 
       window.addEventListener('resize', () => {
-        computeLayout();
+        if (activeView === 'sheep') computeSheepLayout();
       });
 
       window.addEventListener('load', () => {
         initGrassDecor();
-        computeLayout();
-        startGame(2, randomSeed());
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(tick);
+        buildSudokuDOM();
+        updateHomeStats();
+        showView('home');
+        if (sheepRafId) cancelAnimationFrame(sheepRafId);
+        sheepRafId = requestAnimationFrame(sheepTick);
       });
     })();
   </script>
