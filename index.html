@@ -1360,6 +1360,174 @@
         padding: 6px 0 4px;
       }
     }
+
+    .mini-btn.daily-pill {
+      background: linear-gradient(180deg, #fef08a, #f59e0b);
+      color: #451a03;
+      border-color: #b45309;
+      font-weight: 800;
+    }
+    .mini-btn.daily-pill.cleared {
+      background: linear-gradient(180deg, #bbf7d0, #4ade80);
+      color: #14532d;
+      border-color: #15803d;
+    }
+    .honor-wall {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0 8px;
+    }
+    .honor-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .honor-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: #92400e;
+      line-height: 1.2;
+    }
+    .honor-lbl {
+      font-size: 10px;
+      color: #78350f;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .daily-banner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 2px solid #d97706;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #451a03;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+    .daily-banner:active { transform: scale(0.98); }
+    .daily-banner.cleared {
+      border-color: #16a34a;
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      color: #14532d;
+    }
+    .daily-banner-title { font-size: 13px; font-weight: 900; }
+    .daily-banner-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+    .daily-banner-cta {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      white-space: nowrap;
+    }
+
+    /* Wish Reward Settlement & Derpy Flock Dance Modal */
+    .wish-celebrate-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 31, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 88;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .wish-celebrate-backdrop.open {
+      display: flex;
+    }
+    .wish-celebrate-card {
+      width: min(440px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #1e1b4b 0%, #172554 45%, #0f172a 100%);
+      border: 2.5px solid #fde047;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(250, 204, 21, 0.25);
+      padding: 14px;
+      color: #f8fafc;
+      text-align: center;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wish-celebrate-card.r4 {
+      border-color: #c084fc;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 26px rgba(192, 132, 252, 0.3);
+    }
+    .wish-celebrate-card.r3 {
+      border-color: #60a5fa;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 22px rgba(96, 165, 250, 0.26);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .celebrate-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 178px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+    #wishDanceCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .celebrate-badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    .celebrate-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fef08a;
+    }
+    .celebrate-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0;
+      color: #fef08a;
+      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.45);
+    }
+    .celebrate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      max-height: 210px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .celebrate-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .celebrate-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .celebrate-actions button {
+      flex: 1 1 42%;
+    }
   </style>
 </head>
 <body>
@@ -1444,6 +1612,7 @@
         <span>选关 ▾</span>
       </button>
       <button class="gacha-pill" id="btnOpenGachaSheep" title="打开羊群祈愿抽卡与图鉴">✨ <span id="sheepTicketCount">0</span>抽</button>
+      <button class="mini-btn daily-pill" id="btnDailyChallenge" title="每日固定种子盲盒挑战">📅 每日</button>
       <button class="mini-btn" id="btnReroll" title="同关卡随机换一张新阵型">🎲 换图</button>
       <button class="mini-btn" id="btnInfToggle" title="开启无限道具，纯休闲解压">∞ 道具</button>
     </div>
@@ -1515,8 +1684,16 @@
   <!-- Sheep Level Selection Modal -->
   <div class="modal-backdrop" id="levelModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h2 class="modal-title">选择关卡（10关 + 无尽随机）</h2>
-      <p class="modal-desc">每次开局都会随机生成不同的叠层阵型、盲盒深度与图案组合，难度逐级飙升！</p>
+      <h2 class="modal-title">关卡与牧场战绩墙</h2>
+      <p class="modal-desc">支持每日固定种子挑战、左右双盲盒叠牌堆与 10 关 + 无尽随机！</p>
+      <div class="honor-wall" id="sheepHonorWall"></div>
+      <button type="button" class="daily-banner" id="btnDailyModal">
+        <div>
+          <div class="daily-banner-title" id="dailyModalTitle">📅 今日固定种子挑战</div>
+          <div class="daily-banner-sub" id="dailyModalSub">左右14层双盲盒堆 · 当日固定地图</div>
+        </div>
+        <span class="daily-banner-cta" id="dailyModalCta">立即挑战 ▸</span>
+      </button>
       <div class="level-grid" id="levelGrid"></div>
       <div class="modal-actions">
         <button class="btn-secondary" id="btnCloseLevels">关闭</button>
@@ -1626,6 +1803,19 @@
   <div class="wish-anim-overlay" id="wishAnimOverlay">
     <div class="wish-meteor r3" id="wishMeteor"></div>
     <div class="wish-anim-label" id="wishAnimLabel">祈愿降临...</div>
+  </div>
+
+  <!-- Wish Reward Settlement & Derpy Flock Dance Modal -->
+  <div class="wish-celebrate-backdrop" id="wishCelebrateModal" role="dialog" aria-modal="true">
+    <div class="wish-celebrate-card r5" id="wishCelebrateCard">
+      <div class="celebrate-stage-wrap">
+        <canvas id="wishDanceCanvas"></canvas>
+      </div>
+      <h2 class="celebrate-title" id="wishCelebrateTitle">🎉 祈愿结算 · 羊群狂欢！</h2>
+      <div class="celebrate-badge-row" id="wishCelebrateStats"></div>
+      <div class="celebrate-grid" id="wishCelebrateGrid"></div>
+      <div class="celebrate-actions" id="wishCelebrateActions"></div>
+    </div>
   </div>
 
   <script>
@@ -2315,8 +2505,30 @@
         { id: 8,  name: '第8关 · 迷雾重重',   stars: 4, types: 15, targetTiles: 183, layers: 10, sideStack: 18, centerStack: 8,  templates: ['chaos', 'fortress', 'cross'] },
         { id: 9,  name: '第9关 · 终极牧场',   stars: 5, types: 15, targetTiles: 204, layers: 11, sideStack: 20, centerStack: 10, templates: ['chaos', 'fourCorners', 'twinTowers'] },
         { id: 10, name: '第10关 · 传说0.1%', stars: 5, types: 15, targetTiles: 228, layers: 12, sideStack: 22, centerStack: 12, templates: ['chaos', 'pyramid', 'fortress'] },
-        { id: 11, name: '无尽随机 · 自由阵型', stars: 5, types: 15, targetTiles: 0,   layers: 10, sideStack: 16, centerStack: 8,  templates: ['pyramid', 'twinTowers', 'diamond', 'fortress', 'cross', 'fourCorners', 'chaos'], endless: true }
+        { id: 11, name: '无尽随机 · 自由阵型', stars: 5, types: 15, targetTiles: 0,   layers: 10, sideStack: 16, centerStack: 8,  templates: ['pyramid', 'twinTowers', 'diamond', 'fortress', 'cross', 'fourCorners', 'chaos'], endless: true },
+        { id: 12, name: '📅 今日挑战 · 每日固定', stars: 5, types: 15, targetTiles: 192, layers: 10, sideStack: 14, centerStack: 6,  templates: ['pyramid', 'fortress', 'diamond', 'twinTowers', 'cross'], daily: true }
       ];
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getDailySeed(dateKey = getTodayKey()) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < dateKey.length; i++) {
+          h ^= dateKey.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return (h % 900000) + 100000;
+      }
+
+      function isTodayDailyCleared() {
+        return Array.isArray(sheepStats.dailyClearedDates) && sheepStats.dailyClearedDates.includes(getTodayKey());
+      }
 
       function buildTemplateCandidates(template, z, maxZ, rng) {
         const coords = [];
@@ -2393,12 +2605,13 @@
           fortress: '回字堡垒', cross: '十字交错', fourCorners: '四角封锁', chaos: '混沌叠层'
         };
 
-        const sideVariance = Math.floor((rng() - 0.5) * 4);
+        const sideVariance = levelCfg.daily ? 0 : Math.floor((rng() - 0.5) * 4);
         const actualSide = Math.max(4, sideCount + sideVariance);
         for (let i = 0; i < actualSide; i++) {
-          const step = Math.min(0.11, 1.35 / Math.max(10, actualSide));
-          slots.push({ gx: -2.68 + i * step, gy: 2.48, z: i, group: 'left' });
-          slots.push({ gx: 2.68 - i * step, gy: 2.48, z: i, group: 'right' });
+          // Authentic original-style tight overlapping left/right blind-box stacks
+          const step = Math.min(0.088, 1.05 / Math.max(10, actualSide));
+          slots.push({ gx: -2.66 + i * step, gy: 2.46 - (i * 0.012), z: i, group: 'left' });
+          slots.push({ gx: 2.66 - i * step, gy: 2.46 - (i * 0.012), z: i, group: 'right' });
         }
 
         if (centerCount > 0) {
@@ -2471,17 +2684,36 @@
         levelGrid: document.getElementById('levelGrid'),
         btnCloseLevels: document.getElementById('btnCloseLevels'),
         helpModal: document.getElementById('helpModal'),
-        btnCloseHelp: document.getElementById('btnCloseHelp')
+        btnCloseHelp: document.getElementById('btnCloseHelp'),
+        btnDailyChallenge: document.getElementById('btnDailyChallenge'),
+        sheepHonorWall: document.getElementById('sheepHonorWall'),
+        btnDailyModal: document.getElementById('btnDailyModal'),
+        dailyModalTitle: document.getElementById('dailyModalTitle'),
+        dailyModalSub: document.getElementById('dailyModalSub'),
+        dailyModalCta: document.getElementById('dailyModalCta')
       };
 
       const SHEEP_STORAGE_KEY = 'ylgy_pure_stats_v2';
-      let sheepStats = { wins: 0, clearedLevels: [] };
+      let sheepStats = {
+        wins: 0,
+        attempts: 0,
+        clearedLevels: [],
+        bestCombo: 0,
+        fastestClearSec: null,
+        dailyClearedDates: [],
+        dailyStreak: 0
+      };
       try {
         const saved = localStorage.getItem(SHEEP_STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed.wins === 'number') sheepStats.wins = parsed.wins;
+          if (parsed && typeof parsed.attempts === 'number') sheepStats.attempts = parsed.attempts;
           if (parsed && Array.isArray(parsed.clearedLevels)) sheepStats.clearedLevels = parsed.clearedLevels;
+          if (parsed && typeof parsed.bestCombo === 'number') sheepStats.bestCombo = parsed.bestCombo;
+          if (parsed && typeof parsed.fastestClearSec === 'number') sheepStats.fastestClearSec = parsed.fastestClearSec;
+          if (parsed && Array.isArray(parsed.dailyClearedDates)) sheepStats.dailyClearedDates = parsed.dailyClearedDates;
+          if (parsed && typeof parsed.dailyStreak === 'number') sheepStats.dailyStreak = parsed.dailyStreak;
         }
       } catch (_) {}
 
@@ -2501,6 +2733,13 @@
         holding: [[], [], []],
         history: [],
         particles: [],
+        shockwaves: [],
+        floatingTexts: [],
+        trails: [],
+        screenShake: 0,
+        meadowSheep: [],
+        clouds: [],
+        flowers: [],
         grassTufts: [],
         props: { moveOut: 3, undo: 3, shuffle: 3 },
         steps: 0,
@@ -2519,14 +2758,51 @@
 
       function initGrassDecor() {
         sheepState.grassTufts = [];
-        for (let i = 0; i < 18; i++) {
+        for (let i = 0; i < 20; i++) {
           sheepState.grassTufts.push({
             rx: Math.random(),
-            ry: Math.random() * 0.85,
-            scale: 0.7 + Math.random() * 0.7,
+            ry: 0.1 + Math.random() * 0.76,
+            scale: 0.7 + Math.random() * 0.65,
             phase: Math.random() * Math.PI * 2
           });
         }
+        sheepState.flowers = [];
+        const fColors = ['#ffffff', '#fef08a', '#fbcfe8', '#bae6fd'];
+        for (let i = 0; i < 12; i++) {
+          sheepState.flowers.push({
+            rx: 0.05 + Math.random() * 0.9,
+            ry: 0.12 + Math.random() * 0.72,
+            color: fColors[i % fColors.length],
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+        sheepState.clouds = [
+          { rx: 0.15, ry: 0.045, scale: 0.85, speed: 0.000018 },
+          { rx: 0.58, ry: 0.032, scale: 1.05, speed: 0.000013 },
+          { rx: 0.88, ry: 0.055, scale: 0.72, speed: 0.000022 }
+        ];
+        // Iconic derpy bouncing sheep herd patrolling the top pasture & flanks!
+        const quotes = ['咩~!', '冲鸭!', '差一张!', '别慌!', '我最帅!', '稳住!'];
+        sheepState.meadowSheep = [
+          { rx: 0.14, ry: 0.078, dir: 1,  speed: 0.000045, phase: 0.0, size: 1.08, isLeader: true,  cheerUntil: 0, bubble: '', bubbleUntil: 0 },
+          { rx: 0.82, ry: 0.082, dir: -1, speed: 0.000038, phase: 1.6, size: 0.92, isLeader: false, cheerUntil: 0, bubble: '', bubbleUntil: 0 },
+          { rx: 0.48, ry: 0.072, dir: 1,  speed: 0.000032, phase: 3.1, size: 0.88, isLeader: false, cheerUntil: 0, bubble: '', bubbleUntil: 0 },
+          { rx: 0.09, ry: 0.76,  dir: 1,  speed: 0.000025, phase: 2.2, size: 0.84, isLeader: false, cheerUntil: 0, bubble: '', bubbleUntil: 0 },
+          { rx: 0.91, ry: 0.76,  dir: -1, speed: 0.000025, phase: 4.5, size: 0.84, isLeader: false, cheerUntil: 0, bubble: '', bubbleUntil: 0 }
+        ];
+        sheepState.meadowSheep.quotes = quotes;
+      }
+
+      function triggerSheepCheer(bubbleText, doSpin = false) {
+        const now = performance.now();
+        sheepState.meadowSheep.forEach((sh, idx) => {
+          sh.cheerUntil = now + (doSpin ? 950 : 750);
+          if (doSpin) sh.spinUntil = now + 720;
+          if (idx === 0 && bubbleText) {
+            sh.bubble = bubbleText;
+            sh.bubbleUntil = now + 1750;
+          }
+        });
       }
 
       function computeSheepLayout() {
@@ -2554,10 +2830,12 @@
         const dockY = h - dockH - 8;
         const holdY = dockY - tileH - 12;
 
+        const boardTop = Math.max(46, Math.round(h * 0.115));
         sheepState.layout = {
           w, h, tileW, tileH,
+          boardTop,
           boardCenterX: w / 2,
-          boardCenterY: (14 + (holdY - 12)) / 2,
+          boardCenterY: (boardTop + (holdY - 8)) / 2,
           holdY, dockX, dockY, dockW, dockH, dockPad, slotGap
         };
         syncSheepTargets(true);
@@ -2565,8 +2843,9 @@
 
       function getBoardPos(gx, gy) {
         const L = sheepState.layout;
+        const topPad = L.boardTop || 48;
         const availW = L.w - L.tileW * 1.35;
-        const availH = Math.max(180, (L.holdY - 26) - L.tileH * 1.15);
+        const availH = Math.max(165, (L.holdY - topPad - 16) - L.tileH * 1.1);
         const stepX = Math.min(L.tileW * 1.02, availW / 6.1);
         const stepY = Math.min(L.tileH * 0.94, availH / 5.7);
         return {
@@ -2627,6 +2906,9 @@
               break;
             }
           }
+          if (a.blocked && !blocked) {
+            a.uncoverFlashUntil = performance.now() + 340;
+          }
           a.blocked = blocked;
         }
         sheepState.holding.forEach(pile => {
@@ -2648,6 +2930,10 @@
         sheepState.holding = [[], [], []];
         sheepState.history = [];
         sheepState.particles = [];
+        sheepState.shockwaves = [];
+        sheepState.floatingTexts = [];
+        sheepState.trails = [];
+        sheepState.screenShake = 0;
         sheepState.props = getInitialPropsWithCompanion();
         sheepState.steps = 0;
         sheepState.combo = 0;
@@ -2670,12 +2956,16 @@
         }
         shuffleWithRng(typePool, rng);
 
+        sheepStats.attempts = Math.max(sheepStats.wins, (sheepStats.attempts || 0) + 1);
+        saveSheepStats();
+
         sheepState.tiles = generated.slots.map((s, idx) => {
           const pos = getBoardPos(s.gx, s.gy);
           return {
             id: idx + 1,
             type: typePool[idx],
             gx: s.gx, gy: s.gy, z: s.z,
+            group: s.group || 'main',
             location: 'board',
             holdPile: -1,
             blocked: false,
@@ -2684,7 +2974,14 @@
             tx: pos.x, ty: pos.y,
             pendingRemove: false,
             removeAt: 0,
-            shakeUntil: 0
+            shakeUntil: 0,
+            uncoverFlashUntil: 0,
+            animFromX: pos.x,
+            animFromY: pos.y - 35,
+            animStart: performance.now() + Math.min(idx * 4, 240),
+            animDur: 240,
+            arcHeight: 0,
+            bounceUntil: 0
           };
         });
 
@@ -2697,8 +2994,28 @@
       }
 
       function renderLevelGrid() {
+        const winRate = sheepStats.attempts > 0 ? Math.min(100, Math.round((sheepStats.wins / sheepStats.attempts) * 100)) : 0;
+        const fastStr = (typeof sheepStats.fastestClearSec === 'number') ? formatTime(sheepStats.fastestClearSec) : '--:--';
+        if (sheepUI.sheepHonorWall) {
+          sheepUI.sheepHonorWall.innerHTML = `
+            <div class="honor-box"><div class="honor-val">${winRate}%</div><div class="honor-lbl">总胜率</div></div>
+            <div class="honor-box"><div class="honor-val">${fastStr}</div><div class="honor-lbl">最快通关</div></div>
+            <div class="honor-box"><div class="honor-val">${sheepStats.bestCombo || 0}连</div><div class="honor-lbl">最高连消</div></div>
+            <div class="honor-box"><div class="honor-val">${sheepStats.dailyStreak || 0}天</div><div class="honor-lbl">每日连胜</div></div>
+          `;
+        }
+        const todayCleared = isTodayDailyCleared();
+        if (sheepUI.btnDailyModal) {
+          sheepUI.btnDailyModal.classList.toggle('cleared', todayCleared);
+          sheepUI.dailyModalTitle.textContent = `📅 今日固定种子挑战 (${getTodayKey()})`;
+          sheepUI.dailyModalSub.textContent = todayCleared
+            ? `今日已成功通关！种子 ${formatSeed(getDailySeed())} · 可继续刷最快记录`
+            : `左右14张双盲盒堆 + 10层主阵 · 种子 ${formatSeed(getDailySeed())}`;
+          sheepUI.dailyModalCta.textContent = todayCleared ? '已通关 ✅' : '立即挑战 ▸';
+        }
+
         sheepUI.levelGrid.innerHTML = '';
-        LEVELS.forEach(lv => {
+        LEVELS.filter(lv => !lv.daily).forEach(lv => {
           const cleared = sheepStats.clearedLevels.includes(lv.id);
           const card = document.createElement('button');
           card.type = 'button';
@@ -2735,6 +3052,11 @@
 
         const inf = sheepState.infiniteProps;
         sheepUI.btnInfToggle.classList.toggle('on', inf);
+        if (sheepUI.btnDailyChallenge) {
+          const clearedToday = isTodayDailyCleared();
+          sheepUI.btnDailyChallenge.classList.toggle('cleared', clearedToday);
+          sheepUI.btnDailyChallenge.textContent = clearedToday ? '📅 已通' : '📅 每日';
+        }
 
         const updatePropBtn = (btn, badge, count, extraDisabled) => {
           btn.classList.toggle('inf', inf);
@@ -2750,20 +3072,42 @@
         updatePropBtn(sheepUI.btnShuffle, sheepUI.badgeShuffle, sheepState.props.shuffle, boardCount <= 1);
       }
 
-      function spawnBurst(cx, cy, color = '#fde047', count = 14) {
+      function spawnBurst(cx, cy, color = '#fde047', count = 18) {
+        const shapes = ['star', 'circle', 'leaf', 'diamond'];
+        const palette = [color, '#ffffff', '#4ade80', '#f472b6', '#60a5fa'];
         for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-          const speed = 1.6 + Math.random() * 3.4;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = 2.0 + Math.random() * 4.6;
           sheepState.particles.push({
             x: cx, y: cy,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.2,
-            size: 3 + Math.random() * 4.5,
-            color: i % 2 === 0 ? color : '#ffffff',
+            vy: Math.sin(angle) * speed - 2.0,
+            size: 3.5 + Math.random() * 5.2,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.25,
+            shape: shapes[i % shapes.length],
+            color: palette[i % palette.length],
             life: 1,
-            decay: 0.025 + Math.random() * 0.02
+            decay: 0.022 + Math.random() * 0.018
           });
         }
+      }
+
+      function addShockwave(cx, cy, color = '#fde047', maxR = 54) {
+        sheepState.shockwaves.push({ x: cx, y: cy, r: 8, maxR, color, life: 1 });
+      }
+
+      function addFloatingText(x, y, text, color = '#fde047') {
+        sheepState.floatingTexts.push({ x, y, text, color, life: 1, vy: -1.35, scale: 0.65 });
+      }
+
+      function launchTileArc(tile, arcHeight = 42, dur = 210) {
+        tile.animFromX = tile.x;
+        tile.animFromY = tile.y;
+        tile.animStart = performance.now();
+        tile.animDur = dur;
+        tile.arcHeight = arcHeight;
+        tile.bounceUntil = tile.animStart + dur + 180;
       }
 
       function pickTile(tile) {
@@ -2802,6 +3146,8 @@
 
         updateBlockedStatus();
         syncSheepTargets(false);
+        launchTileArc(tile, 52, 195);
+        addShockwave(tile.x + sheepState.layout.tileW / 2, tile.y + sheepState.layout.tileH / 2, '#ffffff', 28);
 
         const sameTiles = sheepState.dock.filter(t => t.type === tile.type && !t.pendingRemove);
         if (sameTiles.length >= 3) {
@@ -2827,16 +3173,36 @@
 
         const removedSet = new Set(toRemove);
         const L = sheepState.layout;
+        let midX = 0, midY = 0;
         toRemove.forEach(t => {
           t.location = 'removed';
           t.pendingRemove = false;
-          spawnBurst(t.x + L.tileW / 2, t.y + L.tileH / 2, '#facc15', 10);
+          const cx = t.x + L.tileW / 2;
+          const cy = t.y + L.tileH / 2;
+          midX += cx; midY += cy;
+          spawnBurst(cx, cy, '#facc15', 14);
+          addShockwave(cx, cy, '#fde047', 44);
         });
+        midX /= toRemove.length;
+        midY /= toRemove.length;
         sheepState.dock = sheepState.dock.filter(t => !removedSet.has(t));
 
-        sheepState.combo = (now - sheepState.lastMatchTime < 2600) ? sheepState.combo + 1 : 1;
+        sheepState.combo = (now - sheepState.lastMatchTime < 2800) ? sheepState.combo + 1 : 1;
         sheepState.lastMatchTime = now;
+        if (sheepState.combo > (sheepStats.bestCombo || 0)) {
+          sheepStats.bestCombo = sheepState.combo;
+          saveSheepStats();
+        }
         AudioFX.match(sheepState.combo);
+        sheepState.screenShake = Math.min(7, 2.5 + sheepState.combo * 0.9);
+
+        const comboLabel = sheepState.combo >= 5 ? `🔥 ${sheepState.combo}连消!! 神手速!`
+          : sheepState.combo >= 3 ? `⚡ ${sheepState.combo}连消!`
+          : sheepState.combo === 2 ? '✨ 2连消!' : '消除 +3!';
+        const comboColor = sheepState.combo >= 4 ? '#f472b6' : (sheepState.combo >= 2 ? '#fde047' : '#86efac');
+        addFloatingText(midX, midY - 12, comboLabel, comboColor);
+        addShockwave(midX, midY, comboColor, 68);
+        triggerSheepCheer(sheepState.combo >= 3 ? `${sheepState.combo}连消!起飞咩!` : '漂亮!咩~', sheepState.combo >= 3);
         if (sheepState.combo >= 3) showToast(`✨ ${sheepState.combo} 连消！手气绝佳！`);
 
         syncSheepTargets(false);
@@ -2876,6 +3242,8 @@
         AudioFX.prop();
         updateBlockedStatus();
         syncSheepTargets(false);
+        candidates.forEach((t, i) => launchTileArc(t, 45 + i * 10, 220 + i * 35));
+        triggerSheepCheer('移出救急!');
         if (isRevive) {
           sheepState.status = 'playing';
           closeModal(sharedUI.resultModal);
@@ -2914,6 +3282,8 @@
         AudioFX.prop();
         updateBlockedStatus();
         syncSheepTargets(false);
+        launchTileArc(t, 36, 200);
+        addShockwave(t.tx + sheepState.layout.tileW / 2, t.ty + sheepState.layout.tileH / 2, '#38bdf8', 46);
         showToast('↩️ 已撤回上一步');
         updateSheepHUD();
       }
@@ -2931,11 +3301,22 @@
         const rng = createRng(randomSeed());
         const types = boardTiles.map(t => t.type);
         shuffleWithRng(types, rng);
+        const L = sheepState.layout;
+        const cx = L.boardCenterX - L.tileW / 2;
+        const cy = L.boardCenterY - L.tileH / 2;
         boardTiles.forEach((t, i) => {
           t.type = types[i];
-          t.x = (t.x + sheepState.layout.boardCenterX - sheepState.layout.tileW / 2) * 0.5;
-          t.y = (t.y + sheepState.layout.boardCenterY - sheepState.layout.tileH / 2) * 0.5;
+          const ang = (i / boardTiles.length) * Math.PI * 4;
+          t.x = cx + Math.cos(ang) * 32;
+          t.y = cy + Math.sin(ang) * 32;
+          launchTileArc(t, 28, 300 + (i % 6) * 25);
         });
+        addShockwave(L.boardCenterX, L.boardCenterY, '#4ade80', 120);
+        addShockwave(L.boardCenterX, L.boardCenterY, '#fde047', 85);
+        spawnBurst(L.boardCenterX, L.boardCenterY, '#4ade80', 22);
+        addFloatingText(L.boardCenterX, L.boardCenterY, '🌀 乾坤大洗牌!', '#86efac');
+        triggerSheepCheer('转晕啦咩~');
+        sheepState.screenShake = 4.5;
         AudioFX.prop();
         showToast('🔀 已重新打乱场上图案！');
         updateSheepHUD();
@@ -2946,6 +3327,21 @@
         sheepStats.wins += 1;
         if (!sheepStats.clearedLevels.includes(sheepState.levelId)) {
           sheepStats.clearedLevels.push(sheepState.levelId);
+        }
+        if (sheepState.levelId >= 2 && sheepState.elapsedSec > 0) {
+          if (sheepStats.fastestClearSec === null || sheepState.elapsedSec < sheepStats.fastestClearSec) {
+            sheepStats.fastestClearSec = sheepState.elapsedSec;
+          }
+        }
+        if (sheepState.levelId === 12) {
+          const today = getTodayKey();
+          if (!Array.isArray(sheepStats.dailyClearedDates)) sheepStats.dailyClearedDates = [];
+          if (!sheepStats.dailyClearedDates.includes(today)) {
+            const yest = new Date(Date.now() - 86400000);
+            const yKey = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, '0')}-${String(yest.getDate()).padStart(2, '0')}`;
+            sheepStats.dailyStreak = sheepStats.dailyClearedDates.includes(yKey) ? (sheepStats.dailyStreak || 0) + 1 : 1;
+            sheepStats.dailyClearedDates.push(today);
+          }
         }
         saveSheepStats();
         AudioFX.win();
@@ -3039,24 +3435,316 @@
         setTimeout(() => openModal(sharedUI.resultModal), 220);
       }
 
-      function drawSheepBackground(now) {
+      function drawDerpySheep(sh, x, y, now, emotionState) {
+        const beat = (now / 225) * Math.PI; // Syncs with 133 BPM BGM!
+        const isDanger = emotionState === 'danger';
+        const isWin = emotionState === 'win';
+        const isLose = emotionState === 'lose';
+        const isCombo = emotionState === 'combo' || (sh.cheerUntil > now && !isLose);
+        const isSpinning = sh.spinUntil > now && !isLose;
+
+        const hopPhase = Math.abs(Math.sin(beat + sh.phase));
+        let hopY = hopPhase * 7.5;
+        if (isWin) hopY = Math.abs(Math.sin(now * 0.014 + sh.phase)) * 18;
+        else if (isCombo) hopY = Math.abs(Math.sin(now * 0.02 + sh.phase)) * 19;
+        else if (isDanger) hopY = Math.abs(Math.sin(now * 0.04 + sh.phase)) * 2.5;
+        else if (isLose) hopY = -2;
+
+        const shiverX = isDanger ? Math.sin(now * 0.085 + sh.phase * 3) * 2.6 : 0;
+        const bodyTilt = isLose
+          ? 0.42
+          : (isSpinning ? ((720 - (sh.spinUntil - now)) / 720) * Math.PI * 2 : Math.sin(beat + sh.phase) * (isWin ? 0.14 : 0.06));
+        const sx = (isCombo || isWin ? 1.07 : (1 + (0.5 - hopPhase) * 0.12)) * sh.size;
+        const sy = (isCombo || isWin ? 0.95 : (1 - (0.5 - hopPhase) * 0.12)) * sh.size;
+        const legSwing = isLose ? 0 : Math.sin(beat * (isDanger ? 4.5 : 2) + sh.phase) * (isDanger ? 3 : 5.5);
+
+        // Articulated secondary motion (phase-delayed head nod, floppy ears, wagging tail)
+        const headNodY = isLose ? 2.5 : Math.sin(beat - 0.55 + sh.phase) * (isWin || isCombo ? 2.8 : 1.6);
+        const headTilt = isLose ? 0.25 : Math.sin(beat - 0.45 + sh.phase) * (isCombo ? 0.18 : 0.09);
+        const earFlap = isLose ? 0.55 : (isDanger ? -0.55 : Math.sin(beat * 2 - 0.8 + sh.phase) * (isCombo || isWin ? 0.55 : 0.28));
+        const tailWag = Math.sin(beat * 3 + sh.phase) * (isCombo || isWin ? 3.2 : 1.6);
+
+        ctx.save();
+        ctx.translate(x + shiverX, y);
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(34, 72, 16, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(0, 12.5 * sh.size, Math.max(6, 15 * sh.size * (1 - Math.max(0, hopY) * 0.018)), 4.4 * sh.size, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.translate(0, -hopY);
+        ctx.scale(sh.dir * sx, sy);
+        ctx.rotate(bodyTilt);
+
+        // 1. Articulated fluffy tail
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#2b2118';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(-14, 0 + tailWag * 0.6, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // 2. Articulated 4 little black legs (back pair + front pair)
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 3.1;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        if (isLose) {
+          ctx.moveTo(-8, 6); ctx.lineTo(-14, 12);
+          ctx.moveTo(-2, 6); ctx.lineTo(-5, 14);
+          ctx.moveTo(5, 6);  ctx.lineTo(8, 14);
+          ctx.moveTo(9, 6);  ctx.lineTo(15, 11);
+        } else {
+          ctx.moveTo(-7, 6); ctx.lineTo(-9 + legSwing * 0.65, 14.5);
+          ctx.moveTo(-2, 6); ctx.lineTo(-2 - legSwing * 0.55, 14.5);
+          ctx.moveTo(5, 6);  ctx.lineTo(4 + legSwing * 0.55, 14.5);
+          ctx.moveTo(9, 6);  ctx.lineTo(11 - legSwing * 0.65, 14.5);
+        }
+        ctx.stroke();
+
+        // 3. Fluffy chunky cloud wool torso
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#2b2118';
+        ctx.lineWidth = 2.2;
+        const puffs = [[-11, -2, 8], [-4, -8, 9], [5, -8, 9], [11, -1, 8], [7, 5, 7], [-5, 5, 7]];
+        ctx.beginPath();
+        puffs.forEach(([px, py, pr]) => {
+          ctx.moveTo(px + pr, py);
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+        });
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(0, -1, 13, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 4. Articulated Head & Ears Sub-Rig (pivots at neck)
+        ctx.save();
+        ctx.translate(12.5, -3 + headNodY);
+        ctx.rotate(headTilt);
+
+        // Back floppy ear
+        ctx.save();
+        ctx.translate(-4.5, -4);
+        ctx.rotate(-0.45 + earFlap);
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(-2.5, 0, 4.8, 2.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Front floppy ear
+        ctx.save();
+        ctx.translate(4.5, -4.5);
+        ctx.rotate(0.35 - earFlap * 0.8);
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(2.2, 0, 4.2, 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Iconic black oval head
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(0.5, 0, 7.2, 8.2, 0.12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fluffy wool forehead bang
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-1.5, -7, 4.2, 0, Math.PI * 2);
+        ctx.arc(2.5, -6, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 5. Emotion State Machine Eyes & Mouth
+        const blinkCycle = (now * 0.001 + sh.phase * 0.7) % 3.4;
+        const isBlinking = !isDanger && !isLose && !isCombo && !isWin && blinkCycle > 3.24;
+
+        if (isLose) {
+          // Dizzy spiral eyes @_@
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.3;
+          [-1, 4.1].forEach(ex => {
+            ctx.beginPath();
+            ctx.arc(ex, -0.8, 2.4, 0, Math.PI * 1.6);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(ex, -0.8, 1.0, Math.PI * 0.5, Math.PI * 2.1);
+            ctx.stroke();
+          });
+          // Little pink tongue sticking out
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath();
+          ctx.ellipse(2.2, 4.6, 2.0, 2.5, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (isWin || isCombo) {
+          // Happy ecstatic ^ ^ eyes
+          ctx.strokeStyle = isCombo ? '#fde047' : '#ffffff';
+          ctx.lineWidth = 2.0;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(-1.0, -0.2, 2.3, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(4.2, 0.1, 2.1, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+          // Open cheering mouth
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath();
+          ctx.arc(1.8, 3.5, 2.0, 0, Math.PI);
+          ctx.fill();
+        } else if (isDanger) {
+          // Wide panicked O_O eyes with tiny trembling pupils
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(-1.0, -1.0, 3.1, 0, Math.PI * 2);
+          ctx.arc(4.2, -0.6, 2.7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          const panicJitter = Math.sin(now * 0.06) * 0.5;
+          ctx.beginPath();
+          ctx.arc(-0.8 + panicJitter, -1.0, 0.95, 0, Math.PI * 2);
+          ctx.arc(4.3 - panicJitter, -0.6, 0.85, 0, Math.PI * 2);
+          ctx.fill();
+          // Wavy nervous mouth
+          ctx.strokeStyle = '#fecaca';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-0.5, 4.2);
+          ctx.quadraticCurveTo(1.2, 2.8, 2.8, 4.2);
+          ctx.stroke();
+          // Animated flying sweat drop!
+          const dropP = ((now * 0.003 + sh.phase) % 1);
+          ctx.fillStyle = `rgba(56, 189, 248, ${1 - dropP * 0.7})`;
+          ctx.beginPath();
+          ctx.arc(-6.5 - dropP * 4, -5 + dropP * 7, 2.1 * (1 - dropP * 0.3), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (isBlinking) {
+          // Cute closed blink lines
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-3.2, -1); ctx.lineTo(1.2, -1);
+          ctx.moveTo(2.2, -0.5); ctx.lineTo(6.0, -0.5);
+          ctx.stroke();
+        } else {
+          // Signature derpy asymmetric googly eyes
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(-1.0, -1.0, 2.7, 0, Math.PI * 2);
+          ctx.arc(4.1, -0.5, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          const eyeJitter = Math.sin(now * 0.006 + sh.phase) * 0.55;
+          ctx.beginPath();
+          ctx.arc(-0.3 + eyeJitter, -1.0, 1.25, 0, Math.PI * 2);
+          ctx.arc(4.6 - eyeJitter, -0.5, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Rosy blush
+        ctx.fillStyle = isCombo || isWin ? 'rgba(251, 113, 133, 0.92)' : 'rgba(251, 113, 133, 0.72)';
+        ctx.beginPath();
+        ctx.arc(-2.0, 3.2, 1.7, 0, Math.PI * 2);
+        ctx.arc(4.7, 3.5, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Leader sheep wears equipped companion accessory attached to moving head!
+        if (sh.isLeader) {
+          const eq = getEquippedSheep();
+          ctx.save();
+          ctx.scale(sh.dir, 1);
+          ctx.font = '13px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(eq ? eq.meta.icon : '👑', 0, -13);
+          ctx.restore();
+        }
+
+        ctx.restore(); // end head sub-rig
+        ctx.restore(); // end sheep root
+
+        // Speech bubble driven by emotion state
+        let activeBubble = sh.bubbleUntil > now ? sh.bubble : '';
+        if (isDanger && sh.isLeader) activeBubble = '💦 槽快满了!';
+        else if (isDanger && sh.phase > 3 && !activeBubble) activeBubble = '😱 稳住咩!';
+        else if (isWin && sh.isLeader) activeBubble = '🎉 通关啦咩!';
+        else if (isLose && sh.isLeader) activeBubble = '😵 晕倒了咩...';
+
+        if (activeBubble) {
+          ctx.save();
+          ctx.font = '800 10px "Inter", "PingFang SC", sans-serif';
+          const tw = ctx.measureText(activeBubble).width + 12;
+          const bx = Math.max(8, Math.min(sheepState.layout.w - tw - 8, x - tw / 2));
+          const by = Math.max(4, y - Math.max(0, hopY) - 34 * sh.size);
+          ctx.fillStyle = 'rgba(255, 253, 245, 0.96)';
+          ctx.strokeStyle = isDanger ? '#ef4444' : (isWin ? '#16a34a' : '#6b3f1d');
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, 18, 9);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = isDanger ? '#dc2626' : (isWin ? '#15803d' : '#6b3f1d');
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(activeBubble, bx + tw / 2, by + 9.5);
+          ctx.restore();
+        }
+      }
+
+      function drawSheepBackground(now, dt) {
         const L = sheepState.layout;
         ctx.clearRect(0, 0, L.w, L.h);
 
+        // Sky-to-meadow pastoral gradient
         const grad = ctx.createLinearGradient(0, 0, 0, L.h);
-        grad.addColorStop(0, '#c6ff8e');
-        grad.addColorStop(0.65, '#b1f274');
-        grad.addColorStop(1, '#9be45c');
+        grad.addColorStop(0, '#d8ffae');
+        grad.addColorStop(0.16, '#c2fd89');
+        grad.addColorStop(0.7, '#aef06e');
+        grad.addColorStop(1, '#94df52');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, L.w, L.h);
 
+        // Drifting puffy clouds near top
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        sheepState.clouds.forEach(c => {
+          c.rx = (c.rx + c.speed * dt * 1000) % 1.18;
+          const cx = (c.rx - 0.09) * L.w;
+          const cy = c.ry * L.h;
+          const s = 14 * c.scale;
+          ctx.beginPath();
+          ctx.arc(cx, cy, s, 0, Math.PI * 2);
+          ctx.arc(cx + s * 0.85, cy + 2, s * 0.78, 0, Math.PI * 2);
+          ctx.arc(cx - s * 0.8, cy + 3, s * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Cute wooden pasture fence along top horizon
+        const fenceY = (L.boardTop || 48) - 4;
+        ctx.save();
+        ctx.fillStyle = '#c88346';
+        ctx.strokeStyle = '#6b3f1d';
+        ctx.lineWidth = 1.4;
+        ctx.fillRect(0, fenceY - 8, L.w, 4);
+        ctx.strokeRect(-2, fenceY - 8, L.w + 4, 4);
+        for (let fx = 14; fx < L.w; fx += 34) {
+          ctx.beginPath();
+          ctx.roundRect(fx, fenceY - 15, 7, 16, 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Swaying grass tufts & tiny daisies
         ctx.strokeStyle = 'rgba(72, 148, 36, 0.35)';
         ctx.lineWidth = 2.2;
         ctx.lineCap = 'round';
         sheepState.grassTufts.forEach(g => {
           const x = g.rx * L.w;
           const y = g.ry * L.h;
-          const sway = Math.sin(now * 0.0018 + g.phase) * 2.4;
+          const sway = Math.sin(now * 0.002 + g.phase) * 2.6;
           const s = 8 * g.scale;
           ctx.beginPath();
           ctx.moveTo(x, y);
@@ -3068,12 +3756,43 @@
           ctx.stroke();
         });
 
+        sheepState.flowers.forEach(fl => {
+          const x = fl.rx * L.w;
+          const y = fl.ry * L.h;
+          ctx.fillStyle = fl.color;
+          ctx.beginPath();
+          ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Animate & draw the iconic articulated derpy sheep herd with emotion state machine!
+        const activeDockLen = sheepState.dock.filter(t => !t.pendingRemove).length;
+        const dangerMode = activeDockLen >= 6 && sheepState.status === 'playing';
+        const flockEmotion = sheepState.status === 'won' ? 'win'
+          : (sheepState.status === 'lost' ? 'lose'
+          : (dangerMode ? 'danger' : 'dance'));
+        const canPatrol = flockEmotion === 'dance' || flockEmotion === 'win';
+        sheepState.meadowSheep.forEach((sh, idx) => {
+          if (canPatrol) sh.rx += sh.dir * sh.speed * dt * 1000;
+          const minX = idx >= 3 ? (idx === 3 ? 0.05 : 0.84) : 0.08;
+          const maxX = idx >= 3 ? (idx === 3 ? 0.16 : 0.95) : 0.92;
+          if (sh.rx < minX) { sh.rx = minX; sh.dir = 1; }
+          if (sh.rx > maxX) { sh.rx = maxX; sh.dir = -1; }
+          const sy = idx < 3 ? Math.max(24, (L.boardTop || 48) - 14) : L.holdY + L.tileH * 0.55;
+          drawDerpySheep(sh, sh.rx * L.w, sy, now, flockEmotion);
+        });
+
+        // Holding area tray
         const holdTotalW = L.tileW * 3 + 28 + 20;
         const holdX = (L.w - holdTotalW) / 2;
         ctx.save();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-        ctx.strokeStyle = 'rgba(84, 138, 36, 0.35)';
-        ctx.lineWidth = 1.5;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+        ctx.strokeStyle = 'rgba(84, 138, 36, 0.42)';
+        ctx.lineWidth = 1.6;
         ctx.setLineDash([5, 5]);
         ctx.beginPath();
         ctx.roundRect(holdX, L.holdY - 6, holdTotalW, L.tileH + 12, 12);
@@ -3081,7 +3800,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
         if (sheepState.holding.every(p => p.length === 0)) {
-          ctx.fillStyle = 'rgba(65, 109, 29, 0.55)';
+          ctx.fillStyle = 'rgba(65, 109, 29, 0.6)';
           ctx.font = '700 11px "Inter", "PingFang SC", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -3089,22 +3808,29 @@
         }
         ctx.restore();
 
+        // Wooden 7-slot dock (with danger red pulse when 6/7 full!)
         ctx.save();
+        if (dangerMode) {
+          const pulse = 0.35 + 0.35 * Math.sin(now * 0.015);
+          ctx.shadowColor = `rgba(239, 68, 68, ${pulse})`;
+          ctx.shadowBlur = 18;
+        }
         ctx.fillStyle = 'rgba(72, 42, 16, 0.35)';
         ctx.beginPath();
         ctx.roundRect(L.dockX - 3, L.dockY + 4, L.dockW + 6, L.dockH + 2, 16);
         ctx.fill();
 
         const woodGrad = ctx.createLinearGradient(0, L.dockY, 0, L.dockY + L.dockH);
-        woodGrad.addColorStop(0, '#c67d3b');
-        woodGrad.addColorStop(1, '#8c4e20');
+        woodGrad.addColorStop(0, dangerMode ? '#dc5c3b' : '#c67d3b');
+        woodGrad.addColorStop(1, dangerMode ? '#99221b' : '#8c4e20');
         ctx.fillStyle = woodGrad;
-        ctx.strokeStyle = '#5c3112';
+        ctx.strokeStyle = dangerMode ? '#ef4444' : '#5c3112';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.roundRect(L.dockX - 3, L.dockY - 2, L.dockW + 6, L.dockH + 4, 16);
         ctx.fill();
         ctx.stroke();
+        ctx.shadowBlur = 0;
 
         ctx.fillStyle = '#6c3b17';
         ctx.beginPath();
@@ -3113,13 +3839,21 @@
 
         for (let i = 0; i < 7; i++) {
           const sp = getDockPos(i);
-          ctx.fillStyle = 'rgba(255, 236, 200, 0.14)';
-          ctx.strokeStyle = 'rgba(255, 224, 178, 0.22)';
-          ctx.lineWidth = 1;
+          const isLastDanger = dangerMode && i === 6;
+          ctx.fillStyle = isLastDanger ? 'rgba(239, 68, 68, 0.32)' : 'rgba(255, 236, 200, 0.14)';
+          ctx.strokeStyle = isLastDanger ? 'rgba(254, 202, 202, 0.85)' : 'rgba(255, 224, 178, 0.22)';
+          ctx.lineWidth = isLastDanger ? 1.8 : 1;
           ctx.beginPath();
           ctx.roundRect(sp.x, sp.y, L.tileW, L.tileH, 8);
           ctx.fill();
           ctx.stroke();
+          if (isLastDanger) {
+            ctx.fillStyle = '#fecaca';
+            ctx.font = '900 13px "Inter", "PingFang SC", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('危', sp.x + L.tileW / 2, sp.y + L.tileH / 2);
+          }
         }
         ctx.restore();
       }
@@ -3140,11 +3874,20 @@
         const bevel = Math.max(4, Math.round(h * 0.1));
 
         ctx.save();
+        let scaleX = 1, scaleY = 1;
         if (tile.pendingRemove) {
           const remain = Math.max(0, tile.removeAt - now) / 210;
-          const s = 0.85 + 0.25 * Math.sin(remain * Math.PI);
+          const s = 0.88 + 0.28 * Math.sin(remain * Math.PI);
+          scaleX = s; scaleY = s;
+        } else if (tile.bounceUntil > now && now >= tile.animStart + tile.animDur) {
+          const p = 1 - (tile.bounceUntil - now) / 180;
+          const sq = Math.sin(p * Math.PI) * 0.14;
+          scaleX = 1 + sq;
+          scaleY = 1 - sq;
+        }
+        if (scaleX !== 1 || scaleY !== 1) {
           ctx.translate(drawX + w / 2, drawY + h / 2);
-          ctx.scale(s, s);
+          ctx.scale(scaleX, scaleY);
           ctx.translate(-(drawX + w / 2), -(drawY + h / 2));
         }
 
@@ -3179,6 +3922,14 @@
           ctx.beginPath();
           ctx.roundRect(drawX, drawY, w, h, radius);
           ctx.fill();
+        } else if (tile.pendingRemove) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.shadowColor = '#facc15';
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.roundRect(drawX, drawY, w, h, radius);
+          ctx.stroke();
         } else if (isHover) {
           ctx.strokeStyle = '#f59e0b';
           ctx.lineWidth = 2.4;
@@ -3186,42 +3937,199 @@
           ctx.roundRect(drawX, drawY, w, h, radius);
           ctx.stroke();
         }
+        if (tile.uncoverFlashUntil > now && !tile.blocked) {
+          const alpha = ((tile.uncoverFlashUntil - now) / 340) * 0.55;
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+          ctx.beginPath();
+          ctx.roundRect(drawX, drawY, w, h, radius);
+          ctx.fill();
+        }
         ctx.restore();
       }
 
+      function drawParticleShape(p) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot || 0);
+        ctx.fillStyle = p.color;
+        const s = p.size * (0.4 + 0.6 * p.life);
+        if (p.shape === 'star') {
+          ctx.beginPath();
+          for (let k = 0; k < 4; k++) {
+            const a = (k * Math.PI) / 2;
+            ctx.lineTo(Math.cos(a) * s * 1.4, Math.sin(a) * s * 1.4);
+            ctx.lineTo(Math.cos(a + Math.PI / 4) * s * 0.45, Math.sin(a + Math.PI / 4) * s * 0.45);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else if (p.shape === 'leaf') {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s * 1.2, s * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.shape === 'diamond') {
+          ctx.beginPath();
+          ctx.moveTo(0, -s); ctx.lineTo(s * 0.8, 0); ctx.lineTo(0, s); ctx.lineTo(-s * 0.8, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      let sheepLastFrameTime = 0;
+
+      function drawBlindBoxBadges(boardTiles) {
+        const L = sheepState.layout;
+        ['left', 'right'].forEach(side => {
+          const stack = boardTiles.filter(t => t.group === side);
+          if (stack.length < 2) return;
+          const topTile = stack[stack.length - 1];
+          const label = `盲盒×${stack.length}`;
+          ctx.save();
+          ctx.font = '800 9.5px "Inter", "PingFang SC", sans-serif';
+          const tw = ctx.measureText(label).width + 10;
+          const bx = Math.max(4, Math.min(L.w - tw - 4, topTile.x + L.tileW / 2 - tw / 2));
+          const by = topTile.y + L.tileH - 10;
+          ctx.fillStyle = 'rgba(120, 53, 15, 0.88)';
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, 15, 7);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fef3c7';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, bx + tw / 2, by + 7.8);
+          ctx.restore();
+        });
+      }
+
       function sheepTick(now) {
+        const dt = sheepLastFrameTime ? Math.min(0.05, Math.max(0.001, (now - sheepLastFrameTime) / 1000)) : (1 / 60);
+        sheepLastFrameTime = now;
+        const step60 = dt * 60; // Normalized 60 FPS baseline for 60/90/120Hz consistency
+
         if (activeView === 'sheep') {
           processPendingRemovals(now);
 
+          const tileLerp = 1 - Math.pow(1 - 0.28, step60);
           for (let i = 0; i < sheepState.tiles.length; i++) {
             const t = sheepState.tiles[i];
             if (t.location === 'removed') continue;
-            t.x += (t.tx - t.x) * 0.26;
-            t.y += (t.ty - t.y) * 0.26;
-            if (Math.abs(t.tx - t.x) < 0.25) t.x = t.tx;
-            if (Math.abs(t.ty - t.y) < 0.25) t.y = t.ty;
+            if (t.animDur && now < t.animStart + t.animDur) {
+              const raw = Math.max(0, (now - t.animStart) / t.animDur);
+              const ease = 1 - Math.pow(1 - raw, 3);
+              const arc = Math.sin(raw * Math.PI) * (t.arcHeight || 0);
+              t.x = t.animFromX + (t.tx - t.animFromX) * ease;
+              t.y = t.animFromY + (t.ty - t.animFromY) * ease - arc;
+              if (t.arcHeight > 25 && Math.random() < Math.min(0.85, 0.45 * step60)) {
+                sheepState.trails.push({
+                  x: t.x + sheepState.layout.tileW / 2,
+                  y: t.y + sheepState.layout.tileH / 2,
+                  r: sheepState.layout.tileW * 0.28,
+                  life: 0.65
+                });
+              }
+            } else {
+              t.x += (t.tx - t.x) * tileLerp;
+              t.y += (t.ty - t.y) * tileLerp;
+              if (Math.abs(t.tx - t.x) < 0.25) t.x = t.tx;
+              if (Math.abs(t.ty - t.y) < 0.25) t.y = t.ty;
+            }
           }
 
-          drawSheepBackground(now);
+          ctx.save();
+          if (sheepState.screenShake > 0.2) {
+            const sx = (Math.random() - 0.5) * sheepState.screenShake * 2;
+            const sy = (Math.random() - 0.5) * sheepState.screenShake * 2;
+            ctx.translate(sx, sy);
+            sheepState.screenShake *= Math.pow(0.86, step60);
+          } else {
+            sheepState.screenShake = 0;
+          }
+
+          drawSheepBackground(now, dt);
+
+          // Glowing motion trails
+          for (let i = sheepState.trails.length - 1; i >= 0; i--) {
+            const tr = sheepState.trails[i];
+            tr.life -= 0.06 * step60;
+            if (tr.life <= 0) { sheepState.trails.splice(i, 1); continue; }
+            ctx.save();
+            ctx.globalAlpha = tr.life * 0.4;
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(tr.x, tr.y, tr.r * tr.life, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
           const boardTiles = sheepState.tiles
             .filter(t => t.location === 'board')
             .sort((a, b) => (a.z - b.z) || (a.gy - b.gy) || (a.gx - b.gx));
           boardTiles.forEach(t => drawSingleTile(t, now));
+          drawBlindBoxBadges(boardTiles);
           sheepState.holding.forEach(pile => pile.forEach(t => drawSingleTile(t, now)));
           sheepState.dock.forEach(t => drawSingleTile(t, now));
 
-          for (let i = sheepState.particles.length - 1; i >= 0; i--) {
-            const p = sheepState.particles[i];
-            p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= p.decay;
-            if (p.life <= 0) { sheepState.particles.splice(i, 1); continue; }
+          // Expanding shockwaves
+          const swLerp = 1 - Math.pow(0.8, step60);
+          for (let i = sheepState.shockwaves.length - 1; i >= 0; i--) {
+            const sw = sheepState.shockwaves[i];
+            sw.r += (sw.maxR - sw.r) * swLerp;
+            sw.life -= 0.055 * step60;
+            if (sw.life <= 0) { sheepState.shockwaves.splice(i, 1); continue; }
             ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.max(0, sw.life);
+            ctx.strokeStyle = sw.color;
+            ctx.lineWidth = 3.5 * sw.life;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.stroke();
             ctx.restore();
           }
+
+          // Multi-shape celebration particles
+          for (let i = sheepState.particles.length - 1; i >= 0; i--) {
+            const p = sheepState.particles[i];
+            p.x += p.vx * step60;
+            p.y += p.vy * step60;
+            p.vy += 0.14 * step60;
+            p.rot += (p.vrot || 0) * step60;
+            p.life -= p.decay * step60;
+            if (p.life <= 0) { sheepState.particles.splice(i, 1); continue; }
+            drawParticleShape(p);
+          }
+
+          // Comic floating combo texts
+          const ftLerp = 1 - Math.pow(0.78, step60);
+          for (let i = sheepState.floatingTexts.length - 1; i >= 0; i--) {
+            const ft = sheepState.floatingTexts[i];
+            ft.y += ft.vy * step60;
+            ft.scale += (1.1 - ft.scale) * ftLerp;
+            ft.life -= 0.022 * step60;
+            if (ft.life <= 0) { sheepState.floatingTexts.splice(i, 1); continue; }
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, ft.life * 1.4);
+            ctx.translate(ft.x, ft.y);
+            ctx.scale(ft.scale, ft.scale);
+            ctx.font = '900 18px "Inter", "PingFang SC", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = 4.5;
+            ctx.strokeStyle = '#3b210e';
+            ctx.strokeText(ft.text, 0, 0);
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, 0, 0);
+            ctx.restore();
+          }
+
+          ctx.restore();
         }
         sheepRafId = requestAnimationFrame(sheepTick);
       }
@@ -3858,7 +4766,14 @@
         animLabel: document.getElementById('wishAnimLabel'),
         homeTicketTag: document.getElementById('homeTicketTag'),
         homeGachaStat: document.getElementById('homeGachaStat'),
-        sheepTicketCount: document.getElementById('sheepTicketCount')
+        sheepTicketCount: document.getElementById('sheepTicketCount'),
+        celebrateModal: document.getElementById('wishCelebrateModal'),
+        celebrateCard: document.getElementById('wishCelebrateCard'),
+        danceCanvas: document.getElementById('wishDanceCanvas'),
+        celebrateTitle: document.getElementById('wishCelebrateTitle'),
+        celebrateStats: document.getElementById('wishCelebrateStats'),
+        celebrateGrid: document.getElementById('wishCelebrateGrid'),
+        celebrateActions: document.getElementById('wishCelebrateActions')
       };
 
       function syncGachaUI() {
@@ -3965,9 +4880,416 @@
           });
           renderRosterGrid();
           syncGachaUI();
+          openWishCelebrateModal(results, maxRarity, count);
           if (maxRarity === 5) showToast('👑 欧气爆发！抽到 5★ 传说神羊！');
         }, 900);
       }
+
+      // ============================================================
+      // 2.6 Wish Reward Settlement & Original-Style Derpy Flock Dance
+      // ============================================================
+      let danceRafId = null;
+      let danceLastTime = 0;
+      let danceState = {
+        active: false,
+        maxRarity: 3,
+        featuredIcon: '🐑',
+        featuredName: '小羊',
+        featuredBubble: '咩~ 欢迎入队!',
+        confetti: [],
+        dancers: []
+      };
+
+      function closeWishCelebrateModal() {
+        danceState.active = false;
+        if (danceRafId) {
+          cancelAnimationFrame(danceRafId);
+          danceRafId = null;
+        }
+        gachaUI.celebrateModal.classList.remove('open');
+      }
+
+      function drawDanceSheep(dctx, d, cx, cy, now, isCenter) {
+        const beat = (now / 225) * Math.PI; // Synced to 133 BPM!
+        const phase = d.phase;
+        const hop = Math.abs(Math.sin(beat + phase)) * (isCenter ? 22 : 14);
+        const swayX = Math.sin(beat * 0.5 + phase) * (isCenter ? 7 : 5);
+        const discoTilt = Math.sin(beat + phase) * (isCenter ? 0.22 : 0.16);
+        const spinCycle = isCenter ? ((now * 0.001) % 3.2) : 0;
+        const spinAngle = (isCenter && spinCycle < 0.55) ? (spinCycle / 0.55) * Math.PI * 2 : 0;
+        const sc = d.size;
+        const sx = (1 + (0.5 - Math.abs(Math.sin(beat + phase))) * 0.16) * sc;
+        const sy = (1 - (0.5 - Math.abs(Math.sin(beat + phase))) * 0.16) * sc;
+        const legKick = Math.sin(beat * 2 + phase) * 7.5;
+        const earWave = Math.sin(beat * 2 - 0.6 + phase) * 0.58;
+        const headBob = Math.sin(beat - 0.4 + phase) * 2.8;
+
+        dctx.save();
+        dctx.translate(cx + swayX, cy);
+
+        // Stage shadow
+        dctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        dctx.beginPath();
+        dctx.ellipse(0, 14 * sc, Math.max(6, 16 * sc * (1 - hop * 0.018)), 4.5 * sc, 0, 0, Math.PI * 2);
+        dctx.fill();
+
+        dctx.translate(0, -hop);
+        dctx.scale(d.dir * sx, sy);
+        dctx.rotate(discoTilt + spinAngle);
+
+        // Wagging fluffy tail
+        dctx.fillStyle = '#ffffff';
+        dctx.strokeStyle = '#1e293b';
+        dctx.lineWidth = 1.8;
+        dctx.beginPath();
+        dctx.arc(-14, Math.sin(beat * 4 + phase) * 2.5, 4, 0, Math.PI * 2);
+        dctx.fill();
+        dctx.stroke();
+
+        // Kicking little black disco legs
+        dctx.strokeStyle = '#0f172a';
+        dctx.lineWidth = 3.3;
+        dctx.lineCap = 'round';
+        dctx.beginPath();
+        dctx.moveTo(-7, 6); dctx.lineTo(-10 + legKick * 0.7, 15);
+        dctx.moveTo(-2, 6); dctx.lineTo(-2 - legKick * 0.6, 15);
+        dctx.moveTo(5, 6);  dctx.lineTo(5 + legKick * 0.6, 15);
+        dctx.moveTo(9, 6);  dctx.lineTo(12 - legKick * 0.7, 15);
+        dctx.stroke();
+
+        // Fluffy chunky cloud body
+        dctx.fillStyle = isCenter ? '#fffbeb' : '#ffffff';
+        dctx.strokeStyle = '#1e293b';
+        dctx.lineWidth = 2.2;
+        const puffs = [[-11, -2, 8], [-4, -8, 9], [5, -8, 9], [11, -1, 8], [7, 5, 7], [-5, 5, 7]];
+        dctx.beginPath();
+        puffs.forEach(([px, py, pr]) => {
+          dctx.moveTo(px + pr, py);
+          dctx.arc(px, py, pr, 0, Math.PI * 2);
+        });
+        dctx.fill();
+        dctx.stroke();
+        dctx.fillStyle = isCenter ? '#fffbeb' : '#ffffff';
+        dctx.beginPath();
+        dctx.ellipse(0, -1, 13, 9, 0, 0, Math.PI * 2);
+        dctx.fill();
+
+        // Articulated Head Sub-Rig
+        dctx.save();
+        dctx.translate(12.5, -3 + headBob);
+        dctx.rotate(Math.sin(beat - 0.35 + phase) * 0.2);
+
+        // Flapping ears
+        dctx.save();
+        dctx.translate(-4.5, -4);
+        dctx.rotate(-0.4 + earWave);
+        dctx.fillStyle = '#0f172a';
+        dctx.beginPath();
+        dctx.ellipse(-2.5, 0, 5, 2.5, 0, 0, Math.PI * 2);
+        dctx.fill();
+        dctx.restore();
+
+        dctx.save();
+        dctx.translate(4.5, -4.5);
+        dctx.rotate(0.35 - earWave * 0.85);
+        dctx.fillStyle = '#0f172a';
+        dctx.beginPath();
+        dctx.ellipse(2.2, 0, 4.4, 2.2, 0, 0, Math.PI * 2);
+        dctx.fill();
+        dctx.restore();
+
+        // Black oval face
+        dctx.fillStyle = '#0f172a';
+        dctx.beginPath();
+        dctx.ellipse(0.5, 0, 7.2, 8.2, 0.12, 0, Math.PI * 2);
+        dctx.fill();
+
+        // Wool bang
+        dctx.fillStyle = '#ffffff';
+        dctx.beginPath();
+        dctx.arc(-1.5, -7, 4.2, 0, Math.PI * 2);
+        dctx.arc(2.5, -6, 3.6, 0, Math.PI * 2);
+        dctx.fill();
+
+        // Ecstatic dancing ^ ^ eyes & cheering smile
+        dctx.strokeStyle = isCenter ? '#fde047' : '#ffffff';
+        dctx.lineWidth = 2.0;
+        dctx.lineCap = 'round';
+        dctx.beginPath();
+        dctx.arc(-1.0, -0.3, 2.4, Math.PI * 1.1, Math.PI * 1.9);
+        dctx.stroke();
+        dctx.beginPath();
+        dctx.arc(4.2, 0, 2.2, Math.PI * 1.1, Math.PI * 1.9);
+        dctx.stroke();
+
+        dctx.fillStyle = '#fb7185';
+        dctx.beginPath();
+        dctx.arc(1.8, 3.4, 2.1, 0, Math.PI);
+        dctx.fill();
+
+        // Rosy blush
+        dctx.fillStyle = 'rgba(251, 113, 133, 0.9)';
+        dctx.beginPath();
+        dctx.arc(-2.1, 3.0, 1.7, 0, Math.PI * 2);
+        dctx.arc(4.8, 3.3, 1.5, 0, Math.PI * 2);
+        dctx.fill();
+
+        // Hat/icon on head
+        if (d.icon) {
+          dctx.save();
+          dctx.scale(d.dir, 1);
+          dctx.font = isCenter ? '17px sans-serif' : '12px sans-serif';
+          dctx.textAlign = 'center';
+          dctx.fillText(d.icon, 0, isCenter ? -14 : -12);
+          dctx.restore();
+        }
+
+        dctx.restore(); // head
+        dctx.restore(); // sheep
+
+        // Dancing speech bubble
+        if (d.bubble && (isCenter || Math.sin(now * 0.002 + phase) > 0.35)) {
+          dctx.save();
+          dctx.font = isCenter ? '900 11px "Inter", "PingFang SC", sans-serif' : '800 9.5px "Inter", "PingFang SC", sans-serif';
+          const tw = dctx.measureText(d.bubble).width + 12;
+          const bx = Math.max(6, Math.min(dctx.canvas.clientWidth - tw - 6, cx + swayX - tw / 2));
+          const by = Math.max(6, cy - hop - (isCenter ? 46 : 30) * sc);
+          dctx.fillStyle = isCenter ? '#fef9c3' : 'rgba(255, 255, 255, 0.92)';
+          dctx.strokeStyle = isCenter ? '#d97706' : '#475569';
+          dctx.lineWidth = 1.5;
+          dctx.beginPath();
+          dctx.roundRect(bx, by, tw, 18, 9);
+          dctx.fill();
+          dctx.stroke();
+          dctx.fillStyle = isCenter ? '#78350f' : '#1e293b';
+          dctx.textAlign = 'center';
+          dctx.textBaseline = 'middle';
+          dctx.fillText(d.bubble, bx + tw / 2, by + 9.2);
+          dctx.restore();
+        }
+      }
+
+      function wishDanceTick(now) {
+        if (!danceState.active) return;
+        const c = gachaUI.danceCanvas;
+        const rect = c.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 40) {
+          danceRafId = requestAnimationFrame(wishDanceTick);
+          return;
+        }
+        const w = Math.floor(rect.width);
+        const h = Math.floor(rect.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (c.width !== Math.floor(w * dpr) || c.height !== Math.floor(h * dpr)) {
+          c.width = Math.floor(w * dpr);
+          c.height = Math.floor(h * dpr);
+        }
+        const dctx = c.getContext('2d');
+        dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const dt = danceLastTime ? Math.min(0.05, Math.max(0.001, (now - danceLastTime) / 1000)) : (1 / 60);
+        danceLastTime = now;
+        const step60 = dt * 60;
+
+        // 1. Disco night-to-pasture backdrop
+        const bg = dctx.createLinearGradient(0, 0, 0, h);
+        if (danceState.maxRarity === 5) {
+          bg.addColorStop(0, '#451a03');
+          bg.addColorStop(0.55, '#78350f');
+          bg.addColorStop(0.58, '#4d7c0f');
+          bg.addColorStop(1, '#365314');
+        } else if (danceState.maxRarity === 4) {
+          bg.addColorStop(0, '#2e1065');
+          bg.addColorStop(0.55, '#581c87');
+          bg.addColorStop(0.58, '#4d7c0f');
+          bg.addColorStop(1, '#365314');
+        } else {
+          bg.addColorStop(0, '#0c4a6e');
+          bg.addColorStop(0.55, '#1d4ed8');
+          bg.addColorStop(0.58, '#4d7c0f');
+          bg.addColorStop(1, '#365314');
+        }
+        dctx.fillStyle = bg;
+        dctx.fillRect(0, 0, w, h);
+
+        // 2. Rotating disco spotlight beams
+        const beamColor = danceState.maxRarity === 5 ? 'rgba(253, 224, 71, 0.22)'
+          : (danceState.maxRarity === 4 ? 'rgba(216, 180, 254, 0.22)' : 'rgba(147, 197, 253, 0.22)');
+        for (let b = 0; b < 3; b++) {
+          const sway = Math.sin(now * 0.0022 + b * 2.1) * 0.42;
+          const bx = w * (0.2 + b * 0.3);
+          dctx.save();
+          dctx.translate(bx, -10);
+          dctx.rotate(sway);
+          dctx.fillStyle = beamColor;
+          dctx.beginPath();
+          dctx.moveTo(-8, 0);
+          dctx.lineTo(8, 0);
+          dctx.lineTo(42, h + 20);
+          dctx.lineTo(-42, h + 20);
+          dctx.closePath();
+          dctx.fill();
+          dctx.restore();
+        }
+
+        // 3. Pulsing center stage glow & podium
+        const pulse = 0.5 + 0.5 * Math.sin((now / 225) * Math.PI * 2);
+        const podColor = danceState.maxRarity === 5 ? `rgba(250, 204, 21, ${0.3 + pulse * 0.25})`
+          : (danceState.maxRarity === 4 ? `rgba(192, 132, 252, ${0.3 + pulse * 0.25})` : `rgba(96, 165, 250, ${0.3 + pulse * 0.25})`);
+        dctx.fillStyle = podColor;
+        dctx.beginPath();
+        dctx.ellipse(w / 2, h * 0.78, 62 + pulse * 8, 16, 0, 0, Math.PI * 2);
+        dctx.fill();
+
+        // 4. Floating confetti & musical notes
+        danceState.confetti.forEach(cf => {
+          cf.y += cf.vy * step60;
+          cf.x += Math.sin(now * 0.004 + cf.phase) * 0.65 * step60;
+          if (cf.y > h + 12) { cf.y = -12; cf.x = Math.random() * w; }
+          dctx.save();
+          dctx.fillStyle = cf.color;
+          dctx.font = `900 ${cf.size}px sans-serif`;
+          dctx.textAlign = 'center';
+          dctx.fillText(cf.char, cf.x, cf.y);
+          dctx.restore();
+        });
+
+        // 5. Back row backup dancers + Center Star Sheep C-position!
+        danceState.dancers.forEach(d => {
+          if (!d.isCenter) drawDanceSheep(dctx, d, d.rx * w, d.ry * h, now, false);
+        });
+        const centerDancer = danceState.dancers.find(d => d.isCenter);
+        if (centerDancer) {
+          drawDanceSheep(dctx, centerDancer, w * 0.5, h * 0.69, now, true);
+        }
+
+        danceRafId = requestAnimationFrame(wishDanceTick);
+      }
+
+      function openWishCelebrateModal(results, maxRarity, pullCount) {
+        // Pick featured C-position sheep (highest rarity, prefer NEW)
+        const sorted = results.slice().sort((a, b) => (b.sheep.rarity - a.sheep.rarity) || ((b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)));
+        const featured = sorted[0];
+        const newCount = results.filter(r => r.isNew).length;
+        const dupCount = results.length - newCount;
+        const refundCount = results.filter(r => r.refunded).length;
+
+        gachaUI.celebrateCard.className = `wish-celebrate-card r${maxRarity}`;
+        gachaUI.celebrateTitle.textContent = maxRarity === 5
+          ? `👑 金光传说 · ${featured.sheep.name}领舞狂欢！`
+          : (maxRarity === 4 ? `💜 紫光闪烁 · ${featured.sheep.name}闪亮登场！` : `💙 牧场迎新 · 羊群魔性热舞！`);
+
+        const statChips = [
+          `🎁 共获 ${results.length} 只小羊`,
+          newCount > 0 ? `✨ 新图鉴 +${newCount}` : `🔥 命座突破 +${dupCount}`
+        ];
+        if (newCount > 0 && dupCount > 0) statChips.push(`🔥 命座 +${dupCount}`);
+        if (refundCount > 0) statChips.push(`🎫 满命返券 +${refundCount}`);
+        gachaUI.celebrateStats.innerHTML = statChips.map(t => `<span class="celebrate-chip">${t}</span>`).join('');
+
+        gachaUI.celebrateGrid.className = 'celebrate-grid' + (results.length === 1 ? ' single' : '');
+        gachaUI.celebrateGrid.innerHTML = '';
+        sorted.forEach((res, idx) => {
+          const s = res.sheep;
+          const card = document.createElement('div');
+          card.className = `wish-card r${s.rarity}`;
+          card.style.animationDelay = `${idx * 40}ms`;
+          const badgeHtml = res.isNew
+            ? '<span class="wc-badge">NEW</span>'
+            : `<span class="wc-badge dup">${res.newLevel}命</span>`;
+          card.innerHTML = `
+            <div class="wc-ico">${s.icon}</div>
+            <div class="wc-info">
+              <div class="wc-name"><span>${s.name}</span>${badgeHtml}</div>
+              <div class="wc-stars">${'★'.repeat(s.rarity)}</div>
+              <div class="wc-skill">${s.desc(res.newLevel)}</div>
+            </div>
+          `;
+          gachaUI.celebrateGrid.appendChild(card);
+        });
+
+        // Action buttons: Equip featured, Pull Again (if tickets), Confirm
+        gachaUI.celebrateActions.innerHTML = '';
+        if (gachaData.equippedId !== featured.sheep.id) {
+          const eqBtn = document.createElement('button');
+          eqBtn.type = 'button';
+          eqBtn.className = 'btn-primary amber';
+          eqBtn.textContent = `⚔️ 出战 ${featured.sheep.icon}${featured.sheep.name}`;
+          eqBtn.addEventListener('click', () => {
+            AudioFX.click();
+            gachaData.equippedId = featured.sheep.id;
+            saveGacha();
+            syncGachaUI();
+            renderRosterGrid();
+            showToast(`✅ 已切换出战：${featured.sheep.icon} ${featured.sheep.name}`);
+            eqBtn.disabled = true;
+            eqBtn.textContent = '✅ 已出战';
+          });
+          gachaUI.celebrateActions.appendChild(eqBtn);
+        }
+
+        if (gachaData.tickets >= pullCount) {
+          const againBtn = document.createElement('button');
+          againBtn.type = 'button';
+          againBtn.className = 'btn-primary';
+          againBtn.textContent = pullCount === 10 ? `🌟 再来十连 (余${gachaData.tickets})` : `🌠 再抽一次 (余${gachaData.tickets})`;
+          againBtn.addEventListener('click', () => {
+            closeWishCelebrateModal();
+            executeWish(pullCount);
+          });
+          gachaUI.celebrateActions.appendChild(againBtn);
+        }
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'btn-secondary';
+        okBtn.textContent = '🎉 收下奖励';
+        okBtn.addEventListener('click', () => {
+          AudioFX.click();
+          closeWishCelebrateModal();
+        });
+        gachaUI.celebrateActions.appendChild(okBtn);
+
+        // Configure the 7-sheep derpy disco dance troupe!
+        const icons = sorted.map(r => r.sheep.icon);
+        danceState.active = true;
+        danceState.maxRarity = maxRarity;
+        danceState.dancers = [
+          { rx: 0.11, ry: 0.64, dir: 1,  size: 0.78, phase: 0.0, isCenter: false, icon: icons[1 % icons.length] || '', bubble: '摇起来!' },
+          { rx: 0.24, ry: 0.72, dir: 1,  size: 0.88, phase: 0.7, isCenter: false, icon: icons[2 % icons.length] || '', bubble: '咩~!' },
+          { rx: 0.36, ry: 0.61, dir: 1,  size: 0.76, phase: 1.4, isCenter: false, icon: icons[3 % icons.length] || '', bubble: '' },
+          { rx: 0.64, ry: 0.61, dir: -1, size: 0.76, phase: 1.4, isCenter: false, icon: icons[4 % icons.length] || '', bubble: '' },
+          { rx: 0.76, ry: 0.72, dir: -1, size: 0.88, phase: 0.7, isCenter: false, icon: icons[5 % icons.length] || '', bubble: '太欧啦!' },
+          { rx: 0.89, ry: 0.64, dir: -1, size: 0.78, phase: 0.0, isCenter: false, icon: icons[6 % icons.length] || '', bubble: '冲鸭!' },
+          {
+            rx: 0.50, ry: 0.69, dir: 1, size: 1.32, phase: 0.35, isCenter: true,
+            icon: featured.sheep.icon,
+            bubble: featured.isNew ? `✨ 新伙伴 ${featured.sheep.name}!` : `🔥 ${featured.sheep.name} ${featured.newLevel}命!`
+          }
+        ];
+
+        const chars = ['♪', '♫', '★', '✨', '✦'];
+        const colors = ['#fde047', '#f472b6', '#4ade80', '#38bdf8', '#ffffff', '#c084fc'];
+        danceState.confetti = Array.from({ length: 22 }, (_, i) => ({
+          x: Math.random() * 360,
+          y: Math.random() * 170,
+          vy: 0.6 + Math.random() * 1.1,
+          size: 10 + Math.floor(Math.random() * 6),
+          char: chars[i % chars.length],
+          color: colors[i % colors.length],
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        gachaUI.celebrateModal.classList.add('open');
+        AudioFX.win();
+        danceLastTime = 0;
+        if (danceRafId) cancelAnimationFrame(danceRafId);
+        danceRafId = requestAnimationFrame(wishDanceTick);
+      }
+
+      gachaUI.celebrateModal.addEventListener('click', evt => {
+        if (evt.target === gachaUI.celebrateModal) closeWishCelebrateModal();
+      });
 
       function renderRosterGrid() {
         gachaUI.rosterGrid.innerHTML = '';
@@ -4046,7 +5368,8 @@
       // ============================================================
       function updateHomeStats() {
         const clearedMain = sheepStats.clearedLevels.filter(id => id <= 10).length;
-        sharedUI.homeSheepStat.textContent = `已通 ${clearedMain}/10 关 · 胜场 ${sheepStats.wins}`;
+        const dailyTag = isTodayDailyCleared() ? '今日已通✅' : '今日挑战待战';
+        sharedUI.homeSheepStat.textContent = `已通 ${clearedMain}/10 关 · 胜场 ${sheepStats.wins} · ${dailyTag}`;
         sharedUI.homeSudokuStat.textContent = `已完成 ${sudokuStats.wins} 局 · 最佳 ${formatTime(sudokuStats.bestSec)}`;
         syncGachaUI();
       }
@@ -4108,7 +5431,20 @@
       sheepUI.btnOpenLevels.addEventListener('click', () => { AudioFX.click(); renderLevelGrid(); openModal(sheepUI.levelModal); });
       sheepUI.btnCloseLevels.addEventListener('click', () => { AudioFX.click(); closeModal(sheepUI.levelModal); });
       sheepUI.levelModal.addEventListener('click', evt => { if (evt.target === sheepUI.levelModal) closeModal(sheepUI.levelModal); });
-      sheepUI.btnReroll.addEventListener('click', () => { AudioFX.click(); startSheepGame(sheepState.levelId, randomSeed()); });
+      const launchDailyChallenge = () => {
+        AudioFX.click();
+        startSheepGame(12, getDailySeed());
+      };
+      if (sheepUI.btnDailyChallenge) sheepUI.btnDailyChallenge.addEventListener('click', launchDailyChallenge);
+      if (sheepUI.btnDailyModal) sheepUI.btnDailyModal.addEventListener('click', launchDailyChallenge);
+      sheepUI.btnReroll.addEventListener('click', () => {
+        AudioFX.click();
+        if (sheepState.levelId === 12) {
+          showToast('📅 今日挑战为当日固定种子地图，可点「选关」切换无尽随机');
+          return;
+        }
+        startSheepGame(sheepState.levelId, randomSeed());
+      });
       sheepUI.btnInfToggle.addEventListener('click', () => {
         sheepState.infiniteProps = !sheepState.infiniteProps;
         AudioFX.click();
@@ -4123,7 +5459,10 @@
       document.getElementById('btnHomeBgm').addEventListener('click', handleBgmToggle);
       document.getElementById('btnBgm').addEventListener('click', handleBgmToggle);
       document.getElementById('btnSdBgm').addEventListener('click', handleBgmToggle);
-      sheepUI.btnRestart.addEventListener('click', () => { AudioFX.click(); startSheepGame(sheepState.levelId, randomSeed()); });
+      sheepUI.btnRestart.addEventListener('click', () => {
+        AudioFX.click();
+        startSheepGame(sheepState.levelId, sheepState.levelId === 12 ? getDailySeed() : randomSeed());
+      });
       sheepUI.btnHelp.addEventListener('click', () => { AudioFX.click(); openModal(sheepUI.helpModal); });
       sheepUI.btnCloseHelp.addEventListener('click', () => { AudioFX.click(); closeModal(sheepUI.helpModal); });
       sheepUI.helpModal.addEventListener('click', evt => { if (evt.target === sheepUI.helpModal) closeModal(sheepUI.helpModal); });
