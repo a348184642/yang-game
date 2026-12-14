@@ -884,6 +884,466 @@
       margin-bottom: 5px;
     }
 
+
+    /* ==================== GACHA / WISH SYSTEM ==================== */
+    .entry-icon.gacha {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+    }
+
+    .entry-tag.gold {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .gacha-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+      border: 2px solid var(--wood-dark);
+      border-radius: 11px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #451a03;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--wood-dark);
+      white-space: nowrap;
+      transition: transform 0.08s ease;
+    }
+
+    .gacha-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--wood-dark);
+    }
+
+    .gacha-modal-card {
+      max-width: 430px;
+      padding: 14px 14px 16px;
+      background: linear-gradient(180deg, #1b1e36 0%, #272b4d 100%);
+      color: #f8fafc;
+      border-color: #f59e0b;
+      box-shadow: 0 10px 0 rgba(15, 23, 42, 0.55), 0 0 30px rgba(245, 158, 11, 0.25);
+    }
+
+    .gacha-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gacha-title-wrap {
+      text-align: left;
+    }
+
+    .gacha-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .gacha-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .gacha-ticket-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .gacha-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .gacha-tab {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .gacha-tab.active {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #451a03;
+    }
+
+    .gacha-banner {
+      position: relative;
+      border-radius: 16px;
+      padding: 14px 12px;
+      background: radial-gradient(circle at 50% 25%, rgba(250, 204, 21, 0.28) 0%, rgba(79, 70, 229, 0.32) 55%, rgba(15, 23, 42, 0.78) 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .banner-stars {
+      font-size: 12px;
+      color: #fde047;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    .banner-featured {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .featured-chip {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 12px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .featured-chip .fc-ico {
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .pity-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-top: 6px;
+    }
+
+    .pity-bar b {
+      color: #fde047;
+    }
+
+    .wish-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .wish-btn {
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 10px 8px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+      color: #451a03;
+      box-shadow: 0 4px 0 #92400e;
+      transition: transform 0.08s ease;
+    }
+
+    .wish-btn.ten {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border-color: #fef08a;
+    }
+
+    .wish-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #92400e;
+    }
+
+    .wish-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .wish-btn small {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .wish-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin: 8px 0 10px;
+      max-height: 36dvh;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .wish-card {
+      position: relative;
+      border-radius: 12px;
+      padding: 8px;
+      border: 2px solid #60a5fa;
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.72) 0%, rgba(15, 23, 42, 0.9) 100%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: cardPop 0.28s ease both;
+    }
+
+    .wish-card.r4 {
+      border-color: #c084fc;
+      background: linear-gradient(180deg, rgba(88, 28, 135, 0.78) 0%, rgba(15, 23, 42, 0.92) 100%);
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.35);
+    }
+
+    .wish-card.r5 {
+      border-color: #facc15;
+      background: linear-gradient(180deg, rgba(161, 98, 7, 0.88) 0%, rgba(30, 27, 75, 0.95) 100%);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.84) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .wc-ico {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .wc-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wc-name {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wc-stars {
+      font-size: 10px;
+      color: #fde047;
+    }
+
+    .wc-skill {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .wc-badge {
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .wc-badge.dup {
+      background: #0ea5e9;
+    }
+
+    /* Roster Grid */
+    .roster-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 48dvh;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .roster-item.owned.r3 { border-color: #60a5fa; }
+    .roster-item.owned.r4 { border-color: #c084fc; }
+    .roster-item.owned.r5 { border-color: #facc15; background: rgba(113, 63, 18, 0.35); }
+    .roster-item.locked { opacity: 0.48; filter: grayscale(0.8); }
+    .roster-item.equipped { box-shadow: 0 0 0 2px #4ade80; }
+
+    .ri-ico {
+      font-size: 28px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ri-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ri-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .ri-tier {
+      font-size: 10px;
+      background: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+      border-radius: 6px;
+      padding: 1px 5px;
+    }
+
+    .ri-desc {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .ri-btn {
+      border: 1.5px solid #fde047;
+      background: #fde047;
+      color: #451a03;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ri-btn.active {
+      background: #22c55e;
+      border-color: #4ade80;
+      color: #052e16;
+    }
+
+    /* Genshin Shooting-Star Meteor Overlay */
+    .wish-anim-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #1e1b4b 0%, #090d1f 75%);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .wish-anim-overlay.playing {
+      display: flex;
+    }
+
+    .wish-meteor {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      top: 10%;
+      left: 88%;
+      transform: translate(-50%, -50%);
+      animation: meteorFall 0.95s cubic-bezier(0.22, 0.85, 0.35, 1) forwards;
+    }
+
+    .wish-meteor::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 6px;
+      top: 6px;
+      left: 10px;
+      transform-origin: left center;
+      transform: rotate(-38deg);
+      border-radius: 999px;
+    }
+
+    .wish-meteor.r3 {
+      background: #93c5fd;
+      box-shadow: 0 0 28px 10px #3b82f6;
+    }
+    .wish-meteor.r3::after {
+      background: linear-gradient(90deg, rgba(147, 197, 253, 0.95), transparent);
+    }
+
+    .wish-meteor.r4 {
+      background: #e9d5ff;
+      box-shadow: 0 0 34px 12px #a855f7;
+    }
+    .wish-meteor.r4::after {
+      background: linear-gradient(90deg, rgba(216, 180, 254, 0.95), transparent);
+    }
+
+    .wish-meteor.r5 {
+      background: #fef9c3;
+      box-shadow: 0 0 46px 18px #facc15;
+    }
+    .wish-meteor.r5::after {
+      background: linear-gradient(90deg, rgba(253, 224, 71, 0.98), transparent);
+    }
+
+    @keyframes meteorFall {
+      0%   { top: 8%; left: 90%; opacity: 0.3; transform: scale(0.7); }
+      75%  { top: 52%; left: 48%; opacity: 1; transform: scale(1.6); }
+      100% { top: 52%; left: 48%; opacity: 0; transform: scale(9); }
+    }
+
+    .wish-anim-label {
+      position: relative;
+      z-index: 2;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 0 18px rgba(250, 204, 21, 0.8);
+      letter-spacing: 3px;
+    }
+
     @media (max-width: 400px) {
       .view-screen {
         padding: 6px 6px 8px;
@@ -935,6 +1395,18 @@
           <div class="entry-stat" id="homeSudokuStat">已完成 0 局 · 最佳 --:--</div>
         </div>
       </button>
+
+      <button type="button" class="game-entry-card" id="btnOpenGachaHome">
+        <div class="entry-icon gacha" aria-hidden="true">✨</div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <span class="entry-title">羊群祈愿 · 盲盒抽羊</span>
+            <span class="entry-tag gold" id="homeTicketTag">🎫 0 抽</span>
+          </div>
+          <p class="entry-desc">通关送抽卡券！蓝/紫/金保底抽 13 只技能神羊，出战可提升通关奖励与开局道具。</p>
+          <div class="entry-stat" id="homeGachaStat">已收集 0/13 只 · 出战：未装备</div>
+        </div>
+      </button>
     </div>
 
     <div class="home-footer">
@@ -971,6 +1443,7 @@
         </span>
         <span>选关 ▾</span>
       </button>
+      <button class="gacha-pill" id="btnOpenGachaSheep" title="打开羊群祈愿抽卡与图鉴">✨ <span id="sheepTicketCount">0</span>抽</button>
       <button class="mini-btn" id="btnReroll" title="同关卡随机换一张新阵型">🎲 换图</button>
       <button class="mini-btn" id="btnInfToggle" title="开启无限道具，纯休闲解压">∞ 道具</button>
     </div>
@@ -1090,6 +1563,69 @@
         <button class="btn-primary" id="btnCloseHelp">知道了，继续玩</button>
       </div>
     </div>
+  </div>
+
+
+  <!-- Genshin-style Sheep Gacha & Roster Modal -->
+  <div class="modal-backdrop" id="gachaModal" role="dialog" aria-modal="true">
+    <div class="modal-card gacha-modal-card">
+      <div class="gacha-header">
+        <div class="gacha-title-wrap">
+          <h2 class="gacha-title">✨ 羊群祈愿 · 牧场盲盒</h2>
+          <div class="gacha-sub" id="gachaEquippedSub">当前出战：未装备（通关与抽卡可得技能羊）</div>
+        </div>
+        <div class="gacha-ticket-pill">🎫 <span id="gachaTickets">0</span> 抽</div>
+      </div>
+
+      <div class="gacha-tabs">
+        <button type="button" class="gacha-tab active" id="tabWish">🌠 祈愿抽羊</button>
+        <button type="button" class="gacha-tab" id="tabRoster">📖 羊羊图鉴 (<span id="rosterCount">0/13</span>)</button>
+      </div>
+
+      <!-- Wish Pane -->
+      <div id="gachaWishPane">
+        <div class="gacha-banner">
+          <div class="banner-stars">★★★★★ 传说神羊 UP · 纯免费无氪金 ★★★★★</div>
+          <div class="banner-featured">
+            <div class="featured-chip"><span class="fc-ico">👑</span><span>财神金羊</span></div>
+            <div class="featured-chip"><span class="fc-ico">🌟</span><span>欧皇星羊</span></div>
+            <div class="featured-chip"><span class="fc-ico">⚡</span><span>雷神咩咩</span></div>
+          </div>
+          <div class="pity-bar">
+            <span>4★紫光保底：还剩 <b id="pity4Left">10</b> 抽</span>
+            <span>5★金光保底：还剩 <b id="pity5Left">30</b> 抽</span>
+          </div>
+        </div>
+
+        <div class="wish-actions">
+          <button type="button" class="wish-btn" id="btnPull1">
+            <span>🌠 祈愿 1 次</span>
+            <small>消耗 1 张牧草券</small>
+          </button>
+          <button type="button" class="wish-btn ten" id="btnPull10">
+            <span>🌟 祈愿 10 连</span>
+            <small>必出 4★ 及以上神羊</small>
+          </button>
+        </div>
+
+        <div class="wish-results-grid" id="wishResultsGrid" style="display:none;"></div>
+      </div>
+
+      <!-- Roster Pane -->
+      <div id="gachaRosterPane" style="display:none;">
+        <div class="roster-grid" id="rosterGrid"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnCloseGacha">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wish Shooting-Star Overlay -->
+  <div class="wish-anim-overlay" id="wishAnimOverlay">
+    <div class="wish-meteor r3" id="wishMeteor"></div>
+    <div class="wish-anim-label" id="wishAnimLabel">祈愿降临...</div>
   </div>
 
   <script>
@@ -1357,6 +1893,15 @@
           },
           win() {
             [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, 0.28, 'triangle', 0.16, i * 0.1));
+          },
+          wish(rarity) {
+            if (rarity === 5) {
+              [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98].forEach((n, i) => tone(n, 0.36, 'triangle', 0.16, i * 0.08));
+            } else if (rarity === 4) {
+              [440, 554.37, 659.25, 880].forEach((n, i) => tone(n, 0.26, 'triangle', 0.14, i * 0.09));
+            } else {
+              [392, 493.88, 587.33].forEach((n, i) => tone(n, 0.2, 'sine', 0.12, i * 0.08));
+            }
           },
           lose() {
             [392, 349.23, 311.13, 261.63].forEach((n, i) => tone(n, 0.24, 'sawtooth', 0.08, i * 0.12));
@@ -2103,7 +2648,7 @@
         sheepState.holding = [[], [], []];
         sheepState.history = [];
         sheepState.particles = [];
-        sheepState.props = { moveOut: 3, undo: 3, shuffle: 3 };
+        sheepState.props = getInitialPropsWithCompanion();
         sheepState.steps = 0;
         sheepState.combo = 0;
         sheepState.elapsedSec = 0;
@@ -2415,11 +2960,13 @@
           );
         }
 
+        const reward = grantClearRewardTickets('sheep', sheepState.levelId);
         const cfg = getLevelConfig(sheepState.levelId);
         const hasNext = sheepState.levelId < 10;
         sharedUI.modalEmoji.textContent = sheepState.levelId >= 10 ? '👑' : '🏆';
         sharedUI.modalTitle.textContent = `${cfg.name} 通关！`;
-        sharedUI.modalDesc.textContent = `阵型「${sheepState.templateName}」(${formatSeed(sheepState.seed)}) 已被攻破！`;
+        const bonusNote = reward.bonus > 0 ? `（含 ${reward.bonusFrom} 技能 +${reward.bonus} 抽）` : '';
+        sharedUI.modalDesc.textContent = `获得 🎫 +${reward.total} 次羊群祈愿${bonusNote}！`;
         sharedUI.statLbl1.textContent = '用时';
         sharedUI.statLbl2.textContent = '步数';
         sharedUI.statLbl3.textContent = '总胜场';
@@ -2428,6 +2975,14 @@
         sharedUI.statWins.textContent = String(sheepStats.wins);
 
         sharedUI.modalActions.innerHTML = '';
+        const wishNowBtn = document.createElement('button');
+        wishNowBtn.className = 'btn-primary amber';
+        wishNowBtn.textContent = `✨ 立即祈愿抽羊（余 ${gachaData.tickets} 抽）`;
+        wishNowBtn.addEventListener('click', () => {
+          closeModal(sharedUI.resultModal);
+          openGachaModal('wish');
+        });
+        sharedUI.modalActions.appendChild(wishNowBtn);
         if (hasNext) {
           const nextCfg = getLevelConfig(sheepState.levelId + 1);
           const nextBtn = document.createElement('button');
@@ -3064,9 +3619,11 @@
         AudioFX.win();
         renderSudoku();
 
+        const sdReward = grantClearRewardTickets('sudoku', sdState.diff);
+        const sdBonusNote = sdReward.bonus > 0 ? `（含 ${sdReward.bonusFrom} 技能 +${sdReward.bonus} 抽）` : '';
         sharedUI.modalEmoji.textContent = '🎉';
         sharedUI.modalTitle.textContent = '数独挑战成功！';
-        sharedUI.modalDesc.textContent = `恭喜完成「${SUDOKU_DIFFS[sdState.diff].label}」难度牧场数独！`;
+        sharedUI.modalDesc.textContent = `完成「${SUDOKU_DIFFS[sdState.diff].label}」数独，获得 🎫 +${sdReward.total} 次羊群祈愿${sdBonusNote}！`;
         sharedUI.statLbl1.textContent = '用时';
         sharedUI.statLbl2.textContent = '使用提示';
         sharedUI.statLbl3.textContent = '累计完成';
@@ -3075,6 +3632,14 @@
         sharedUI.statWins.textContent = String(sudokuStats.wins);
 
         sharedUI.modalActions.innerHTML = '';
+        const sdWishBtn = document.createElement('button');
+        sdWishBtn.className = 'btn-primary amber';
+        sdWishBtn.textContent = `✨ 立即祈愿抽羊（余 ${gachaData.tickets} 抽）`;
+        sdWishBtn.addEventListener('click', () => {
+          closeModal(sharedUI.resultModal);
+          openGachaModal('wish');
+        });
+        sharedUI.modalActions.appendChild(sdWishBtn);
         const nextBtn = document.createElement('button');
         nextBtn.className = 'btn-primary';
         nextBtn.textContent = '🎲 再来一局新题';
@@ -3151,6 +3716,331 @@
         sdUI.btnNotes.classList.toggle('active', sdState.notesMode);
       }
 
+
+      // ============================================================
+      // 2.5 Genshin-Style Sheep Gacha, Roster & Skill System
+      // ============================================================
+      const SHEEP_ROSTER = [
+        // 5-Star Legendaries
+        { id: 'caishen',  rarity: 5, icon: '👑', name: '财神金羊',     skillName: '通关赏金',
+          desc: (c) => `每次通关额外 +${1 + c} 张抽卡券（当前 ${c} 命）`,
+          bonusTickets: (c, game) => 1 + c },
+        { id: 'ouhuang',  rarity: 5, icon: '🌟', name: '欧皇星羊',     skillName: '天命祈愿',
+          desc: (c) => `5★金光基础出率 +${3 + c}%，通关额外 +1 抽（当前 ${c} 命）`,
+          bonusTickets: () => 1, fiveStarBoost: (c) => 0.03 + c * 0.01 },
+        { id: 'leishen',  rarity: 5, icon: '⚡', name: '雷神咩咩',     skillName: '全能祝福',
+          desc: (c) => `开局移出/撤回/洗牌全 +${1 + Math.min(c, 3)} 次，通关额外 +1 抽`,
+          bonusTickets: () => 1, extraProps: (c) => ({ moveOut: 1 + Math.min(c, 3), undo: 1 + Math.min(c, 3), shuffle: 1 + Math.min(c, 3) }) },
+
+        // 4-Star Epics
+        { id: 'magician', rarity: 4, icon: '🎩', name: '魔术师羊',     skillName: '乾坤洗牌',
+          desc: (c) => `每局「洗牌」+${1 + Math.min(c, 3)} 次，通关额外 +1 抽`,
+          bonusTickets: () => 1, extraProps: (c) => ({ shuffle: 1 + Math.min(c, 3) }) },
+        { id: 'chrono',   rarity: 4, icon: '⏳', name: '时光沙漏羊',   skillName: '时光倒流',
+          desc: (c) => `每局「撤回」+${1 + Math.min(c, 3)} 次，通关额外 +1 抽`,
+          bonusTickets: () => 1, extraProps: (c) => ({ undo: 1 + Math.min(c, 3) }) },
+        { id: 'kangaroo', rarity: 4, icon: '📦', name: '空间袋鼠羊',   skillName: '次元暂存',
+          desc: (c) => `每局「移出」+${1 + Math.min(c, 3)} 次，通关额外 +1 抽`,
+          bonusTickets: () => 1, extraProps: (c) => ({ moveOut: 1 + Math.min(c, 3) }) },
+        { id: 'clover',   rarity: 4, icon: '🍀', name: '四叶草羊',     skillName: '幸运加倍',
+          desc: (c) => `通关固定 +1 抽，另有 ${Math.min(100, 35 + c * 12)}% 概率再 +1 抽`,
+          bonusTickets: (c) => 1 + (Math.random() * 100 < Math.min(100, 35 + c * 12) ? 1 : 0) },
+
+        // 3-Star Commons
+        { id: 'fluffy',   rarity: 3, icon: '🐑', name: '软绵绵小羊',   skillName: '牧场萌新',
+          desc: (c) => `通关有 ${Math.min(100, 40 + c * 12)}% 概率额外 +1 抽`,
+          bonusTickets: (c) => (Math.random() * 100 < Math.min(100, 40 + c * 12) ? 1 : 0) },
+        { id: 'carrot',   rarity: 3, icon: '🥕', name: '萝卜羊',       skillName: '充沛体力',
+          desc: (c) => `每局「移出」次数 +${Math.min(3, Math.ceil(c / 2))} 次`,
+          extraProps: (c) => ({ moveOut: Math.min(3, Math.ceil(c / 2)) }) },
+        { id: 'corn',     rarity: 3, icon: '🌽', name: '玉米羊',       skillName: '稳健思路',
+          desc: (c) => `每局「撤回」次数 +${Math.min(3, Math.ceil(c / 2))} 次`,
+          extraProps: (c) => ({ undo: Math.min(3, Math.ceil(c / 2)) }) },
+        { id: 'bell',     rarity: 3, icon: '🔔', name: '铃铛羊',       skillName: '灵机一动',
+          desc: (c) => `每局「洗牌」次数 +${Math.min(3, Math.ceil(c / 2))} 次`,
+          extraProps: (c) => ({ shuffle: Math.min(3, Math.ceil(c / 2)) }) },
+        { id: 'berry',    rarity: 3, icon: '🍓', name: '草莓奶昔羊',   skillName: '数独甜心',
+          desc: (c) => `数独通关额外 +${1 + Math.floor((c - 1) / 3)} 抽`,
+          bonusTickets: (c, game) => game === 'sudoku' ? (1 + Math.floor((c - 1) / 3)) : 0 },
+        { id: 'scholar',  rarity: 3, icon: '🎓', name: '学霸眼镜羊',   skillName: '冷静复盘',
+          desc: (c) => `双游戏通关均有 ${Math.min(100, 50 + c * 10)}% 概率额外 +1 抽`,
+          bonusTickets: (c) => (Math.random() * 100 < Math.min(100, 50 + c * 10) ? 1 : 0) }
+      ];
+
+      const GACHA_STORAGE_KEY = 'ylgy_gacha_v1';
+      let gachaData = {
+        tickets: 3,        // 3 free starter pulls!
+        pity4: 0,
+        pity5: 0,
+        totalPulls: 0,
+        owned: {},         // { sheepId: constellationLevel (1..6) }
+        equippedId: null,
+        stardust: 0        // 5 dupes -> +1 bonus ticket
+      };
+
+      try {
+        const saved = localStorage.getItem(GACHA_STORAGE_KEY);
+        if (saved) {
+          const p = JSON.parse(saved);
+          if (p && typeof p.tickets === 'number') gachaData = Object.assign(gachaData, p);
+        }
+      } catch (_) {}
+
+      function saveGacha() {
+        try { localStorage.setItem(GACHA_STORAGE_KEY, JSON.stringify(gachaData)); } catch (_) {}
+      }
+
+      function getEquippedSheep() {
+        if (!gachaData.equippedId || !gachaData.owned[gachaData.equippedId]) return null;
+        const meta = SHEEP_ROSTER.find(s => s.id === gachaData.equippedId);
+        if (!meta) return null;
+        return { meta, level: gachaData.owned[gachaData.equippedId] };
+      }
+
+      function getInitialPropsWithCompanion() {
+        const base = { moveOut: 3, undo: 3, shuffle: 3 };
+        const eq = getEquippedSheep();
+        if (eq && eq.meta.extraProps) {
+          const add = eq.meta.extraProps(eq.level);
+          if (add.moveOut) base.moveOut += add.moveOut;
+          if (add.undo) base.undo += add.undo;
+          if (add.shuffle) base.shuffle += add.shuffle;
+        }
+        return base;
+      }
+
+      function grantClearRewardTickets(gameType, levelOrDiff) {
+        let base = 1;
+        if (gameType === 'sheep') {
+          if (levelOrDiff === 1) base = 1;
+          else if (levelOrDiff <= 3) base = 2;
+          else if (levelOrDiff <= 6) base = 3;
+          else if (levelOrDiff <= 9) base = 5;
+          else base = 8;
+        } else {
+          const map = { beginner: 1, easy: 1, medium: 2, hard: 2, expert: 3 };
+          base = map[levelOrDiff] || 1;
+        }
+
+        let bonus = 0;
+        let bonusFrom = '';
+        const eq = getEquippedSheep();
+        if (eq && eq.meta.bonusTickets) {
+          bonus = eq.meta.bonusTickets(eq.level, gameType) || 0;
+          if (bonus > 0) bonusFrom = `${eq.meta.icon}${eq.meta.name}`;
+        }
+
+        const total = base + bonus;
+        gachaData.tickets += total;
+        saveGacha();
+        syncGachaUI();
+        return { base, bonus, total, bonusFrom };
+      }
+
+      const gachaUI = {
+        modal: document.getElementById('gachaModal'),
+        tickets: document.getElementById('gachaTickets'),
+        equippedSub: document.getElementById('gachaEquippedSub'),
+        rosterCount: document.getElementById('rosterCount'),
+        pity4Left: document.getElementById('pity4Left'),
+        pity5Left: document.getElementById('pity5Left'),
+        tabWish: document.getElementById('tabWish'),
+        tabRoster: document.getElementById('tabRoster'),
+        wishPane: document.getElementById('gachaWishPane'),
+        rosterPane: document.getElementById('gachaRosterPane'),
+        btnPull1: document.getElementById('btnPull1'),
+        btnPull10: document.getElementById('btnPull10'),
+        resultsGrid: document.getElementById('wishResultsGrid'),
+        rosterGrid: document.getElementById('rosterGrid'),
+        btnClose: document.getElementById('btnCloseGacha'),
+        animOverlay: document.getElementById('wishAnimOverlay'),
+        meteor: document.getElementById('wishMeteor'),
+        animLabel: document.getElementById('wishAnimLabel'),
+        homeTicketTag: document.getElementById('homeTicketTag'),
+        homeGachaStat: document.getElementById('homeGachaStat'),
+        sheepTicketCount: document.getElementById('sheepTicketCount')
+      };
+
+      function syncGachaUI() {
+        const ownedCount = Object.keys(gachaData.owned).length;
+        const eq = getEquippedSheep();
+        const eqLabel = eq ? `${eq.meta.icon} ${eq.meta.name} (${eq.level}命)` : '未装备';
+
+        gachaUI.tickets.textContent = String(gachaData.tickets);
+        gachaUI.rosterCount.textContent = `${ownedCount}/${SHEEP_ROSTER.length}`;
+        gachaUI.pity4Left.textContent = String(Math.max(1, 10 - gachaData.pity4));
+        gachaUI.pity5Left.textContent = String(Math.max(1, 30 - gachaData.pity5));
+        gachaUI.equippedSub.textContent = `当前出战：${eqLabel}`;
+
+        gachaUI.btnPull1.disabled = gachaData.tickets < 1;
+        gachaUI.btnPull10.disabled = gachaData.tickets < 10;
+
+        if (gachaUI.homeTicketTag) gachaUI.homeTicketTag.textContent = `🎫 ${gachaData.tickets} 抽`;
+        if (gachaUI.homeGachaStat) gachaUI.homeGachaStat.textContent = `已收集 ${ownedCount}/${SHEEP_ROSTER.length} 只 · 出战：${eqLabel}`;
+        if (gachaUI.sheepTicketCount) gachaUI.sheepTicketCount.textContent = String(gachaData.tickets);
+      }
+
+      function rollSingleSheep() {
+        gachaData.pity4 += 1;
+        gachaData.pity5 += 1;
+        gachaData.totalPulls += 1;
+
+        const eq = getEquippedSheep();
+        const boost5 = (eq && eq.meta.fiveStarBoost) ? eq.meta.fiveStarBoost(eq.level) : 0;
+        let rate5 = 0.04 + boost5;
+        if (gachaData.pity5 >= 20) rate5 += (gachaData.pity5 - 19) * 0.08;
+
+        let rarity = 3;
+        if (gachaData.pity5 >= 30 || Math.random() < rate5) {
+          rarity = 5;
+          gachaData.pity5 = 0;
+          gachaData.pity4 = 0;
+        } else if (gachaData.pity4 >= 10 || Math.random() < 0.18) {
+          rarity = 4;
+          gachaData.pity4 = 0;
+        }
+
+        const pool = SHEEP_ROSTER.filter(s => s.rarity === rarity);
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+
+        const prevLv = gachaData.owned[picked.id] || 0;
+        const isNew = prevLv === 0;
+        let refunded = false;
+        if (isNew) {
+          gachaData.owned[picked.id] = 1;
+          if (!gachaData.equippedId) gachaData.equippedId = picked.id;
+        } else if (prevLv < 6) {
+          gachaData.owned[picked.id] = prevLv + 1;
+        } else {
+          gachaData.stardust += 1;
+          if (gachaData.stardust >= 3) {
+            gachaData.stardust -= 3;
+            gachaData.tickets += 1;
+            refunded = true;
+          }
+        }
+        return { sheep: picked, isNew, newLevel: gachaData.owned[picked.id], refunded };
+      }
+
+      function executeWish(count) {
+        if (gachaData.tickets < count) {
+          showToast(`抽卡券不足（需要 ${count} 抽，快去通关赢取！）`);
+          return;
+        }
+        gachaData.tickets -= count;
+        const results = [];
+        for (let i = 0; i < count; i++) results.push(rollSingleSheep());
+        saveGacha();
+        syncGachaUI();
+
+        const maxRarity = results.reduce((m, r) => Math.max(m, r.sheep.rarity), 3);
+        AudioFX.wish(maxRarity);
+
+        // Play Genshin shooting-star animation
+        gachaUI.meteor.className = `wish-meteor r${maxRarity}`;
+        gachaUI.animLabel.textContent = maxRarity === 5 ? '✨ 金光降临！传说神羊！✨' : (maxRarity === 4 ? '💜 紫光闪烁！稀有神羊！' : '💙 牧场祈愿中...');
+        gachaUI.animOverlay.classList.add('playing');
+
+        setTimeout(() => {
+          gachaUI.animOverlay.classList.remove('playing');
+          gachaUI.resultsGrid.style.display = 'grid';
+          gachaUI.resultsGrid.innerHTML = '';
+          results.forEach((res, idx) => {
+            const s = res.sheep;
+            const card = document.createElement('div');
+            card.className = `wish-card r${s.rarity}`;
+            card.style.animationDelay = `${idx * 45}ms`;
+            const badgeHtml = res.isNew
+              ? '<span class="wc-badge">NEW</span>'
+              : `<span class="wc-badge dup">${res.newLevel}命</span>`;
+            card.innerHTML = `
+              <div class="wc-ico">${s.icon}</div>
+              <div class="wc-info">
+                <div class="wc-name"><span>${s.name}</span>${badgeHtml}</div>
+                <div class="wc-stars">${'★'.repeat(s.rarity)}</div>
+                <div class="wc-skill">${s.desc(res.newLevel)}</div>
+              </div>
+            `;
+            gachaUI.resultsGrid.appendChild(card);
+          });
+          renderRosterGrid();
+          syncGachaUI();
+          if (maxRarity === 5) showToast('👑 欧气爆发！抽到 5★ 传说神羊！');
+        }, 900);
+      }
+
+      function renderRosterGrid() {
+        gachaUI.rosterGrid.innerHTML = '';
+        SHEEP_ROSTER.forEach(s => {
+          const lv = gachaData.owned[s.id] || 0;
+          const owned = lv > 0;
+          const equipped = gachaData.equippedId === s.id;
+          const row = document.createElement('div');
+          row.className = `roster-item r${s.rarity} ${owned ? 'owned' : 'locked'} ${equipped ? 'equipped' : ''}`;
+          row.innerHTML = `
+            <div class="ri-ico">${owned ? s.icon : '❓'}</div>
+            <div class="ri-body">
+              <div class="ri-top">
+                <span>${owned ? s.name : '未解锁小羊'}</span>
+                <span style="color:#fde047;font-size:10px;">${'★'.repeat(s.rarity)}</span>
+                ${owned ? `<span class="ri-tier">${lv}命</span>` : ''}
+              </div>
+              <div class="ri-desc">${owned ? `【${s.skillName}】${s.desc(lv)}` : '通过羊群祈愿解锁该小羊与专属技能'}</div>
+            </div>
+          `;
+          if (owned) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ri-btn' + (equipped ? ' active' : '');
+            btn.textContent = equipped ? '已出战' : '出战';
+            btn.addEventListener('click', () => {
+              AudioFX.click();
+              gachaData.equippedId = s.id;
+              saveGacha();
+              syncGachaUI();
+              renderRosterGrid();
+              showToast(`✅ 已切换出战：${s.icon} ${s.name}（新局生效）`);
+            });
+            row.appendChild(btn);
+          }
+          gachaUI.rosterGrid.appendChild(row);
+        });
+      }
+
+      function openGachaModal(defaultTab = 'wish') {
+        AudioFX.click();
+        syncGachaUI();
+        renderRosterGrid();
+        const isWish = defaultTab === 'wish';
+        gachaUI.tabWish.classList.toggle('active', isWish);
+        gachaUI.tabRoster.classList.toggle('active', !isWish);
+        gachaUI.wishPane.style.display = isWish ? 'block' : 'none';
+        gachaUI.rosterPane.style.display = isWish ? 'none' : 'block';
+        openModal(gachaUI.modal);
+      }
+
+      gachaUI.tabWish.addEventListener('click', () => {
+        AudioFX.softTap();
+        gachaUI.tabWish.classList.add('active');
+        gachaUI.tabRoster.classList.remove('active');
+        gachaUI.wishPane.style.display = 'block';
+        gachaUI.rosterPane.style.display = 'none';
+      });
+      gachaUI.tabRoster.addEventListener('click', () => {
+        AudioFX.softTap();
+        gachaUI.tabRoster.classList.add('active');
+        gachaUI.tabWish.classList.remove('active');
+        gachaUI.rosterPane.style.display = 'block';
+        gachaUI.wishPane.style.display = 'none';
+        renderRosterGrid();
+      });
+      gachaUI.btnPull1.addEventListener('click', () => executeWish(1));
+      gachaUI.btnPull10.addEventListener('click', () => executeWish(10));
+      gachaUI.btnClose.addEventListener('click', () => { AudioFX.click(); closeModal(gachaUI.modal); });
+      gachaUI.modal.addEventListener('click', evt => { if (evt.target === gachaUI.modal) closeModal(gachaUI.modal); });
+      document.getElementById('btnOpenGachaHome').addEventListener('click', () => openGachaModal('wish'));
+      document.getElementById('btnOpenGachaSheep').addEventListener('click', () => openGachaModal('wish'));
+
       // ============================================================
       // 3. View Navigation & Global Timer
       // ============================================================
@@ -3158,6 +4048,7 @@
         const clearedMain = sheepStats.clearedLevels.filter(id => id <= 10).length;
         sharedUI.homeSheepStat.textContent = `已通 ${clearedMain}/10 关 · 胜场 ${sheepStats.wins}`;
         sharedUI.homeSudokuStat.textContent = `已完成 ${sudokuStats.wins} 局 · 最佳 ${formatTime(sudokuStats.bestSec)}`;
+        syncGachaUI();
       }
 
       function showView(viewName) {
