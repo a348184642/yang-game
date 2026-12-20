@@ -6,7 +6,9 @@ import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.DisplayCutout;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -15,14 +17,14 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
+    private static final int PASTURE_BG_COLOR = Color.parseColor("#C3FE8B");
+    private FrameLayout rootContainer;
     private WebView webView;
     private long lastBackPressTime = 0L;
-    private int safeTopPx = 0;
-    private int safeBottomPx = 0;
-    private boolean pageLoaded = false;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -52,10 +54,23 @@ public class MainActivity extends Activity {
             }
         } catch (Throwable ignored) {}
 
+        // Native pasture-green container handles status bar, center punch-hole cutout & gesture bar padding
+        // so there are ZERO black bars AND ZERO overlap on any Android OEM ROM (ColorOS, HyperOS, OneUI, etc.)
+        rootContainer = new FrameLayout(this);
+        rootContainer.setBackgroundColor(PASTURE_BG_COLOR);
+        rootContainer.setFitsSystemWindows(false);
+
+        int initialTopPad = Math.max(getStatusBarHeightPx(), dpToPx(32)) + dpToPx(6);
+        int initialBottomPad = dpToPx(8);
+        rootContainer.setPadding(0, initialTopPad, 0, initialBottomPad);
+
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#C3FE8B"));
+        webView.setBackgroundColor(PASTURE_BG_COLOR);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        webView.setFitsSystemWindows(false);
+        webView.setLayoutParams(new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -73,39 +88,87 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                pageLoaded = true;
-                injectSafeAreaInsets();
+                resetWebSafeAreaCss();
             }
         });
 
-        setContentView(webView);
+        rootContainer.addView(webView);
+        setContentView(rootContainer);
 
         // Apply Edge-to-Edge & light system bars AFTER setContentView() when DecorView is ready!
-        webView.post(this::applyPostAttachEdgeToEdge);
+        rootContainer.post(this::applyPostAttachEdgeToEdge);
 
-        // Listen for real-time status bar, punch-hole cutout, and gesture bar insets
+        // Listen for exact runtime status bar, center punch-hole cutout, and gesture navigation bar insets
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH) {
-            webView.setOnApplyWindowInsetsListener((v, insets) -> {
+            rootContainer.setOnApplyWindowInsetsListener((v, insets) -> {
                 try {
+                    int top = 0;
+                    int bottom = 0;
+                    int left = 0;
+                    int right = 0;
+
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         Insets sys = insets.getInsets(
-                                WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
+                                WindowInsets.Type.statusBars()
+                                        | WindowInsets.Type.displayCutout()
+                                        | WindowInsets.Type.navigationBars()
                         );
-                        safeTopPx = sys.top;
-                        safeBottomPx = sys.bottom;
+                        top = sys.top;
+                        bottom = sys.bottom;
+                        left = sys.left;
+                        right = sys.right;
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        int cutoutTop = 0;
+                        DisplayCutout cutout = insets.getDisplayCutout();
+                        if (cutout != null) {
+                            cutoutTop = cutout.getSafeInsetTop();
+                        }
+                        top = Math.max(insets.getSystemWindowInsetTop(), cutoutTop);
+                        bottom = insets.getSystemWindowInsetBottom();
+                        left = insets.getSystemWindowInsetLeft();
+                        right = insets.getSystemWindowInsetRight();
                     } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        safeTopPx = insets.getSystemWindowInsetTop();
-                        safeBottomPx = insets.getSystemWindowInsetBottom();
+                        top = insets.getSystemWindowInsetTop();
+                        bottom = insets.getSystemWindowInsetBottom();
+                        left = insets.getSystemWindowInsetLeft();
+                        right = insets.getSystemWindowInsetRight();
                     }
-                    if (pageLoaded) {
-                        injectSafeAreaInsets();
+
+                    // Always guarantee at least system status_bar_height + small breathing room below punch-hole
+                    int minStatus = getStatusBarHeightPx();
+                    int finalTop = Math.max(top, minStatus) + dpToPx(6);
+                    int finalBottom = Math.max(bottom, dpToPx(4));
+
+                    v.setPadding(left, finalTop, right, finalBottom);
+                    resetWebSafeAreaCss();
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        return WindowInsets.CONSUMED;
                     }
-                } catch (Throwable ignored) {}
-                return insets;
+                    return insets.consumeSystemWindowInsets();
+                } catch (Throwable ignored) {
+                    return insets;
+                }
             });
         }
 
         webView.loadUrl("file:///android_asset/index.html");
+    }
+
+    private int getStatusBarHeightPx() {
+        try {
+            int resId = getResources().getIdentifier("status_bar_height", "dimen", "android");
+            if (resId > 0) {
+                return getResources().getDimensionPixelSize(resId);
+            }
+        } catch (Throwable ignored) {}
+        return dpToPx(32);
+    }
+
+    private int dpToPx(int dp) {
+        float density = getResources().getDisplayMetrics().density;
+        if (density <= 0f) density = 1f;
+        return Math.round(dp * density);
     }
 
     private void applyPostAttachEdgeToEdge() {
@@ -136,21 +199,21 @@ public class MainActivity extends Activity {
                     decor.setSystemUiVisibility(flags);
                 }
             }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH && webView != null) {
-                webView.requestApplyInsets();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH && rootContainer != null) {
+                rootContainer.requestApplyInsets();
             }
         } catch (Throwable ignored) {}
     }
 
-    private void injectSafeAreaInsets() {
+    private void resetWebSafeAreaCss() {
         if (webView == null) return;
         try {
-            float density = getResources().getDisplayMetrics().density;
-            if (density <= 0f) density = 1f;
-            int topCss = Math.round(safeTopPx / density);
-            int bottomCss = Math.round(safeBottomPx / density);
-            String js = "document.documentElement.style.setProperty('--safe-top','" + topCss + "px');"
-                    + "document.documentElement.style.setProperty('--safe-bottom','" + bottomCss + "px');"
+            // Native rootContainer already handles safe-area padding with pasture-green background;
+            // zero out CSS safe-area variables inside APK to prevent double padding and trigger layout resize.
+            String js = "document.documentElement.style.setProperty('--safe-top','0px');"
+                    + "document.documentElement.style.setProperty('--safe-bottom','0px');"
+                    + "document.documentElement.style.setProperty('--safe-left','0px');"
+                    + "document.documentElement.style.setProperty('--safe-right','0px');"
                     + "window.dispatchEvent(new Event('resize'));";
             webView.evaluateJavascript(js, null);
         } catch (Throwable ignored) {}

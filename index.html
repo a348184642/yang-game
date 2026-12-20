@@ -323,17 +323,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       border: 2px solid var(--wood-dark);
       background: var(--cream);
       color: var(--wood-dark);
       border-radius: 12px;
-      padding: 5px 10px;
+      padding: 5px 8px;
       font-size: 12px;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 2px 0 var(--wood-dark);
       transition: transform 0.08s ease;
+    }
+
+    .level-selector-btn > span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 430px) {
+      .seed-tag {
+        display: none;
+      }
     }
 
     .level-selector-btn:active {
@@ -3273,7 +3285,7 @@
 
       const sheepState = {
         initialized: false,
-        levelId: 2,
+        levelId: 1,
         seed: randomSeed(),
         templateName: '金字塔阵',
         infiniteProps: false,
@@ -6919,7 +6931,7 @@
           requestAnimationFrame(() => {
             computeSheepLayout();
             if (!sheepState.initialized) {
-              startSheepGame(2, randomSeed());
+              startSheepGame(1, randomSeed());
             } else {
               updateSheepHUD();
             }
