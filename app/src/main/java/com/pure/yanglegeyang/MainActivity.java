@@ -11,6 +11,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -28,7 +29,28 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setupEdgeToEdge();
+        // Configure pre-attach window flags safely (NEVER call getInsetsController() before setContentView!)
+        try {
+            Window window = getWindow();
+            if (window != null) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
+                            | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+                    window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                    window.setStatusBarColor(Color.TRANSPARENT);
+                    window.setNavigationBarColor(Color.TRANSPARENT);
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    WindowManager.LayoutParams lp = window.getAttributes();
+                    lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                    window.setAttributes(lp);
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    window.setNavigationBarContrastEnforced(false);
+                    window.setStatusBarContrastEnforced(false);
+                }
+            }
+        } catch (Throwable ignored) {}
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#C3FE8B"));
@@ -46,6 +68,7 @@ public class MainActivity extends Activity {
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
 
+        webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
@@ -57,81 +80,80 @@ public class MainActivity extends Activity {
 
         setContentView(webView);
 
-        // Listen for real-time status bar, punch-hole cutout, and gesture navigation bar insets
-        webView.setOnApplyWindowInsetsListener((v, insets) -> {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                Insets sys = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                safeTopPx = sys.top;
-                safeBottomPx = sys.bottom;
-            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                safeTopPx = insets.getSystemWindowInsetTop();
-                safeBottomPx = insets.getSystemWindowInsetBottom();
-            }
-            if (pageLoaded) {
-                injectSafeAreaInsets();
-            }
-            return insets;
-        });
+        // Apply Edge-to-Edge & light system bars AFTER setContentView() when DecorView is ready!
+        webView.post(this::applyPostAttachEdgeToEdge);
+
+        // Listen for real-time status bar, punch-hole cutout, and gesture bar insets
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH) {
-            webView.requestApplyInsets();
+            webView.setOnApplyWindowInsetsListener((v, insets) -> {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        Insets sys = insets.getInsets(
+                                WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
+                        );
+                        safeTopPx = sys.top;
+                        safeBottomPx = sys.bottom;
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        safeTopPx = insets.getSystemWindowInsetTop();
+                        safeBottomPx = insets.getSystemWindowInsetBottom();
+                    }
+                    if (pageLoaded) {
+                        injectSafeAreaInsets();
+                    }
+                } catch (Throwable ignored) {}
+                return insets;
+            });
         }
 
         webView.loadUrl("file:///android_asset/index.html");
     }
 
-    private void setupEdgeToEdge() {
-        Window window = getWindow();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
-                    | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(Color.TRANSPARENT);
-            window.setNavigationBarColor(Color.TRANSPARENT);
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            WindowManager.LayoutParams lp = window.getAttributes();
-            lp.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                    ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-                    : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
-            window.setAttributes(lp);
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.setNavigationBarContrastEnforced(false);
-            window.setStatusBarContrastEnforced(false);
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.setDecorFitsSystemWindows(false);
-            WindowInsetsController controller = window.getInsetsController();
-            if (controller != null) {
-                controller.setSystemBarsAppearance(
-                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-                );
+    private void applyPostAttachEdgeToEdge() {
+        try {
+            Window window = getWindow();
+            if (window == null) return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                window.setDecorFitsSystemWindows(false);
+                WindowInsetsController controller = window.getInsetsController();
+                if (controller != null) {
+                    controller.setSystemBarsAppearance(
+                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                    );
+                }
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                View decor = window.getDecorView();
+                if (decor != null) {
+                    int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                            | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                    }
+                    decor.setSystemUiVisibility(flags);
+                }
             }
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH && webView != null) {
+                webView.requestApplyInsets();
             }
-            window.getDecorView().setSystemUiVisibility(flags);
-        }
+        } catch (Throwable ignored) {}
     }
 
     private void injectSafeAreaInsets() {
         if (webView == null) return;
-        float density = getResources().getDisplayMetrics().density;
-        if (density <= 0f) density = 1f;
-        int topCss = Math.round(safeTopPx / density);
-        int bottomCss = Math.round(safeBottomPx / density);
-        String js = "document.documentElement.style.setProperty('--safe-top','" + topCss + "px');"
-                + "document.documentElement.style.setProperty('--safe-bottom','" + bottomCss + "px');"
-                + "window.dispatchEvent(new Event('resize'));";
-        webView.evaluateJavascript(js, null);
+        try {
+            float density = getResources().getDisplayMetrics().density;
+            if (density <= 0f) density = 1f;
+            int topCss = Math.round(safeTopPx / density);
+            int bottomCss = Math.round(safeBottomPx / density);
+            String js = "document.documentElement.style.setProperty('--safe-top','" + topCss + "px');"
+                    + "document.documentElement.style.setProperty('--safe-bottom','" + bottomCss + "px');"
+                    + "window.dispatchEvent(new Event('resize'));";
+            webView.evaluateJavascript(js, null);
+        } catch (Throwable ignored) {}
     }
 
     @Override
@@ -148,7 +170,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (webView != null) {
-            webView.destroy();
+            try { webView.destroy(); } catch (Throwable ignored) {}
         }
         super.onDestroy();
     }

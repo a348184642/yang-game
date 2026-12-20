@@ -26,11 +26,11 @@ jobs:
       - name: Sync index.html to Android assets
         run: cp index.html app/src/main/assets/index.html
 
-      - name: Build Debug APK
-        run: gradle assembleDebug
+      - name: Build Signed APK (Fixed Keystore for Direct Overwrite-Install)
+        run: gradle assembleRelease -PbuildNumber=${{ github.run_number }}
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: YangLeGeYang-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk

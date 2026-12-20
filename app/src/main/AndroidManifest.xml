@@ -4,8 +4,9 @@
     <application
         android:allowBackup="true"
         android:hardwareAccelerated="true"
-        android:icon="@drawable/ic_launcher"
-        android:label="牧场小游戏"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="羊了个羊·纯享版"
         android:resizeableActivity="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.PastureFullScreen">
