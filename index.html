@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#c3fe8b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>牧场小游戏合集 · 羊了个羊 &amp; 数独（纯享无广告版）</title>
   <style>
     :root {
@@ -17,6 +21,10 @@
       --accent-amber: #f59e0b;
       --accent-blue: #3b82f6;
       --accent-rose: #ef4444;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
     }
 
     * {
@@ -31,9 +39,13 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
       background: linear-gradient(180deg, var(--bg-grass-1) 0%, var(--bg-grass-2) 100%);
+      background-color: var(--bg-grass-1);
       color: var(--ink);
     }
 
@@ -41,11 +53,12 @@
       display: none;
       flex-direction: column;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
+      min-height: 100dvh;
       max-width: 560px;
       margin: 0 auto;
       position: relative;
-      padding: 8px 10px 10px;
+      padding: calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(10px + var(--safe-left));
       gap: 6px;
     }
 
@@ -57,8 +70,9 @@
     .home-screen {
       justify-content: center;
       align-items: center;
-      padding: 18px 14px;
+      padding: calc(16px + var(--safe-top)) calc(14px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(14px + var(--safe-left));
       gap: 14px;
+      overflow-y: auto;
     }
 
     .home-hero {
@@ -1709,6 +1723,163 @@
       text-align: center;
       width: 100%;
     }
+    .mini-btn.locked-strict {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    /* Leaderboard Modal */
+    .lb-card {
+      max-width: 480px;
+      background: linear-gradient(180deg, #fffdf5 0%, #f7fee7 100%);
+      text-align: left;
+    }
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lb-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--wood-dark);
+    }
+    .lb-profile-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(163, 230, 53, 0.22);
+      border: 1.5px solid #84cc16;
+    }
+    .lb-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid #a16207;
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+    }
+    .lb-select {
+      border: 1.5px solid #a16207;
+      border-radius: 9px;
+      padding: 5px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+    }
+    .lb-save-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #65a30d;
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lb-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lb-tab {
+      border: 2px solid var(--wood-dark);
+      background: #fff;
+      color: var(--wood-dark);
+      border-radius: 12px;
+      padding: 6px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lb-tab.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      border-color: #9a3412;
+    }
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+    }
+    .lb-row.me {
+      background: #fef9c3;
+      border-color: #eab308;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.25);
+    }
+    .lb-rank {
+      width: 28px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+    .lb-rank.top1 { color: #d97706; font-size: 17px; }
+    .lb-rank.top2 { color: #64748b; font-size: 16px; }
+    .lb-rank.top3 { color: #b45309; font-size: 16px; }
+    .lb-main { flex: 1; min-width: 0; }
+    .lb-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lb-tag-me {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: #ea580c;
+      color: #fff;
+      font-weight: 800;
+    }
+    .lb-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .lb-score {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .lb-score-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: #b45309;
+    }
+    .lb-score-sub {
+      font-size: 10px;
+      color: #64748b;
+    }
   </style>
 </head>
 <body>
@@ -1762,6 +1933,7 @@
 
     <div class="home-footer">
       <button type="button" class="mini-btn on" id="btnHomeBgm" title="背景音乐开关 (B)">🎵 魔性BGM: 开</button>
+      <button type="button" class="mini-btn" id="btnOpenLbHome" title="查看羊了个羊排行榜">🏆 排行榜</button>
       <span>💡 局内点「🏠」随时切换游戏</span>
     </div>
   </section>
@@ -1779,6 +1951,7 @@
       <div class="stats-row">
         <div class="pill" title="剩余卡牌数">剩余 <span id="remainCount">0</span></div>
         <div class="pill" title="本局用时" id="timerText">00:00</div>
+        <button class="icon-btn" id="btnOpenLbSheep" title="无尽爬塔与极速排行榜" aria-label="排行榜">🏆</button>
         <button class="icon-btn active" id="btnBgm" title="背景音乐开关 (B)" aria-label="背景音乐开关">🎵</button>
         <button class="icon-btn" id="btnSound" title="音效开关 (M)" aria-label="音效开关">🔊</button>
         <button class="icon-btn" id="btnRestart" title="新随机阵型重开 (R)" aria-label="重新开始">↻</button>
@@ -1863,6 +2036,47 @@
 
   <!-- Shared Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Leaderboard Modal -->
+  <div class="modal-backdrop" id="leaderboardModal" role="dialog" aria-modal="true">
+    <div class="modal-card lb-card">
+      <div class="lb-header">
+        <h2 class="lb-title">🏆 牧场风云排行榜</h2>
+        <span style="font-size:11px;font-weight:800;color:#b45309;" id="lbMyRankBadge">我的排名：--</span>
+      </div>
+      <div class="lb-profile-bar">
+        <input type="text" class="lb-input" id="lbPlayerName" maxlength="12" placeholder="输入你的冲榜昵称" />
+        <select class="lb-select" id="lbPlayerRegion" aria-label="地区">
+          <option value="北京">北京</option>
+          <option value="上海">上海</option>
+          <option value="广东">广东</option>
+          <option value="浙江">浙江</option>
+          <option value="江苏">江苏</option>
+          <option value="四川">四川</option>
+          <option value="山东">山东</option>
+          <option value="福建">福建</option>
+          <option value="湖北">湖北</option>
+          <option value="湖南">湖南</option>
+          <option value="河南">河南</option>
+          <option value="牧场">牧场</option>
+        </select>
+        <button type="button" class="lb-save-btn" id="btnSaveLbProfile">保存</button>
+      </div>
+      <div class="lb-tabs">
+        <button type="button" class="lb-tab active" id="lbTabEndless">🔥 无尽爬塔榜</button>
+        <button type="button" class="lb-tab" id="lbTabSpeed">⚡ 极速通关榜</button>
+        <button type="button" class="lb-tab" id="lbTabFlock">🐑 109图鉴榜</button>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+      <div style="font-size:11px;color:#64748b;margin-top:8px;text-align:center;">
+        🔥 无尽模式与每日挑战严格限道具、越往后越地狱，离线本地实时记录并对照牧场标杆榜！
+      </div>
+      <div class="modal-actions" style="margin-top:10px;">
+        <button type="button" class="btn-primary" id="btnLbGoEndless">🔥 立即挑战无尽爬塔</button>
+        <button type="button" class="btn-secondary" id="btnCloseLb">关闭</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Sheep Level Selection Modal -->
   <div class="modal-backdrop" id="levelModal" role="dialog" aria-modal="true">
@@ -2821,18 +3035,22 @@
 
       const LEVELS = [
         { id: 1,  name: '第1关 · 新手热身',   stars: 1, types: 3,  targetTiles: 18,  layers: 2,  sideStack: 0,  centerStack: 0,  templates: ['warmup'] },
-        { id: 2,  name: '第2关 · 青草牧场',   stars: 1, types: 7,  targetTiles: 54,  layers: 4,  sideStack: 6,  centerStack: 0,  templates: ['pyramid', 'diamond'] },
-        { id: 3,  name: '第3关 · 双塔叠叠',   stars: 2, types: 9,  targetTiles: 78,  layers: 5,  sideStack: 9,  centerStack: 0,  templates: ['twinTowers', 'cross', 'pyramid'] },
-        { id: 4,  name: '第4关 · 菱形迷阵',   stars: 2, types: 10, targetTiles: 99,  layers: 6,  sideStack: 11, centerStack: 0,  templates: ['diamond', 'fortress', 'cross'] },
-        { id: 5,  name: '第5关 · 羊群大阵',   stars: 3, types: 12, targetTiles: 120, layers: 7,  sideStack: 13, centerStack: 0,  templates: ['pyramid', 'fortress', 'fourCorners'] },
-        { id: 6,  name: '第6关 · 四角封锁',   stars: 3, types: 13, targetTiles: 141, layers: 8,  sideStack: 15, centerStack: 0,  templates: ['fourCorners', 'twinTowers', 'chaos'] },
-        { id: 7,  name: '第7关 · 深渊金字塔', stars: 4, types: 14, targetTiles: 162, layers: 9,  sideStack: 16, centerStack: 6,  templates: ['pyramid', 'diamond', 'chaos'] },
-        { id: 8,  name: '第8关 · 迷雾重重',   stars: 4, types: 15, targetTiles: 183, layers: 10, sideStack: 18, centerStack: 8,  templates: ['chaos', 'fortress', 'cross'] },
-        { id: 9,  name: '第9关 · 终极牧场',   stars: 5, types: 15, targetTiles: 204, layers: 11, sideStack: 20, centerStack: 10, templates: ['chaos', 'fourCorners', 'twinTowers'] },
-        { id: 10, name: '第10关 · 传说0.1%', stars: 5, types: 15, targetTiles: 228, layers: 12, sideStack: 22, centerStack: 12, templates: ['chaos', 'pyramid', 'fortress'] },
-        { id: 11, name: '无尽随机 · 自由阵型', stars: 5, types: 15, targetTiles: 0,   layers: 10, sideStack: 16, centerStack: 8,  templates: ['pyramid', 'twinTowers', 'diamond', 'fortress', 'cross', 'fourCorners', 'chaos'], endless: true },
-        { id: 12, name: '📅 今日挑战 · 每日固定', stars: 5, types: 15, targetTiles: 192, layers: 10, sideStack: 14, centerStack: 6,  templates: ['pyramid', 'fortress', 'diamond', 'twinTowers', 'cross'], daily: true }
+        { id: 2,  name: '第2关 · 地狱初体验', stars: 3, types: 11, targetTiles: 108, layers: 7,  sideStack: 12, centerStack: 0,  templates: ['pyramid', 'diamond'] },
+        { id: 3,  name: '第3关 · 双塔叠叠',   stars: 3, types: 13, targetTiles: 135, layers: 9,  sideStack: 15, centerStack: 4,  templates: ['twinTowers', 'cross', 'pyramid'] },
+        { id: 4,  name: '第4关 · 菱形迷阵',   stars: 4, types: 14, targetTiles: 156, layers: 10, sideStack: 17, centerStack: 6,  templates: ['diamond', 'fortress', 'cross'] },
+        { id: 5,  name: '第5关 · 羊群大阵',   stars: 4, types: 14, targetTiles: 177, layers: 11, sideStack: 19, centerStack: 8,  templates: ['pyramid', 'fortress', 'fourCorners'] },
+        { id: 6,  name: '第6关 · 四角封锁',   stars: 4, types: 15, targetTiles: 198, layers: 12, sideStack: 20, centerStack: 10, templates: ['fourCorners', 'twinTowers', 'chaos'] },
+        { id: 7,  name: '第7关 · 深渊金字塔', stars: 5, types: 15, targetTiles: 219, layers: 13, sideStack: 22, centerStack: 12, templates: ['pyramid', 'diamond', 'chaos'] },
+        { id: 8,  name: '第8关 · 迷雾重重',   stars: 5, types: 15, targetTiles: 240, layers: 14, sideStack: 24, centerStack: 14, templates: ['chaos', 'fortress', 'cross'] },
+        { id: 9,  name: '第9关 · 终极牧场',   stars: 5, types: 15, targetTiles: 264, layers: 15, sideStack: 26, centerStack: 14, templates: ['chaos', 'fourCorners', 'twinTowers'] },
+        { id: 10, name: '第10关 · 传说0.1%', stars: 5, types: 15, targetTiles: 288, layers: 16, sideStack: 28, centerStack: 16, templates: ['chaos', 'pyramid', 'fortress'] },
+        { id: 11, name: '🔥 无尽爬塔 · 限道具', stars: 5, types: 15, targetTiles: 192, layers: 12, sideStack: 18, centerStack: 8,  templates: ['chaos', 'pyramid', 'twinTowers', 'diamond', 'fortress', 'cross', 'fourCorners'], endless: true, strict: true },
+        { id: 12, name: '📅 今日挑战 · 限道具', stars: 5, types: 15, targetTiles: 222, layers: 13, sideStack: 20, centerStack: 10, templates: ['chaos', 'pyramid', 'fortress', 'diamond', 'twinTowers'], daily: true, strict: true }
       ];
+
+      function isStrictLevel(levelId) {
+        return levelId === 11 || levelId === 12;
+      }
 
       function getTodayKey() {
         const d = new Date();
@@ -2917,10 +3135,11 @@
         }
 
         const isEndless = !!levelCfg.endless;
-        const targetTotal = isEndless ? Math.floor((144 + rng() * 96) / 3) * 3 : levelCfg.targetTiles;
-        const layers = isEndless ? (7 + Math.floor(rng() * 6)) : levelCfg.layers;
-        const sideCount = isEndless ? (10 + Math.floor(rng() * 12)) : levelCfg.sideStack;
-        const centerCount = isEndless ? (rng() < 0.5 ? 6 + Math.floor(rng() * 6) : 0) : levelCfg.centerStack;
+        const wave = isEndless ? Math.max(1, sheepStats.currentEndlessWave || 1) : 1;
+        const targetTotal = isEndless ? Math.min(420, 192 + (wave - 1) * 24) : levelCfg.targetTiles;
+        const layers = isEndless ? Math.min(24, 12 + (wave - 1)) : levelCfg.layers;
+        const sideCount = isEndless ? Math.min(36, 18 + (wave - 1) * 2) : levelCfg.sideStack;
+        const centerCount = isEndless ? Math.min(24, 8 + (wave - 1) * 2) : levelCfg.centerStack;
 
         const tplIdx = Math.floor(rng() * levelCfg.templates.length);
         const mainTpl = levelCfg.templates[tplIdx];
@@ -3026,19 +3245,25 @@
         bestCombo: 0,
         fastestClearSec: null,
         dailyClearedDates: [],
-        dailyStreak: 0
+        dailyStreak: 0,
+        currentEndlessWave: 1,
+        bestEndlessWave: 0,
+        bestEndlessTimeSec: null,
+        bestEndlessProps: 0,
+        playerName: '本机羊王',
+        playerRegion: '牧场',
+        clearHistory: []
       };
       try {
         const saved = localStorage.getItem(SHEEP_STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed && typeof parsed.wins === 'number') sheepStats.wins = parsed.wins;
-          if (parsed && typeof parsed.attempts === 'number') sheepStats.attempts = parsed.attempts;
-          if (parsed && Array.isArray(parsed.clearedLevels)) sheepStats.clearedLevels = parsed.clearedLevels;
-          if (parsed && typeof parsed.bestCombo === 'number') sheepStats.bestCombo = parsed.bestCombo;
-          if (parsed && typeof parsed.fastestClearSec === 'number') sheepStats.fastestClearSec = parsed.fastestClearSec;
-          if (parsed && Array.isArray(parsed.dailyClearedDates)) sheepStats.dailyClearedDates = parsed.dailyClearedDates;
-          if (parsed && typeof parsed.dailyStreak === 'number') sheepStats.dailyStreak = parsed.dailyStreak;
+          if (parsed && typeof parsed === 'object') {
+            sheepStats = Object.assign(sheepStats, parsed);
+            if (!Array.isArray(sheepStats.clearedLevels)) sheepStats.clearedLevels = [];
+            if (!Array.isArray(sheepStats.dailyClearedDates)) sheepStats.dailyClearedDates = [];
+            if (!Array.isArray(sheepStats.clearHistory)) sheepStats.clearHistory = [];
+          }
         }
       } catch (_) {}
 
@@ -3259,7 +3484,26 @@
         sheepState.floatingTexts = [];
         sheepState.trails = [];
         sheepState.screenShake = 0;
-        sheepState.props = getInitialPropsWithCompanion();
+        const strictMode = isStrictLevel(cfg.id);
+        if (strictMode) {
+          sheepState.infiniteProps = false;
+          const wave = cfg.id === 11 ? Math.max(1, sheepStats.currentEndlessWave || 1) : 1;
+          const baseStrict = wave >= 6
+            ? { moveOut: 1, undo: 0, shuffle: 1 }
+            : { moveOut: 1, undo: 1, shuffle: 1 };
+          const compFull = getInitialPropsWithCompanion();
+          sheepState.props = {
+            moveOut: baseStrict.moveOut + (compFull.moveOut > 3 ? 1 : 0),
+            undo: wave >= 6 ? 0 : (baseStrict.undo + (compFull.undo > 3 ? 1 : 0)),
+            shuffle: baseStrict.shuffle + (compFull.shuffle > 3 ? 1 : 0)
+          };
+          sheepState.maxRevives = (cfg.id === 11 && wave >= 3) ? 0 : 1;
+        } else {
+          sheepState.props = getInitialPropsWithCompanion();
+          sheepState.maxRevives = 99;
+        }
+        sheepState.propsUsed = 0;
+        sheepState.revivesUsed = 0;
         sheepState.steps = 0;
         sheepState.combo = 0;
         sheepState.elapsedSec = 0;
@@ -3280,6 +3524,26 @@
           typePool.push(t.id, t.id, t.id);
         }
         shuffleWithRng(typePool, rng);
+        if (cfg.id >= 6) {
+          const zSortedIdx = generated.slots.map((s, i) => ({ i, z: s.z })).sort((a, b) => a.z - b.z).map(o => o.i);
+          const grouped = {};
+          typePool.forEach(tp => { (grouped[tp] = grouped[tp] || []).push(tp); });
+          const interleaved = [];
+          const keys = shuffleWithRng(Object.keys(grouped), rng);
+          let hasMore = true;
+          while (hasMore) {
+            hasMore = false;
+            for (const k of keys) {
+              if (grouped[k].length > 0) {
+                interleaved.push(grouped[k].pop());
+                hasMore = true;
+              }
+            }
+          }
+          for (let i = 0; i < zSortedIdx.length; i++) {
+            typePool[zSortedIdx[i]] = interleaved[i];
+          }
+        }
 
         sheepStats.attempts = Math.max(sheepStats.wins, (sheepStats.attempts || 0) + 1);
         saveSheepStats();
@@ -3347,7 +3611,7 @@
           card.className = 'level-card' + (lv.id === sheepState.levelId ? ' active' : '') + (lv.endless ? ' endless' : '');
           const starsStr = '★'.repeat(lv.stars) + '☆'.repeat(5 - lv.stars);
           const metaStr = lv.endless
-            ? '144~240张 · 7种随机阵型混合'
+            ? `当前第${Math.max(1, sheepStats.currentEndlessWave || 1)}层 · 最高第${sheepStats.bestEndlessWave || 0}层 · 严限道具冲榜`
             : `${lv.targetTiles}张 · ${lv.layers}层 · ${lv.types}种图案`;
           card.innerHTML = `
             <div class="lc-top">
@@ -3372,11 +3636,19 @@
         sheepUI.timerText.textContent = formatTime(sheepState.elapsedSec);
         const clearedMain = sheepStats.clearedLevels.filter(id => id <= 10).length;
         sheepUI.winStreakText.textContent = `无广告 · 已通 ${clearedMain}/10 关 · 胜场 ${sheepStats.wins}`;
-        sheepUI.currentLevelName.textContent = cfg.name;
+        const strictMode = isStrictLevel(cfg.id);
+        if (cfg.id === 11) {
+          const wv = Math.max(1, sheepStats.currentEndlessWave || 1);
+          sheepUI.currentLevelName.textContent = `🔥 无尽第${wv}层 · 限道具`;
+        } else {
+          sheepUI.currentLevelName.textContent = cfg.name;
+        }
         sheepUI.seedTag.textContent = formatSeed(sheepState.seed);
 
-        const inf = sheepState.infiniteProps;
+        const inf = strictMode ? false : sheepState.infiniteProps;
         sheepUI.btnInfToggle.classList.toggle('on', inf);
+        sheepUI.btnInfToggle.classList.toggle('locked-strict', strictMode);
+        sheepUI.btnInfToggle.textContent = strictMode ? '🔒 限道具' : '∞ 道具';
         if (sheepUI.btnDailyChallenge) {
           const clearedToday = isTodayDailyCleared();
           sheepUI.btnDailyChallenge.classList.toggle('cleared', clearedToday);
@@ -3553,7 +3825,8 @@
           showToast('卡槽里还没有卡牌可以移出');
           return;
         }
-        if (!isRevive && !sheepState.infiniteProps) sheepState.props.moveOut -= 1;
+        if (!isRevive && !sheepState.infiniteProps) { sheepState.props.moveOut -= 1; sheepState.propsUsed = (sheepState.propsUsed || 0) + 1; }
+        if (isRevive) { sheepState.revivesUsed = (sheepState.revivesUsed || 0) + 1; }
 
         candidates.forEach((t, i) => {
           const idx = sheepState.dock.indexOf(t);
@@ -3594,7 +3867,7 @@
           updateSheepHUD();
           return;
         }
-        if (!sheepState.infiniteProps) sheepState.props.undo -= 1;
+        if (!sheepState.infiniteProps) { sheepState.props.undo -= 1; sheepState.propsUsed = (sheepState.propsUsed || 0) + 1; }
 
         sheepState.dock.splice(dockIdx, 1);
         t.location = last.prevLoc;
@@ -3621,7 +3894,7 @@
           showToast('场上剩余牌太少，无需洗牌');
           return;
         }
-        if (!sheepState.infiniteProps) sheepState.props.shuffle -= 1;
+        if (!sheepState.infiniteProps) { sheepState.props.shuffle -= 1; sheepState.propsUsed = (sheepState.propsUsed || 0) + 1; }
 
         const rng = createRng(randomSeed());
         const types = boardTiles.map(t => t.type);
@@ -3681,13 +3954,42 @@
           );
         }
 
-        const reward = grantClearRewardTickets('sheep', sheepState.levelId);
         const cfg = getLevelConfig(sheepState.levelId);
+        const strictMode = isStrictLevel(sheepState.levelId);
+        const clearedWave = sheepState.levelId === 11 ? Math.max(1, sheepStats.currentEndlessWave || 1) : 0;
+        if (sheepState.levelId === 11) {
+          if (clearedWave > (sheepStats.bestEndlessWave || 0)) {
+            sheepStats.bestEndlessWave = clearedWave;
+            sheepStats.bestEndlessTimeSec = sheepState.elapsedSec;
+            sheepStats.bestEndlessProps = sheepState.propsUsed || 0;
+          } else if (clearedWave === (sheepStats.bestEndlessWave || 0)) {
+            if (sheepStats.bestEndlessTimeSec == null || sheepState.elapsedSec < sheepStats.bestEndlessTimeSec) {
+              sheepStats.bestEndlessTimeSec = sheepState.elapsedSec;
+              sheepStats.bestEndlessProps = sheepState.propsUsed || 0;
+            }
+          }
+          sheepStats.currentEndlessWave = clearedWave + 1;
+        }
+        sheepStats.clearHistory = sheepStats.clearHistory || [];
+        sheepStats.clearHistory.unshift({
+          levelName: sheepState.levelId === 11 ? `🔥 无尽第${clearedWave}层` : cfg.name,
+          sec: sheepState.elapsedSec,
+          steps: sheepState.steps,
+          propsUsed: sheepState.propsUsed || 0,
+          strict: strictMode || !sheepState.infiniteProps,
+          date: getTodayKey()
+        });
+        if (sheepStats.clearHistory.length > 20) sheepStats.clearHistory.length = 20;
+        saveSheepStats();
+
+        const reward = grantClearRewardTickets('sheep', sheepState.levelId);
         const hasNext = sheepState.levelId < 10;
         sharedUI.modalEmoji.textContent = sheepState.levelId >= 10 ? '👑' : '🏆';
-        sharedUI.modalTitle.textContent = `${cfg.name} 通关！`;
+        sharedUI.modalTitle.textContent = sheepState.levelId === 11 ? `🔥 无尽第 ${clearedWave} 层通关！` : `${cfg.name} 通关！`;
         const bonusNote = reward.bonus > 0 ? `（含 ${reward.bonusFrom} 技能 +${reward.bonus} 抽）` : '';
-        sharedUI.modalDesc.textContent = `获得 🎫 +${reward.total} 次羊群祈愿${bonusNote}！`;
+        sharedUI.modalDesc.textContent = sheepState.levelId === 11
+          ? `已刷新爬塔记录！获得 🎫 +${reward.total} 抽${bonusNote}，下一层难度继续飙升！`
+          : `获得 🎫 +${reward.total} 次羊群祈愿${bonusNote}！`;
         sharedUI.statLbl1.textContent = '用时';
         sharedUI.statLbl2.textContent = '步数';
         sharedUI.statLbl3.textContent = '总胜场';
@@ -3712,12 +4014,21 @@
           nextBtn.addEventListener('click', () => startSheepGame(nextCfg.id, randomSeed()));
           sharedUI.modalActions.appendChild(nextBtn);
         } else {
+          const nextWave = Math.max(1, sheepStats.currentEndlessWave || 1);
           const endlessBtn = document.createElement('button');
           endlessBtn.className = 'btn-primary';
-          endlessBtn.textContent = '🎲 挑战全新无尽随机阵型';
+          endlessBtn.textContent = `🔥 冲击无尽第 ${nextWave} 层（更难！）`;
           endlessBtn.addEventListener('click', () => startSheepGame(11, randomSeed()));
           sharedUI.modalActions.appendChild(endlessBtn);
         }
+        const lbBtn = document.createElement('button');
+        lbBtn.className = 'btn-secondary';
+        lbBtn.textContent = '🏆 查看排行榜';
+        lbBtn.addEventListener('click', () => {
+          closeModal(sharedUI.resultModal);
+          openLeaderboardModal(sheepState.levelId === 11 ? 'endless' : 'speed');
+        });
+        sharedUI.modalActions.appendChild(lbBtn);
 
         const againBtn = document.createElement('button');
         againBtn.className = 'btn-secondary';
@@ -3733,29 +4044,51 @@
         AudioFX.lose();
         updateSheepHUD();
 
+        const strictMode = isStrictLevel(sheepState.levelId);
+        const curWave = Math.max(1, sheepStats.currentEndlessWave || 1);
+        const canRevive = (sheepState.revivesUsed || 0) < (sheepState.maxRevives ?? 99);
+
         sharedUI.modalEmoji.textContent = '😵';
-        sharedUI.modalTitle.textContent = '槽位已满！';
-        sharedUI.modalDesc.textContent = '纯享版无需看广告，可直接免费移出 3 张牌继续挑战！';
+        sharedUI.modalTitle.textContent = sheepState.levelId === 11 ? `止步无尽第 ${curWave} 层！` : '槽位已满！';
+        sharedUI.modalDesc.textContent = canRevive
+          ? (strictMode ? '限道具模式本局仅限 1 次急救机会，把握住！' : '纯享版无需看广告，可直接免费移出 3 张牌继续挑战！')
+          : '🔥 无尽高难层禁用复活！重整旗鼓从第 1 层再战，或去排行榜看看当前排名！';
         sharedUI.statLbl1.textContent = '用时';
-        sharedUI.statLbl2.textContent = '步数';
-        sharedUI.statLbl3.textContent = '总胜场';
+        sharedUI.statLbl2.textContent = '已用道具';
+        sharedUI.statLbl3.textContent = sheepState.levelId === 11 ? '最高层数' : '总胜场';
         sharedUI.statTime.textContent = formatTime(sheepState.elapsedSec);
-        sharedUI.statSteps.textContent = String(sheepState.steps);
-        sharedUI.statWins.textContent = String(sheepStats.wins);
+        sharedUI.statSteps.textContent = `${sheepState.propsUsed || 0}次`;
+        sharedUI.statWins.textContent = sheepState.levelId === 11 ? `第${sheepStats.bestEndlessWave || 0}层` : String(sheepStats.wins);
 
         sharedUI.modalActions.innerHTML = '';
-        const reviveBtn = document.createElement('button');
-        reviveBtn.className = 'btn-primary amber';
-        reviveBtn.textContent = '✨ 免费复活（移出3张牌）';
-        reviveBtn.addEventListener('click', () => useMoveOut(true));
+        if (canRevive) {
+          const reviveBtn = document.createElement('button');
+          reviveBtn.className = 'btn-primary amber';
+          reviveBtn.textContent = strictMode ? '✨ 唯一一次急救（移出3张）' : '✨ 免费复活（移出3张牌）';
+          reviveBtn.addEventListener('click', () => useMoveOut(true));
+          sharedUI.modalActions.appendChild(reviveBtn);
+        }
 
         const retryBtn = document.createElement('button');
-        retryBtn.className = 'btn-secondary';
-        retryBtn.textContent = '🎲 换新图重新挑战';
-        retryBtn.addEventListener('click', () => startSheepGame(sheepState.levelId, randomSeed()));
-
-        sharedUI.modalActions.appendChild(reviveBtn);
+        retryBtn.className = 'btn-primary';
+        retryBtn.textContent = sheepState.levelId === 11 ? '🔥 从无尽第1层重新冲榜' : '🎲 换新图重新挑战';
+        retryBtn.addEventListener('click', () => {
+          if (sheepState.levelId === 11) {
+            sheepStats.currentEndlessWave = 1;
+            saveSheepStats();
+          }
+          startSheepGame(sheepState.levelId, sheepState.levelId === 12 ? getDailySeed() : randomSeed());
+        });
         sharedUI.modalActions.appendChild(retryBtn);
+
+        const lbLoseBtn = document.createElement('button');
+        lbLoseBtn.className = 'btn-secondary';
+        lbLoseBtn.textContent = '🏆 查看排行榜';
+        lbLoseBtn.addEventListener('click', () => {
+          closeModal(sharedUI.resultModal);
+          openLeaderboardModal('endless');
+        });
+        sharedUI.modalActions.appendChild(lbLoseBtn);
 
         setTimeout(() => openModal(sharedUI.resultModal), 220);
       }
@@ -6640,11 +6973,197 @@
         startSheepGame(sheepState.levelId, randomSeed());
       });
       sheepUI.btnInfToggle.addEventListener('click', () => {
-        sheepState.infiniteProps = !sheepState.infiniteProps;
         AudioFX.click();
-        showToast(sheepState.infiniteProps ? '∞ 无限道具已开启，轻松畅玩！' : '已切换回每局 3 次道具模式');
+        if (isStrictLevel(sheepState.levelId)) {
+          sheepState.infiniteProps = false;
+          showToast('🔒 无尽爬塔与每日挑战禁用无限道具，凭真本事冲榜！');
+          updateSheepHUD();
+          return;
+        }
+        sheepState.infiniteProps = !sheepState.infiniteProps;
+        showToast(sheepState.infiniteProps ? '∞ 无限道具已开启（仅休闲关有效）' : '已切换回标准道具模式');
         updateSheepHUD();
       });
+
+      // ============================================================
+      // 4.5 Leaderboard Controller (Endless Tower / Speedrun / 109 Flock)
+      // ============================================================
+      const lbUI = {
+        modal: document.getElementById('leaderboardModal'),
+        list: document.getElementById('lbList'),
+        rankBadge: document.getElementById('lbMyRankBadge'),
+        nameInput: document.getElementById('lbPlayerName'),
+        regionSelect: document.getElementById('lbPlayerRegion'),
+        btnSave: document.getElementById('btnSaveLbProfile'),
+        tabEndless: document.getElementById('lbTabEndless'),
+        tabSpeed: document.getElementById('lbTabSpeed'),
+        tabFlock: document.getElementById('lbTabFlock'),
+        btnGoEndless: document.getElementById('btnLbGoEndless'),
+        btnClose: document.getElementById('btnCloseLb')
+      };
+
+      const BENCHMARK_ENDLESS = [
+        { name: '丝滑科目三', region: '广东', wave: 9, sec: 312, props: 1, sheep: '👑' },
+        { name: '火锅羊王',   region: '四川', wave: 7, sec: 268, props: 2, sheep: '🍲' },
+        { name: '十连双金欧皇', region: '浙江', wave: 6, sec: 245, props: 2, sheep: '🌟' },
+        { name: '熬夜消消乐', region: '上海', wave: 5, sec: 215, props: 2, sheep: '💻' },
+        { name: '手速怪本怪', region: '江苏', wave: 4, sec: 196, props: 3, sheep: '⚡' },
+        { name: '齐天大圣粉', region: '北京', wave: 3, sec: 184, props: 2, sheep: '🐵' },
+        { name: '稳健老农',   region: '山东', wave: 3, sec: 229, props: 3, sheep: '🌾' },
+        { name: '奶茶不加冰', region: '福建', wave: 2, sec: 175, props: 3, sheep: '🧋' },
+        { name: '热干面战神', region: '湖北', wave: 2, sec: 204, props: 3, sheep: '🔥' },
+        { name: '萌新小羊',   region: '湖南', wave: 1, sec: 162, props: 3, sheep: '🐑' }
+      ];
+
+      const BENCHMARK_FLOCK = [
+        { name: '图鉴收集狂魔', region: '上海', count: 102, pulls: 320, sheep: '🐉' },
+        { name: '牧场大富翁',   region: '广东', count: 88,  pulls: 240, sheep: '👑' },
+        { name: '欧气满满',     region: '浙江', count: 71,  pulls: 185, sheep: '🦄' },
+        { name: '科目三领舞',   region: '北京', count: 54,  pulls: 130, sheep: '🐵' },
+        { name: '每天领五抽',   region: '四川', count: 36,  pulls: 80,  sheep: '🐼' },
+        { name: '十连必出金',   region: '江苏', count: 22,  pulls: 45,  sheep: '🧋' },
+        { name: '新手牧场主',   region: '山东', count: 10,  pulls: 15,  sheep: '🐑' }
+      ];
+
+      let currentLbTab = 'endless';
+
+      function renderLeaderboard(tab = currentLbTab) {
+        currentLbTab = tab;
+        lbUI.tabEndless.classList.toggle('active', tab === 'endless');
+        lbUI.tabSpeed.classList.toggle('active', tab === 'speed');
+        lbUI.tabFlock.classList.toggle('active', tab === 'flock');
+        lbUI.nameInput.value = sheepStats.playerName || '本机羊王';
+        lbUI.regionSelect.value = sheepStats.playerRegion || '牧场';
+        lbUI.list.innerHTML = '';
+
+        const eq = getEquippedSheep();
+        const myIcon = eq ? eq.meta.icon : '🐑';
+        const myName = sheepStats.playerName || '本机羊王';
+        const myRegion = sheepStats.playerRegion || '牧场';
+
+        if (tab === 'endless') {
+          const rows = BENCHMARK_ENDLESS.map(r => Object.assign({ isMe: false }, r));
+          rows.push({
+            isMe: true,
+            name: myName,
+            region: myRegion,
+            wave: sheepStats.bestEndlessWave || 0,
+            sec: sheepStats.bestEndlessTimeSec ?? 9999,
+            props: sheepStats.bestEndlessProps || 0,
+            sheep: myIcon
+          });
+          rows.sort((a, b) => (b.wave - a.wave) || (a.props - b.props) || (a.sec - b.sec));
+          const myRank = rows.findIndex(r => r.isMe) + 1;
+          lbUI.rankBadge.textContent = (sheepStats.bestEndlessWave || 0) > 0
+            ? `我的排名：第 ${myRank} 名 (第${sheepStats.bestEndlessWave}层)`
+            : '尚未上榜 · 去冲无尽第1层！';
+
+          rows.forEach((r, idx) => {
+            const rank = idx + 1;
+            const rankDisp = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : `#${rank}`));
+            const row = document.createElement('div');
+            row.className = 'lb-row' + (r.isMe ? ' me' : '');
+            row.innerHTML = `
+              <div class="lb-rank ${rank <= 3 ? 'top' + rank : ''}">${rankDisp}</div>
+              <div style="font-size:22px;flex-shrink:0;">${r.sheep}</div>
+              <div class="lb-main">
+                <div class="lb-name"><span>[${r.region}] ${r.name}</span>${r.isMe ? '<span class="lb-tag-me">我</span>' : ''}</div>
+                <div class="lb-sub">${r.wave > 0 ? `单层用时 ${formatTime(r.sec)} · 仅用 ${r.props} 道具` : '暂未通关无尽模式'}</div>
+              </div>
+              <div class="lb-score">
+                <div class="lb-score-val">${r.wave > 0 ? `第 ${r.wave} 层` : '待挑战'}</div>
+                <div class="lb-score-sub">限道具</div>
+              </div>
+            `;
+            lbUI.list.appendChild(row);
+          });
+        } else if (tab === 'speed') {
+          const hist = (sheepStats.clearHistory || []).slice().sort((a, b) => a.sec - b.sec).slice(0, 12);
+          lbUI.rankBadge.textContent = `本地通关记录：${hist.length} 条 · 每日连胜 ${sheepStats.dailyStreak || 0} 天`;
+          if (hist.length === 0) {
+            lbUI.list.innerHTML = '<div style="text-align:center;padding:28px 12px;color:#64748b;font-size:13px;">还没有通关记录，快去打一局刷新最快成绩吧！</div>';
+            return;
+          }
+          hist.forEach((h, idx) => {
+            const rank = idx + 1;
+            const row = document.createElement('div');
+            row.className = 'lb-row' + (rank === 1 ? ' me' : '');
+            row.innerHTML = `
+              <div class="lb-rank ${rank <= 3 ? 'top' + rank : ''}">${rank <= 3 ? ['🥇','🥈','🥉'][rank-1] : '#' + rank}</div>
+              <div class="lb-main">
+                <div class="lb-name"><span>${h.levelName}</span>${h.strict ? '<span class="lb-tag-me" style="background:#16a34a;">公平</span>' : ''}</div>
+                <div class="lb-sub">${h.date} · ${h.steps}步 · 用道具 ${h.propsUsed} 次</div>
+              </div>
+              <div class="lb-score">
+                <div class="lb-score-val">${formatTime(h.sec)}</div>
+                <div class="lb-score-sub">通关用时</div>
+              </div>
+            `;
+            lbUI.list.appendChild(row);
+          });
+        } else {
+          const myOwned = Object.keys(gachaData.owned || {}).length;
+          const rows = BENCHMARK_FLOCK.map(r => Object.assign({ isMe: false }, r));
+          rows.push({
+            isMe: true,
+            name: myName,
+            region: myRegion,
+            count: myOwned,
+            pulls: gachaData.totalPulls || 0,
+            sheep: myIcon
+          });
+          rows.sort((a, b) => (b.count - a.count) || (a.pulls - b.pulls));
+          const myRank = rows.findIndex(r => r.isMe) + 1;
+          lbUI.rankBadge.textContent = `我的图鉴排名：第 ${myRank} 名 (${myOwned}/${SHEEP_ROSTER.length})`;
+          rows.forEach((r, idx) => {
+            const rank = idx + 1;
+            const row = document.createElement('div');
+            row.className = 'lb-row' + (r.isMe ? ' me' : '');
+            row.innerHTML = `
+              <div class="lb-rank ${rank <= 3 ? 'top' + rank : ''}">${rank <= 3 ? ['🥇','🥈','🥉'][rank-1] : '#' + rank}</div>
+              <div style="font-size:22px;flex-shrink:0;">${r.sheep}</div>
+              <div class="lb-main">
+                <div class="lb-name"><span>[${r.region}] ${r.name}</span>${r.isMe ? '<span class="lb-tag-me">我</span>' : ''}</div>
+                <div class="lb-sub">累计祈愿 ${r.pulls} 次</div>
+              </div>
+              <div class="lb-score">
+                <div class="lb-score-val">${r.count}/${SHEEP_ROSTER.length}</div>
+                <div class="lb-score-sub">独特造型</div>
+              </div>
+            `;
+            lbUI.list.appendChild(row);
+          });
+        }
+      }
+
+      function openLeaderboardModal(tab = 'endless') {
+        AudioFX.click();
+        renderLeaderboard(tab);
+        openModal(lbUI.modal);
+      }
+
+      document.getElementById('btnOpenLbHome').addEventListener('click', () => openLeaderboardModal('endless'));
+      document.getElementById('btnOpenLbSheep').addEventListener('click', () => openLeaderboardModal('endless'));
+      lbUI.tabEndless.addEventListener('click', () => { AudioFX.softTap(); renderLeaderboard('endless'); });
+      lbUI.tabSpeed.addEventListener('click', () => { AudioFX.softTap(); renderLeaderboard('speed'); });
+      lbUI.tabFlock.addEventListener('click', () => { AudioFX.softTap(); renderLeaderboard('flock'); });
+      lbUI.btnSave.addEventListener('click', () => {
+        AudioFX.click();
+        const nm = (lbUI.nameInput.value || '').trim().slice(0, 12) || '本机羊王';
+        sheepStats.playerName = nm;
+        sheepStats.playerRegion = lbUI.regionSelect.value || '牧场';
+        saveSheepStats();
+        renderLeaderboard(currentLbTab);
+        showToast(`✅ 冲榜名片已更新：[${sheepStats.playerRegion}] ${sheepStats.playerName}`);
+      });
+      lbUI.btnGoEndless.addEventListener('click', () => {
+        AudioFX.click();
+        closeModal(lbUI.modal);
+        switchView('sheep');
+        startSheepGame(11, randomSeed());
+      });
+      lbUI.btnClose.addEventListener('click', () => { AudioFX.click(); closeModal(lbUI.modal); });
+      lbUI.modal.addEventListener('click', evt => { if (evt.target === lbUI.modal) closeModal(lbUI.modal); });
       sheepUI.btnSound.addEventListener('click', () => AudioFX.toggleMute());
       const handleBgmToggle = () => {
         const on = AudioFX.toggleBgm();

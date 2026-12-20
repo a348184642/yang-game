@@ -6,13 +6,20 @@
         android:hardwareAccelerated="true"
         android:icon="@drawable/ic_launcher"
         android:label="牧场小游戏"
+        android:resizeableActivity="true"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.NoTitleBar">
+        android:theme="@style/Theme.PastureFullScreen">
+
+        <!-- Support ultra-tall flagship displays (20:9 / 21:9, OPPO Find X9 Pro, Xiaomi 14, etc.) -->
+        <meta-data android:name="android.max_aspect" android:value="2.8" />
+        <meta-data android:name="android.notch_support" android:value="true" />
+        <meta-data android:name="notch.config" android:value="portrait|landscape" />
 
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:exported="true"
+            android:resizeableActivity="true"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
