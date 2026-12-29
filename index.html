@@ -1802,19 +1802,22 @@
     }
     .lb-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       margin-bottom: 10px;
     }
     .lb-tab {
       border: 2px solid var(--wood-dark);
       background: #fff;
       color: var(--wood-dark);
-      border-radius: 12px;
-      padding: 6px 4px;
-      font-size: 12px;
+      border-radius: 10px;
+      padding: 6px 2px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .lb-tab.active {
       background: linear-gradient(135deg, #f59e0b, #ea580c);
@@ -1892,6 +1895,185 @@
       font-size: 10px;
       color: #64748b;
     }
+
+    /* ==================== HOME PROVINCE FLOCK BANNER ==================== */
+    .home-prov-banner {
+      cursor: default;
+      background: linear-gradient(135deg, #f7fee7 0%, #fef9c3 100%);
+      border-color: #65a30d;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+    }
+    .home-prov-banner:hover {
+      transform: none;
+    }
+    .home-prov-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #84cc16, #4d7c0f);
+      border: 2px solid var(--wood-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(78, 52, 46, 0.25);
+    }
+    .home-prov-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--wood-dark);
+      line-height: 1.3;
+    }
+    .home-prov-sub {
+      font-size: 11.5px;
+      color: #4d7c0f;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .home-prov-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .home-prov-btn {
+      border: 2px solid var(--wood-dark);
+      background: #fff;
+      color: var(--wood-dark);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--wood-dark);
+      white-space: nowrap;
+    }
+    .home-prov-btn.primary {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #451a03;
+    }
+    .home-prov-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--wood-dark);
+    }
+
+    /* ==================== JOIN PROVINCE FLOCK MODAL ==================== */
+    .join-flock-backdrop {
+      z-index: 56;
+    }
+    .join-flock-card {
+      max-width: 410px;
+      padding: 16px 14px 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .jf-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .jf-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--wood-dark);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .jf-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4d7c0f;
+      margin-top: 4px;
+    }
+    .jf-prov-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--wood-dark);
+    }
+    .jf-prov-select {
+      border: 2px solid var(--wood-dark);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #fff;
+      color: var(--wood-dark);
+      max-width: 140px;
+    }
+    .jf-prov-tip {
+      font-size: 10.5px;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+    .jf-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      border-radius: 16px;
+      border: 2.5px solid var(--wood-dark);
+      background: #b7f36b;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .jf-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .jf-drop-wrap {
+      margin-bottom: 8px;
+    }
+    .jf-drop-wrap .wish-card {
+      margin: 0;
+      text-align: left;
+    }
+    .jf-reward-note {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #78350f;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .jf-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 0;
+    }
+    .jf-actions button {
+      width: 100%;
+      padding: 9px 6px;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 380px) {
+      .lb-tab {
+        font-size: 10px;
+        padding: 6px 1px;
+      }
+      .jf-actions button {
+        font-size: 11px;
+        padding: 8px 4px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1906,6 +2088,18 @@
     </div>
 
     <div class="home-cards">
+      <div class="game-entry-card home-prov-banner" id="homeProvinceBanner">
+        <div class="home-prov-icon" aria-hidden="true">🗺️</div>
+        <div class="entry-body">
+          <div class="home-prov-title" id="homeProvTitle">🗺️ 浙江羊群 · 今日已有 -- 只羊加入</div>
+          <div class="home-prov-sub" id="homeProvSub">我的贡献 0 只 · 羊圈存栏 0 只</div>
+          <div class="home-prov-actions">
+            <button type="button" class="home-prov-btn primary" id="btnHomeMyPasture">🐑 我的羊圈</button>
+            <button type="button" class="home-prov-btn" id="btnHomeProvLb">🏆 省份榜</button>
+          </div>
+        </div>
+      </div>
+
       <button type="button" class="game-entry-card" id="btnEnterSheep">
         <div class="entry-icon" aria-hidden="true">🐑</div>
         <div class="entry-body">
@@ -2060,27 +2254,50 @@
         <input type="text" class="lb-input" id="lbPlayerName" maxlength="12" placeholder="输入你的冲榜昵称" />
         <select class="lb-select" id="lbPlayerRegion" aria-label="地区">
           <option value="北京">北京</option>
+          <option value="天津">天津</option>
           <option value="上海">上海</option>
-          <option value="广东">广东</option>
-          <option value="浙江">浙江</option>
+          <option value="重庆">重庆</option>
+          <option value="河北">河北</option>
+          <option value="山西">山西</option>
+          <option value="辽宁">辽宁</option>
+          <option value="吉林">吉林</option>
+          <option value="黑龙江">黑龙江</option>
           <option value="江苏">江苏</option>
-          <option value="四川">四川</option>
-          <option value="山东">山东</option>
+          <option value="浙江">浙江</option>
+          <option value="安徽">安徽</option>
           <option value="福建">福建</option>
+          <option value="江西">江西</option>
+          <option value="山东">山东</option>
+          <option value="河南">河南</option>
           <option value="湖北">湖北</option>
           <option value="湖南">湖南</option>
-          <option value="河南">河南</option>
-          <option value="牧场">牧场</option>
+          <option value="广东">广东</option>
+          <option value="海南">海南</option>
+          <option value="四川">四川</option>
+          <option value="贵州">贵州</option>
+          <option value="云南">云南</option>
+          <option value="陕西">陕西</option>
+          <option value="甘肃">甘肃</option>
+          <option value="青海">青海</option>
+          <option value="内蒙古">内蒙古</option>
+          <option value="广西">广西</option>
+          <option value="西藏">西藏</option>
+          <option value="宁夏">宁夏</option>
+          <option value="新疆">新疆</option>
+          <option value="中国香港">中国香港</option>
+          <option value="中国澳门">中国澳门</option>
+          <option value="中国台湾">中国台湾</option>
         </select>
         <button type="button" class="lb-save-btn" id="btnSaveLbProfile">保存</button>
       </div>
       <div class="lb-tabs">
-        <button type="button" class="lb-tab active" id="lbTabEndless">🔥 无尽爬塔榜</button>
-        <button type="button" class="lb-tab" id="lbTabSpeed">⚡ 极速通关榜</button>
-        <button type="button" class="lb-tab" id="lbTabFlock">🐑 109图鉴榜</button>
+        <button type="button" class="lb-tab active" id="lbTabEndless">🔥 无尽榜</button>
+        <button type="button" class="lb-tab" id="lbTabSpeed">⚡ 极速榜</button>
+        <button type="button" class="lb-tab" id="lbTabFlock">🐑 图鉴榜</button>
+        <button type="button" class="lb-tab" id="lbTabProvince">🗺️ 省份羊群榜</button>
       </div>
       <div class="lb-list" id="lbList"></div>
-      <div style="font-size:11px;color:#64748b;margin-top:8px;text-align:center;">
+      <div id="lbFooterNote" style="font-size:11px;color:#64748b;margin-top:8px;text-align:center;">
         🔥 无尽模式与每日挑战严格限道具、越往后越地狱，离线本地实时记录并对照牧场标杆榜！
       </div>
       <div class="modal-actions" style="margin-top:10px;">
@@ -2131,6 +2348,62 @@
         </div>
       </div>
       <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Join Province Flock Clear Modal -->
+  <div class="modal-backdrop join-flock-backdrop" id="joinFlockModal" role="dialog" aria-modal="true">
+    <div class="modal-card join-flock-card">
+      <div class="jf-header">
+        <h2 class="jf-title" id="jfTitle">🎉 恭喜加入「浙江」羊群！</h2>
+        <div class="jf-sub" id="jfSub">今日第 1 只加入本省</div>
+      </div>
+      <div class="jf-prov-bar">
+        <span>归属省份：</span>
+        <select class="jf-prov-select" id="jfProvSelect" aria-label="选择归属省份">
+          <option value="北京">北京</option>
+          <option value="天津">天津</option>
+          <option value="上海">上海</option>
+          <option value="重庆">重庆</option>
+          <option value="河北">河北</option>
+          <option value="山西">山西</option>
+          <option value="辽宁">辽宁</option>
+          <option value="吉林">吉林</option>
+          <option value="黑龙江">黑龙江</option>
+          <option value="江苏">江苏</option>
+          <option value="浙江">浙江</option>
+          <option value="安徽">安徽</option>
+          <option value="福建">福建</option>
+          <option value="江西">江西</option>
+          <option value="山东">山东</option>
+          <option value="河南">河南</option>
+          <option value="湖北">湖北</option>
+          <option value="湖南">湖南</option>
+          <option value="广东">广东</option>
+          <option value="海南">海南</option>
+          <option value="四川">四川</option>
+          <option value="贵州">贵州</option>
+          <option value="云南">云南</option>
+          <option value="陕西">陕西</option>
+          <option value="甘肃">甘肃</option>
+          <option value="青海">青海</option>
+          <option value="内蒙古">内蒙古</option>
+          <option value="广西">广西</option>
+          <option value="西藏">西藏</option>
+          <option value="宁夏">宁夏</option>
+          <option value="新疆">新疆</option>
+          <option value="中国香港">中国香港</option>
+          <option value="中国澳门">中国澳门</option>
+          <option value="中国台湾">中国台湾</option>
+        </select>
+        <span class="jf-prov-tip" id="jfProvTip">可随时切换</span>
+      </div>
+      <div class="jf-canvas-wrap">
+        <canvas id="joinFlockCanvas"></canvas>
+      </div>
+      <div class="jf-drop-wrap" id="jfDropWrap"></div>
+      <div class="jf-reward-note" id="jfRewardNote">通关奖励：🎫 +1 抽</div>
+      <div class="modal-actions jf-actions" id="jfActions"></div>
     </div>
   </div>
 
@@ -4048,7 +4321,7 @@
         againBtn.addEventListener('click', () => startSheepGame(sheepState.levelId, randomSeed()));
         sharedUI.modalActions.appendChild(againBtn);
 
-        setTimeout(() => openModal(sharedUI.resultModal), 320);
+        handleProvinceJoinOnClear(cfg, clearedWave, reward);
       }
 
       function triggerSheepLose() {
@@ -5745,6 +6018,29 @@
         }
       }
 
+      function commitSheepToRoster(picked) {
+        const prevLv = gachaData.owned[picked.id] || 0;
+        const isNew = prevLv === 0;
+        let refunded = false;
+        if (isNew) {
+          gachaData.owned[picked.id] = 1;
+          if (!gachaData.equippedId) gachaData.equippedId = picked.id;
+        } else if (prevLv < 6) {
+          gachaData.owned[picked.id] = prevLv + 1;
+        } else {
+          gachaData.stardust += 1;
+          if (gachaData.stardust >= 3) {
+            gachaData.stardust -= 3;
+            gachaData.tickets += 1;
+            refunded = true;
+          }
+        }
+        if (!Array.isArray(gachaData.flockHistory)) gachaData.flockHistory = [];
+        gachaData.flockHistory.push({ id: picked.id, pulledAt: Date.now() });
+        if (gachaData.flockHistory.length > 220) gachaData.flockHistory.shift();
+        return { sheep: picked, isNew, newLevel: gachaData.owned[picked.id], refunded };
+      }
+
       function rollSingleSheep() {
         gachaData.pity4 += 1;
         gachaData.pity5 += 1;
@@ -5767,27 +6063,15 @@
 
         const pool = SHEEP_ROSTER.filter(s => s.rarity === rarity);
         const picked = pool[Math.floor(Math.random() * pool.length)];
+        return commitSheepToRoster(picked);
+      }
 
-        const prevLv = gachaData.owned[picked.id] || 0;
-        const isNew = prevLv === 0;
-        let refunded = false;
-        if (isNew) {
-          gachaData.owned[picked.id] = 1;
-          if (!gachaData.equippedId) gachaData.equippedId = picked.id;
-        } else if (prevLv < 6) {
-          gachaData.owned[picked.id] = prevLv + 1;
-        } else {
-          gachaData.stardust += 1;
-          if (gachaData.stardust >= 3) {
-            gachaData.stardust -= 3;
-            gachaData.tickets += 1;
-            refunded = true;
-          }
-        }
-        if (!Array.isArray(gachaData.flockHistory)) gachaData.flockHistory = [];
-        gachaData.flockHistory.push({ id: picked.id, pulledAt: Date.now() });
-        if (gachaData.flockHistory.length > 220) gachaData.flockHistory.shift();
-        return { sheep: picked, isNew, newLevel: gachaData.owned[picked.id], refunded };
+      function rollFlockClearDrop() {
+        const r = Math.random();
+        const rarity = r < 0.03 ? 5 : (r < 0.16 ? 4 : 3);
+        const pool = SHEEP_ROSTER.filter(s => s.rarity === rarity);
+        const picked = pool[Math.floor(Math.random() * pool.length)] || SHEEP_ROSTER[0];
+        return commitSheepToRoster(picked);
       }
 
       function executeWish(count) {
@@ -5874,10 +6158,12 @@
       const celebratePasture = createPastureController(gachaUI.danceCanvas);
       const showcasePasture  = createPastureController(gachaUI.pastureCanvas);
 
-      function buildPastureFlock(ctrl, newlyPulledIds = [], startWithJoinAnim = false) {
-        const history = (gachaData.flockHistory && gachaData.flockHistory.length > 0)
-          ? gachaData.flockHistory.slice()
+      function buildPastureFlock(ctrl, newlyPulledIds = [], startWithJoinAnim = false, sourceHistory = null, allowEquip = true) {
+        const rawHistory = Array.isArray(sourceHistory) ? sourceHistory : gachaData.flockHistory;
+        const history = (rawHistory && rawHistory.length > 0)
+          ? rawHistory.slice()
           : [];
+        ctrl.allowEquip = allowEquip;
         const total = history.length;
         const newCount = newlyPulledIds.length;
         const now = performance.now();
@@ -6684,32 +6970,36 @@
             showcasePasture.selectedIdx = bestIdx;
             const sh = showcasePasture.flock[bestIdx];
             sh.jumpUntil = performance.now() + 800;
-            const lv = gachaData.owned[sh.id] || 1;
-            const eq = gachaData.equippedId === sh.id;
+            const ownedLv = (gachaData.owned && gachaData.owned[sh.id]) ? gachaData.owned[sh.id] : 0;
+            const canEquip = showcasePasture.allowEquip !== false && ownedLv > 0;
+            const dispLv = ownedLv > 0 ? ownedLv : 1;
+            const eq = canEquip && gachaData.equippedId === sh.id;
             gachaUI.pastureInspectCard.innerHTML = `
               ${renderSheepSpriteHtml(sh.meta, 'wc-img')}
               <div class="ri-body">
                 <div class="ri-top">
                   <span>${sh.meta.name}</span>
                   <span style="color:#fde047;font-size:10px;">${'★'.repeat(sh.meta.rarity)}</span>
-                  <span class="ri-tier">${lv}命</span>
+                  ${ownedLv > 0 ? `<span class="ri-tier">${ownedLv}命</span>` : ''}
                 </div>
-                <div class="ri-desc">【${sh.meta.skillName}】${sh.meta.desc(lv)}</div>
+                <div class="ri-desc">【${sh.meta.skillName}】${sh.meta.desc(dispLv)}</div>
               </div>
-              <button type="button" class="ri-btn ${eq ? 'active' : ''}" id="btnPastureEquipPicked">${eq ? '已出战' : '出战'}</button>
+              ${canEquip ? `<button type="button" class="ri-btn ${eq ? 'active' : ''}" id="btnPastureEquipPicked">${eq ? '已出战' : '出战'}</button>` : ''}
             `;
-            const eqBtn = document.getElementById('btnPastureEquipPicked');
-            if (eqBtn && !eq) {
-              eqBtn.addEventListener('click', () => {
-                AudioFX.click();
-                gachaData.equippedId = sh.id;
-                saveGacha();
-                syncGachaUI();
-                renderRosterGrid();
-                eqBtn.classList.add('active');
-                eqBtn.textContent = '已出战';
-                showToast(`✅ 已切换出战：${sh.meta.name}`);
-              });
+            if (canEquip) {
+              const eqBtn = document.getElementById('btnPastureEquipPicked');
+              if (eqBtn && !eq) {
+                eqBtn.addEventListener('click', () => {
+                  AudioFX.click();
+                  gachaData.equippedId = sh.id;
+                  saveGacha();
+                  syncGachaUI();
+                  renderRosterGrid();
+                  eqBtn.classList.add('active');
+                  eqBtn.textContent = '已出战';
+                  showToast(`✅ 已切换出战：${sh.meta.name}`);
+                });
+              }
             }
           }
         });
@@ -6911,6 +7201,7 @@
         sharedUI.homeSheepStat.textContent = `已通 ${clearedMain}/10 关 · 胜场 ${sheepStats.wins} · ${dailyTag}`;
         sharedUI.homeSudokuStat.textContent = `已完成 ${sudokuStats.wins} 局 · 最佳 ${formatTime(sudokuStats.bestSec)}`;
         syncGachaUI();
+        updateHomeProvinceBanner();
       }
 
       function showView(viewName) {
@@ -6919,6 +7210,8 @@
         sharedUI.sheepView.classList.toggle('active', viewName === 'sheep');
         sharedUI.sudokuView.classList.toggle('active', viewName === 'sudoku');
         closeModal(sharedUI.resultModal);
+        closeJoinFlockModal();
+        closeLeaderboardModal();
         closeModal(sheepUI.levelModal);
         closeModal(sheepUI.helpModal);
 
@@ -6998,7 +7291,298 @@
       });
 
       // ============================================================
-      // 4.5 Leaderboard Controller (Endless Tower / Speedrun / 109 Flock)
+      // 4.4 Province Flock Data, Home Banner & Join-Flock Clear Modal
+      // ============================================================
+      const PROVINCE_FLOCK_LIST = [
+        '北京','天津','上海','重庆','河北','山西','辽宁','吉林','黑龙江',
+        '江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南',
+        '广东','海南','四川','贵州','云南','陕西','甘肃','青海','内蒙古',
+        '广西','西藏','宁夏','新疆','中国香港','中国澳门','中国台湾'
+      ];
+
+      const PROVINCE_TODAY_BASE = {
+        '广东': 98420, '浙江': 91260, '江苏': 86540, '山东': 79310, '四川': 74850,
+        '河南': 69420, '上海': 66180, '北京': 63590, '湖北': 58240, '湖南': 55710,
+        '福建': 52890, '安徽': 48630, '河北': 46120, '重庆': 43980, '陕西': 41250,
+        '江西': 38740, '广西': 36190, '辽宁': 34520, '云南': 31860, '山西': 29410,
+        '天津': 27650, '贵州': 25390, '黑龙江': 23480, '吉林': 21720, '内蒙古': 19540,
+        '甘肃': 17680, '新疆': 15920, '海南': 14260, '中国台湾': 12840, '中国香港': 11520,
+        '宁夏': 9640, '青海': 7820, '中国澳门': 6150, '西藏': 4380
+      };
+
+      const PROVINCE_FLOCK_STORAGE_KEY = 'ylgy_province_flock_v1';
+
+      function loadProvinceFlock() {
+        const today = getTodayKey();
+        let data = { dateKey: today, todayDelta: {}, myContrib: {}, confirmedProv: false };
+        try {
+          const raw = localStorage.getItem(PROVINCE_FLOCK_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              data.dateKey = typeof parsed.dateKey === 'string' ? parsed.dateKey : today;
+              data.todayDelta = (parsed.todayDelta && typeof parsed.todayDelta === 'object') ? parsed.todayDelta : {};
+              data.myContrib = (parsed.myContrib && typeof parsed.myContrib === 'object') ? parsed.myContrib : {};
+              data.confirmedProv = Boolean(parsed.confirmedProv);
+            }
+          }
+        } catch (_) {}
+        if (data.dateKey !== today) {
+          data.dateKey = today;
+          data.todayDelta = {};
+          try { localStorage.setItem(PROVINCE_FLOCK_STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+        }
+        return data;
+      }
+
+      const provinceFlockData = loadProvinceFlock();
+
+      function saveProvinceFlock() {
+        try {
+          localStorage.setItem(PROVINCE_FLOCK_STORAGE_KEY, JSON.stringify(provinceFlockData));
+        } catch (_) {}
+      }
+
+      function getMyFlockProvince() {
+        const reg = sheepStats && sheepStats.playerRegion;
+        return PROVINCE_FLOCK_LIST.includes(reg) ? reg : '浙江';
+      }
+
+      function getProvinceTodayCount(prov) {
+        const base = PROVINCE_TODAY_BASE[prov] || 12000;
+        const delta = Number((provinceFlockData.todayDelta && provinceFlockData.todayDelta[prov]) || 0);
+        return base + delta;
+      }
+
+      function getProvinceMyContrib(prov) {
+        return Number((provinceFlockData.myContrib && provinceFlockData.myContrib[prov]) || 0);
+      }
+
+      function ensureRegionSelectValue(selectEl, val) {
+        if (!selectEl) return;
+        const target = val || '浙江';
+        let exists = false;
+        for (let i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value === target) { exists = true; break; }
+        }
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = target;
+          opt.textContent = target;
+          selectEl.appendChild(opt);
+        }
+        selectEl.value = target;
+      }
+
+      const homeProvUI = {
+        banner: document.getElementById('homeProvinceBanner'),
+        title: document.getElementById('homeProvTitle'),
+        sub: document.getElementById('homeProvSub'),
+        btnPasture: document.getElementById('btnHomeMyPasture'),
+        btnProvLb: document.getElementById('btnHomeProvLb')
+      };
+
+      function updateHomeProvinceBanner() {
+        if (!homeProvUI.title || !homeProvUI.sub) return;
+        const prov = getMyFlockProvince();
+        const todayTotal = getProvinceTodayCount(prov);
+        const myC = getProvinceMyContrib(prov);
+        const flockLen = Array.isArray(gachaData.flockHistory) ? gachaData.flockHistory.length : 0;
+        const shortProv = prov.replace(/^中国/, '');
+        homeProvUI.title.textContent = `🗺️ ${shortProv}羊群 · 今日已有 ${todayTotal.toLocaleString()} 只羊加入`;
+        homeProvUI.sub.textContent = `我的贡献 ${myC} 只 · 羊圈存栏 ${flockLen} 只`;
+      }
+
+      if (homeProvUI.btnPasture) {
+        homeProvUI.btnPasture.addEventListener('click', evt => {
+          evt.stopPropagation();
+          openGachaModal('pasture');
+        });
+      }
+      if (homeProvUI.btnProvLb) {
+        homeProvUI.btnProvLb.addEventListener('click', evt => {
+          evt.stopPropagation();
+          openLeaderboardModal('province');
+        });
+      }
+
+      const jfUI = {
+        modal: document.getElementById('joinFlockModal'),
+        title: document.getElementById('jfTitle'),
+        sub: document.getElementById('jfSub'),
+        provSelect: document.getElementById('jfProvSelect'),
+        provTip: document.getElementById('jfProvTip'),
+        canvas: document.getElementById('joinFlockCanvas'),
+        dropWrap: document.getElementById('jfDropWrap'),
+        rewardNote: document.getElementById('jfRewardNote'),
+        actions: document.getElementById('jfActions')
+      };
+
+      const joinFlockPasture = createPastureController(jfUI.canvas);
+      let lastJoinClearProv = null;
+
+      function closeJoinFlockModal() {
+        stopPastureLoop(joinFlockPasture);
+        if (jfUI.modal) closeModal(jfUI.modal);
+      }
+
+      function refreshJoinFlockHeader(prov) {
+        const todayNum = getProvinceTodayCount(prov);
+        if (jfUI.title) jfUI.title.textContent = `🎉 恭喜加入「${prov}」羊群！`;
+        if (jfUI.sub) jfUI.sub.textContent = `今日第 ${todayNum.toLocaleString()} 只加入本省 · 本省累计贡献 ${getProvinceMyContrib(prov)} 只`;
+        if (jfUI.provTip) {
+          jfUI.provTip.textContent = provinceFlockData.confirmedProv ? '已确认归属' : '首次请确认省份';
+        }
+      }
+
+      if (jfUI.provSelect) {
+        jfUI.provSelect.addEventListener('change', () => {
+          const newProv = jfUI.provSelect.value;
+          if (!PROVINCE_FLOCK_LIST.includes(newProv)) return;
+          AudioFX.softTap();
+          if (lastJoinClearProv && lastJoinClearProv !== newProv) {
+            if ((provinceFlockData.todayDelta[lastJoinClearProv] || 0) > 0) {
+              provinceFlockData.todayDelta[lastJoinClearProv] -= 1;
+            }
+            if ((provinceFlockData.myContrib[lastJoinClearProv] || 0) > 0) {
+              provinceFlockData.myContrib[lastJoinClearProv] -= 1;
+            }
+            provinceFlockData.todayDelta[newProv] = (provinceFlockData.todayDelta[newProv] || 0) + 1;
+            provinceFlockData.myContrib[newProv] = (provinceFlockData.myContrib[newProv] || 0) + 1;
+            lastJoinClearProv = newProv;
+          }
+          sheepStats.playerRegion = newProv;
+          provinceFlockData.confirmedProv = true;
+          saveSheepStats();
+          saveProvinceFlock();
+          refreshJoinFlockHeader(newProv);
+          updateHomeProvinceBanner();
+          showToast(`🗺️ 已确认归属「${newProv}」羊群！`);
+        });
+      }
+
+      if (jfUI.modal) {
+        jfUI.modal.addEventListener('click', evt => {
+          if (evt.target === jfUI.modal) closeJoinFlockModal();
+        });
+      }
+
+      function handleProvinceJoinOnClear(cfg, clearedWave, reward) {
+        const isConfirmedIn34 = PROVINCE_FLOCK_LIST.includes(sheepStats.playerRegion);
+        const prov = getMyFlockProvince();
+        if (isConfirmedIn34 && !provinceFlockData.confirmedProv) {
+          provinceFlockData.confirmedProv = true;
+        }
+        provinceFlockData.todayDelta[prov] = (provinceFlockData.todayDelta[prov] || 0) + 1;
+        provinceFlockData.myContrib[prov] = (provinceFlockData.myContrib[prov] || 0) + 1;
+        lastJoinClearProv = prov;
+        saveProvinceFlock();
+
+        const dropRes = rollFlockClearDrop();
+        saveGacha();
+        syncGachaUI();
+        updateHomeProvinceBanner();
+
+        if (jfUI.provSelect) {
+          ensureRegionSelectValue(jfUI.provSelect, prov);
+        }
+        refreshJoinFlockHeader(prov);
+
+        const s = dropRes.sheep;
+        const badgeHtml = dropRes.isNew
+          ? '<span class="wc-badge">NEW</span>'
+          : `<span class="wc-badge dup">${dropRes.newLevel}命</span>`;
+        if (jfUI.dropWrap) {
+          jfUI.dropWrap.innerHTML = `
+            <div class="wish-card r${s.rarity}">
+              ${renderSheepSpriteHtml(s, 'wc-img')}
+              <div class="wc-info">
+                <div class="wc-name"><span>${s.name}</span>${badgeHtml}</div>
+                <div class="wc-stars">${'★'.repeat(s.rarity)} · 通关入群羊</div>
+                <div class="wc-skill">【${s.skillName}】${s.desc(dropRes.newLevel)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const bonusNote = reward.bonus > 0 ? `（含 ${reward.bonusFrom} 技能 +${reward.bonus} 抽）` : '';
+        const stageText = sheepState.levelId === 11
+          ? `🔥 无尽第 ${clearedWave} 层通关`
+          : `${cfg.name}通关`;
+        if (jfUI.rewardNote) {
+          jfUI.rewardNote.textContent = `${stageText} · 用时 ${formatTime(sheepState.elapsedSec)} · 获 🎫 +${reward.total} 抽${bonusNote}`;
+        }
+
+        if (jfUI.actions) {
+          jfUI.actions.innerHTML = '';
+          const wishBtn = document.createElement('button');
+          wishBtn.type = 'button';
+          wishBtn.className = 'btn-primary amber';
+          wishBtn.textContent = `✨ 立即祈愿（余${gachaData.tickets}抽）`;
+          wishBtn.addEventListener('click', () => {
+            closeJoinFlockModal();
+            openGachaModal('wish');
+          });
+          jfUI.actions.appendChild(wishBtn);
+
+          if (sheepState.levelId < 10) {
+            const nextCfg = getLevelConfig(sheepState.levelId + 1);
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'btn-primary';
+            nextBtn.textContent = `▶ 下一关：第${nextCfg.id}关`;
+            nextBtn.addEventListener('click', () => {
+              closeJoinFlockModal();
+              startSheepGame(nextCfg.id, randomSeed());
+            });
+            jfUI.actions.appendChild(nextBtn);
+          } else {
+            const nextWave = Math.max(1, sheepStats.currentEndlessWave || 1);
+            const endlessBtn = document.createElement('button');
+            endlessBtn.type = 'button';
+            endlessBtn.className = 'btn-primary';
+            endlessBtn.textContent = `🔥 冲击无尽第${nextWave}层`;
+            endlessBtn.addEventListener('click', () => {
+              closeJoinFlockModal();
+              startSheepGame(11, randomSeed());
+            });
+            jfUI.actions.appendChild(endlessBtn);
+          }
+
+          const provLbBtn = document.createElement('button');
+          provLbBtn.type = 'button';
+          provLbBtn.className = 'btn-secondary';
+          provLbBtn.textContent = '🗺️ 查看省份羊群榜';
+          provLbBtn.addEventListener('click', () => {
+            closeJoinFlockModal();
+            openLeaderboardModal('province');
+          });
+          jfUI.actions.appendChild(provLbBtn);
+
+          const replayBtn = document.createElement('button');
+          replayBtn.type = 'button';
+          replayBtn.className = 'btn-secondary';
+          replayBtn.textContent = '🎲 换图再玩本关';
+          replayBtn.addEventListener('click', () => {
+            closeJoinFlockModal();
+            startSheepGame(sheepState.levelId, sheepState.levelId === 12 ? getDailySeed() : randomSeed());
+          });
+          jfUI.actions.appendChild(replayBtn);
+        }
+
+        setTimeout(() => {
+          closeModal(sharedUI.resultModal);
+          const flockSrc = (gachaData.flockHistory && gachaData.flockHistory.length > 0)
+            ? gachaData.flockHistory
+            : [{ id: s.id, pulledAt: Date.now() }];
+          buildPastureFlock(joinFlockPasture, [s.id], true, flockSrc, false);
+          openModal(jfUI.modal);
+          startPastureLoop(joinFlockPasture);
+        }, 320);
+      }
+
+      // ============================================================
+      // 4.5 Leaderboard Controller (Endless / Speed / 109 Flock / Province)
       // ============================================================
       const lbUI = {
         modal: document.getElementById('leaderboardModal'),
@@ -7010,9 +7594,46 @@
         tabEndless: document.getElementById('lbTabEndless'),
         tabSpeed: document.getElementById('lbTabSpeed'),
         tabFlock: document.getElementById('lbTabFlock'),
+        tabProvince: document.getElementById('lbTabProvince'),
+        footerNote: document.getElementById('lbFooterNote'),
         btnGoEndless: document.getElementById('btnLbGoEndless'),
         btnClose: document.getElementById('btnCloseLb')
       };
+      let provinceSimTimer = null;
+
+      function stopProvinceSimTimer() {
+        if (provinceSimTimer) {
+          clearInterval(provinceSimTimer);
+          provinceSimTimer = null;
+        }
+      }
+
+      function startProvinceSimTimer() {
+        stopProvinceSimTimer();
+        if (!lbUI.modal.classList.contains('open') || currentLbTab !== 'province') return;
+        provinceSimTimer = setInterval(() => {
+          if (!lbUI.modal.classList.contains('open') || currentLbTab !== 'province') {
+            stopProvinceSimTimer();
+            return;
+          }
+          const picked = new Set();
+          while (picked.size < 4) {
+            picked.add(PROVINCE_FLOCK_LIST[Math.floor(Math.random() * PROVINCE_FLOCK_LIST.length)]);
+          }
+          picked.forEach(p => {
+            const inc = 1 + Math.floor(Math.random() * 9);
+            provinceFlockData.todayDelta[p] = (provinceFlockData.todayDelta[p] || 0) + inc;
+          });
+          saveProvinceFlock();
+          renderLeaderboard('province', true);
+          updateHomeProvinceBanner();
+        }, 3500);
+      }
+
+      function closeLeaderboardModal() {
+        stopProvinceSimTimer();
+        if (lbUI.modal) closeModal(lbUI.modal);
+      }
 
       const BENCHMARK_ENDLESS = [
         { name: '丝滑科目三', region: '广东', wave: 9, sec: 312, props: 1, sheep: '👑' },
@@ -7039,13 +7660,24 @@
 
       let currentLbTab = 'endless';
 
-      function renderLeaderboard(tab = currentLbTab) {
+      function renderLeaderboard(tab = currentLbTab, preserveScroll = false) {
+        const prevScrollTop = preserveScroll ? lbUI.list.scrollTop : 0;
         currentLbTab = tab;
         lbUI.tabEndless.classList.toggle('active', tab === 'endless');
         lbUI.tabSpeed.classList.toggle('active', tab === 'speed');
         lbUI.tabFlock.classList.toggle('active', tab === 'flock');
+        if (lbUI.tabProvince) lbUI.tabProvince.classList.toggle('active', tab === 'province');
         lbUI.nameInput.value = sheepStats.playerName || '本机羊王';
-        lbUI.regionSelect.value = sheepStats.playerRegion || '牧场';
+        lbUI.nameInput.style.display = tab === 'province' ? 'none' : '';
+        ensureRegionSelectValue(lbUI.regionSelect, tab === 'province' ? getMyFlockProvince() : (sheepStats.playerRegion || '牧场'));
+        if (lbUI.footerNote) {
+          lbUI.footerNote.textContent = tab === 'province'
+            ? '🗺️ 离线模拟省榜 · 每通关1局羊了个羊即可为本省今日羊群 +1 并永久计入我的贡献！'
+            : '🔥 无尽模式与每日挑战严格限道具、越往后越地狱，离线本地实时记录并对照牧场标杆榜！';
+        }
+        if (tab !== 'province') {
+          stopProvinceSimTimer();
+        }
         lbUI.list.innerHTML = '';
 
         const eq = getEquippedSheep();
@@ -7113,6 +7745,52 @@
             `;
             lbUI.list.appendChild(row);
           });
+        } else if (tab === 'province') {
+          const myProv = getMyFlockProvince();
+          const rows = PROVINCE_FLOCK_LIST.map((prov, idx) => ({
+            prov,
+            origIdx: idx,
+            todayCount: getProvinceTodayCount(prov),
+            myContrib: getProvinceMyContrib(prov),
+            isMe: prov === myProv
+          }));
+          rows.sort((a, b) => (b.todayCount - a.todayCount) || (a.origIdx - b.origIdx));
+          const myRank = rows.findIndex(r => r.isMe) + 1;
+          lbUI.rankBadge.textContent = `本省排名：第 ${myRank} 名 · 我贡献 ${getProvinceMyContrib(myProv)} 只`;
+
+          let myRowEl = null;
+          rows.forEach((r, idx) => {
+            const rank = idx + 1;
+            const rankDisp = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : `#${rank}`));
+            const row = document.createElement('div');
+            row.className = 'lb-row' + (r.isMe ? ' me' : '');
+            row.innerHTML = `
+              <div class="lb-rank ${rank <= 3 ? 'top' + rank : ''}">${rankDisp}</div>
+              <div style="font-size:20px;flex-shrink:0;">🐑</div>
+              <div class="lb-main">
+                <div class="lb-name"><span>${r.prov}羊群</span>${r.isMe ? '<span class="lb-tag-me">我</span>' : ''}</div>
+                <div class="lb-sub">离线模拟省榜 · 累计 ${(r.todayCount * 8 + r.myContrib).toLocaleString()} 只</div>
+              </div>
+              <div class="lb-score">
+                <div class="lb-score-val">${r.todayCount.toLocaleString()}</div>
+                <div class="lb-score-sub">我贡献 +${r.myContrib}</div>
+              </div>
+            `;
+            lbUI.list.appendChild(row);
+            if (r.isMe) myRowEl = row;
+          });
+
+          if (preserveScroll) {
+            lbUI.list.scrollTop = prevScrollTop;
+          } else if (myRowEl) {
+            requestAnimationFrame(() => {
+              const listRect = lbUI.list.getBoundingClientRect();
+              const rowRect = myRowEl.getBoundingClientRect();
+              const relTop = rowRect.top - listRect.top + lbUI.list.scrollTop;
+              lbUI.list.scrollTop = Math.max(0, relTop - (lbUI.list.clientHeight - myRowEl.offsetHeight) / 2);
+            });
+          }
+          startProvinceSimTimer();
         } else {
           const myOwned = Object.keys(gachaData.owned || {}).length;
           const rows = BENCHMARK_FLOCK.map(r => Object.assign({ isMe: false }, r));
@@ -7150,8 +7828,8 @@
 
       function openLeaderboardModal(tab = 'endless') {
         AudioFX.click();
-        renderLeaderboard(tab);
         openModal(lbUI.modal);
+        renderLeaderboard(tab);
       }
 
       document.getElementById('btnOpenLbHome').addEventListener('click', () => openLeaderboardModal('endless'));
@@ -7159,23 +7837,36 @@
       lbUI.tabEndless.addEventListener('click', () => { AudioFX.softTap(); renderLeaderboard('endless'); });
       lbUI.tabSpeed.addEventListener('click', () => { AudioFX.softTap(); renderLeaderboard('speed'); });
       lbUI.tabFlock.addEventListener('click', () => { AudioFX.softTap(); renderLeaderboard('flock'); });
+      if (lbUI.tabProvince) {
+        lbUI.tabProvince.addEventListener('click', () => { AudioFX.softTap(); renderLeaderboard('province'); });
+      }
       lbUI.btnSave.addEventListener('click', () => {
         AudioFX.click();
-        const nm = (lbUI.nameInput.value || '').trim().slice(0, 12) || '本机羊王';
-        sheepStats.playerName = nm;
-        sheepStats.playerRegion = lbUI.regionSelect.value || '牧场';
+        if (currentLbTab !== 'province') {
+          const nm = (lbUI.nameInput.value || '').trim().slice(0, 12) || '本机羊王';
+          sheepStats.playerName = nm;
+        }
+        const chosenReg = lbUI.regionSelect.value || '牧场';
+        sheepStats.playerRegion = chosenReg;
+        if (PROVINCE_FLOCK_LIST.includes(chosenReg)) {
+          provinceFlockData.confirmedProv = true;
+          saveProvinceFlock();
+        }
         saveSheepStats();
+        updateHomeProvinceBanner();
         renderLeaderboard(currentLbTab);
-        showToast(`✅ 冲榜名片已更新：[${sheepStats.playerRegion}] ${sheepStats.playerName}`);
+        showToast(currentLbTab === 'province'
+          ? `🗺️ 已切换归属省份：[${sheepStats.playerRegion}]`
+          : `✅ 冲榜名片已更新：[${sheepStats.playerRegion}] ${sheepStats.playerName}`);
       });
       lbUI.btnGoEndless.addEventListener('click', () => {
         AudioFX.click();
-        closeModal(lbUI.modal);
-        switchView('sheep');
+        closeLeaderboardModal();
+        showView('sheep');
         startSheepGame(11, randomSeed());
       });
-      lbUI.btnClose.addEventListener('click', () => { AudioFX.click(); closeModal(lbUI.modal); });
-      lbUI.modal.addEventListener('click', evt => { if (evt.target === lbUI.modal) closeModal(lbUI.modal); });
+      lbUI.btnClose.addEventListener('click', () => { AudioFX.click(); closeLeaderboardModal(); });
+      lbUI.modal.addEventListener('click', evt => { if (evt.target === lbUI.modal) closeLeaderboardModal(); });
       sheepUI.btnSound.addEventListener('click', () => AudioFX.toggleMute());
       const handleBgmToggle = () => {
         const on = AudioFX.toggleBgm();
@@ -7216,6 +7907,14 @@
 
       // Keyboard shortcuts for both games
       window.addEventListener('keydown', evt => {
+        if (jfUI.modal && jfUI.modal.classList.contains('open')) {
+          if (evt.key === 'Escape') closeJoinFlockModal();
+          return;
+        }
+        if (lbUI.modal && lbUI.modal.classList.contains('open')) {
+          if (evt.key === 'Escape') closeLeaderboardModal();
+          return;
+        }
         if (sheepUI.helpModal.classList.contains('open')) {
           if (evt.key === 'Escape') closeModal(sheepUI.helpModal);
           return;
