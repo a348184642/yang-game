@@ -3330,7 +3330,7 @@
         { id: 9,  name: '第9关 · 终极牧场',   stars: 5, types: 15, targetTiles: 264, layers: 15, sideStack: 26, centerStack: 14, templates: ['chaos', 'fourCorners', 'twinTowers'] },
         { id: 10, name: '第10关 · 传说0.1%', stars: 5, types: 15, targetTiles: 288, layers: 16, sideStack: 28, centerStack: 16, templates: ['chaos', 'pyramid', 'fortress'] },
         { id: 11, name: '🔥 无尽爬塔 · 限道具', stars: 5, types: 15, targetTiles: 192, layers: 12, sideStack: 18, centerStack: 8,  templates: ['chaos', 'pyramid', 'twinTowers', 'diamond', 'fortress', 'cross', 'fourCorners'], endless: true, strict: true },
-        { id: 12, name: '📅 今日挑战 · 限道具', stars: 5, types: 15, targetTiles: 222, layers: 13, sideStack: 20, centerStack: 10, templates: ['chaos', 'pyramid', 'fortress', 'diamond', 'twinTowers'], daily: true, strict: true }
+        { id: 12, name: '📅 今日挑战 · 限道具', stars: 4, types: 13, targetTiles: 168, layers: 10, sideStack: 14, centerStack: 6,  templates: ['pyramid', 'fortress', 'diamond', 'twinTowers'], daily: true, strict: true }
       ];
 
       function isStrictLevel(levelId) {
@@ -3773,9 +3773,11 @@
         if (strictMode) {
           sheepState.infiniteProps = false;
           const wave = cfg.id === 11 ? Math.max(1, sheepStats.currentEndlessWave || 1) : 1;
-          const baseStrict = wave >= 6
-            ? { moveOut: 1, undo: 0, shuffle: 1 }
-            : { moveOut: 1, undo: 1, shuffle: 1 };
+          const baseStrict = cfg.id === 12
+            ? { moveOut: 2, undo: 2, shuffle: 2 }
+            : (wave >= 6
+              ? { moveOut: 1, undo: 0, shuffle: 1 }
+              : { moveOut: 1, undo: 1, shuffle: 1 });
           const compFull = getInitialPropsWithCompanion();
           sheepState.props = {
             moveOut: baseStrict.moveOut + (compFull.moveOut > 3 ? 1 : 0),
@@ -3809,7 +3811,7 @@
           typePool.push(t.id, t.id, t.id);
         }
         shuffleWithRng(typePool, rng);
-        if (cfg.id >= 6) {
+        if (cfg.id >= 6 && cfg.id !== 12) {
           const zSortedIdx = generated.slots.map((s, i) => ({ i, z: s.z })).sort((a, b) => a.z - b.z).map(o => o.i);
           const grouped = {};
           typePool.forEach(tp => { (grouped[tp] = grouped[tp] || []).push(tp); });
