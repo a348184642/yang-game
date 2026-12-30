@@ -9,7 +9,7 @@
 **无广告 · 无充值 · 断网也能畅玩的 AI 手绘牧场三消合集**
 
 [![Online Play](https://img.shields.io/badge/在线即玩-GitHub%20Pages-4CAF50?style=for-the-badge&logo=githubpages&logoColor=white)](https://a348184642.github.io/yang-game/)
-[![Download APK](https://img.shields.io/badge/下载-Android%20APK%20v3.0.111-FF9800?style=for-the-badge&logo=android&logoColor=white)](https://github.com/a348184642/yang-game/releases/latest)
+[![Download APK](https://img.shields.io/badge/下载-Android%20APK%20v3.0.114-FF9800?style=for-the-badge&logo=android&logoColor=white)](https://github.com/a348184642/yang-game/releases/latest)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/a348184642/yang-game/build-apk.yml?style=for-the-badge&label=APK%20构建)](https://github.com/a348184642/yang-game/actions/workflows/build-apk.yml)
 [![Zero Ads](https://img.shields.io/badge/纯净体验-无广告%20·%20无内购-2196F3?style=for-the-badge)](#核心特色)
 
@@ -103,7 +103,12 @@
 
 ## 📜 更新历史
 
-### `v3.0.111` · 2026-12-29（当前最新）
+### `v3.0.114` · 2026-12-30（当前最新）
+- 🕺 **3 套 8 帧招牌羊逐帧热舞雪碧图**：全新绘制高清逐帧热舞动画，结算与牧场狂欢演出更魔性流畅。
+- ✨ **8 帧三消金星爆裂 VFX 特效**：三消消除时触发绚丽金星爆裂逐帧特效，打击感与爽感拉满。
+- 🌾 **手绘 2D 活力牧场背景**：全面升级主战场 2D 活力牧场地图，画面氛围更生动耐看。
+
+### `v3.0.111` · 2026-12-29
 - ⚖️ **微调「今日挑战」难度曲线**：牌数 `222 → 168`、花色 `15 → 13`、主阵层数 `13 → 10`、左右盲盒堆 `20 → 14`、中心叠堆 `10 → 6`，移除 `chaos` 阵型，星级 `5 → 4`。
 - 🎁 **今日挑战道具提升**：限道具数量从 `1/1/1` 调整为 **`2/2/2`**，并免除第 6 关以上的底层额外压制逻辑（无尽模式保持硬核不变）。
 - 📖 **商业级 README 与实机演示**：新增宣传横幅、实机玩法动图、6 屏实机图集与完整玩法说明；同步发布最新 Release APK。
